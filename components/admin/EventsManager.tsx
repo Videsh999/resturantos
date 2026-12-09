@@ -2,7 +2,7 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import type { EventBooking, EventModuleStats, RestaurantEvent, RestaurantEventStatus } from "@/types";
-import { CalendarPlus, Copy, Download, Pencil, Plus, RefreshCw, Search, Ticket, Trash2, X } from "lucide-react";
+import { CalendarPlus, ChevronDown, Copy, Download, Pencil, Plus, RefreshCw, Search, Ticket, Trash2, Users, X } from "lucide-react";
 
 const statusStyle: Record<RestaurantEventStatus, string> = {
   DRAFT: "bg-neutral-100 text-neutral-600",
@@ -217,6 +217,7 @@ export default function EventsManager({
   const [saving, setSaving] = useState(false);
   const [toggling, setToggling] = useState(false);
   const [query, setQuery] = useState("");
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<EventFormState>(blankForm);
   const [tickets, setTickets] = useState<TicketDraft[]>([newTicketDraft()]);
@@ -224,16 +225,35 @@ export default function EventsManager({
 
   const stats = useMemo(() => computeStats(events, bookings), [events, bookings]);
   const editingEvent = editingId ? events.find((event) => event.id === editingId) ?? null : null;
+  const selectedEvent = selectedEventId ? events.find((event) => event.id === selectedEventId) ?? null : null;
+
+  const bookingsByEventId = useMemo(() => {
+    const map = new Map<string, EventBooking[]>();
+    for (const booking of bookings) {
+      const list = map.get(booking.eventId) ?? [];
+      list.push(booking);
+      map.set(booking.eventId, list);
+    }
+    return map;
+  }, [bookings]);
 
   const filteredBookings = useMemo(() => {
+    const scoped = selectedEventId
+      ? bookings.filter((booking) => booking.eventId === selectedEventId)
+      : bookings;
     const q = query.trim().toLowerCase();
-    if (!q) return bookings;
-    return bookings.filter((booking) =>
+    if (!q) return scoped;
+    return scoped.filter((booking) =>
       [booking.customerName, booking.customerPhone, booking.customerEmail, booking.bookingReference, booking.eventTitleSnapshot, booking.tierOrPackageName]
         .filter(Boolean)
         .some((value) => String(value).toLowerCase().includes(q)),
     );
-  }, [bookings, query]);
+  }, [bookings, query, selectedEventId]);
+
+  const toggleEventSelection = (eventId: string) => {
+    setSelectedEventId((current) => (current === eventId ? null : eventId));
+    setQuery("");
+  };
 
   const showMessage = (text: string, tone: "error" | "success" = "error") => {
     setMessage(text);
@@ -474,7 +494,10 @@ export default function EventsManager({
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `event-bookings-${new Date().toISOString().slice(0, 10)}.csv`;
+    const slug = selectedEvent
+      ? selectedEvent.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40)
+      : "all";
+    anchor.download = `event-bookings-${slug}-${new Date().toISOString().slice(0, 10)}.csv`;
     anchor.click();
     URL.revokeObjectURL(url);
   };
@@ -485,6 +508,61 @@ export default function EventsManager({
 
   const updatePackage = (key: string, patch: Partial<PackageDraft>) => {
     setPackages((current) => current.map((pkg) => (pkg.key === key ? { ...pkg, ...patch } : pkg)));
+  };
+
+  const renderBookingCard = (booking: EventBooking, options?: { compact?: boolean }) => {
+    const actions =
+      booking.status === "PENDING"
+        ? (["CONFIRMED", "CANCELLED"] as const)
+        : booking.status === "CONFIRMED"
+          ? (["CHECKED_IN", "CANCELLED"] as const)
+          : [];
+    return (
+      <article key={booking.id} className={`rounded-2xl border border-neutral-200 bg-white ${options?.compact ? "p-3" : "p-4"}`}>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="font-bold text-neutral-900">{booking.customerName}</h3>
+            <p className="text-sm text-neutral-500">
+              {booking.customerPhone}
+              {booking.customerEmail ? ` · ${booking.customerEmail}` : ""}
+            </p>
+            <p className="mt-1 text-sm text-neutral-600">
+              {options?.compact ? null : <>{booking.eventTitleSnapshot} · </>}
+              {booking.tierOrPackageName} × {booking.quantity}
+              {booking.kind === "TABLE_PACKAGE" && booking.guestCount ? ` · ${booking.guestCount} guests` : ""}
+            </p>
+            <p className="mt-1 font-mono text-xs text-neutral-500">{booking.bookingReference}</p>
+          </div>
+          <div className="text-right">
+            <p className="text-sm font-semibold text-neutral-800">₹{booking.totalAmount.toFixed(0)}</p>
+            <p className="text-xs text-neutral-500">{booking.status.replace("_", " ")} · {booking.paymentStatus.replace("_", " ")}</p>
+          </div>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {actions.map((status) => (
+            <button
+              key={status}
+              type="button"
+              disabled={busyId === booking.id}
+              onClick={() => void changeBookingStatus(booking, status)}
+              className="h-8 rounded-lg border border-neutral-300 px-3 text-xs font-semibold text-neutral-700 disabled:opacity-50"
+            >
+              {status === "CHECKED_IN" ? "Check in" : status === "CONFIRMED" ? "Confirm" : "Cancel"}
+            </button>
+          ))}
+          {booking.paymentStatus === "UNPAID" && booking.totalAmount > 0 && (
+            <button
+              type="button"
+              disabled={busyId === booking.id}
+              onClick={() => void markPaidOffline(booking)}
+              className="h-8 rounded-lg border border-emerald-200 px-3 text-xs font-semibold text-emerald-700 disabled:opacity-50"
+            >
+              Mark paid (offline)
+            </button>
+          )}
+        </div>
+      </article>
+    );
   };
 
   return (
@@ -672,7 +750,10 @@ export default function EventsManager({
       </form>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-bold uppercase tracking-wide text-neutral-500">Your events</h2>
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 className="text-sm font-bold uppercase tracking-wide text-neutral-500">Your events</h2>
+          <p className="text-xs text-neutral-500">Click an event to see who registered.</p>
+        </div>
         {events.map((event) => {
           const actions: { status: RestaurantEventStatus; label: string }[] =
             event.status === "DRAFT" || event.status === "UNPUBLISHED"
@@ -682,14 +763,31 @@ export default function EventsManager({
                 : event.status === "COMPLETED"
                   ? [{ status: "PUBLISHED", label: "Republish" }, { status: "UNPUBLISHED", label: "Unpublish" }]
                   : [];
+          const eventBookings = bookingsByEventId.get(event.id) ?? [];
+          const activeCount = eventBookings.filter((booking) => booking.status !== "CANCELLED").length;
+          const expanded = selectedEventId === event.id;
+          const selectedOrEditing = expanded || editingId === event.id;
           return (
-            <article key={event.id} className={`rounded-2xl border bg-neutral-50 p-4 sm:p-5 ${editingId === event.id ? "border-neutral-900" : "border-neutral-200"}`}>
+            <article
+              key={event.id}
+              className={`rounded-2xl border bg-neutral-50 p-4 sm:p-5 ${selectedOrEditing ? "border-neutral-900 shadow-sm" : "border-neutral-200"}`}
+            >
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
+                <button
+                  type="button"
+                  onClick={() => toggleEventSelection(event.id)}
+                  aria-expanded={expanded}
+                  className="min-w-0 flex-1 text-left"
+                >
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-lg font-bold text-neutral-900">{event.title}</h3>
                     <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${statusStyle[event.status]}`}>{event.status}</span>
                     {event.category && <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-neutral-600">{event.category.replaceAll("_", " ")}</span>}
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-neutral-700">
+                      <Users className="h-3 w-3" />
+                      {activeCount} guest{activeCount === 1 ? "" : "s"}
+                    </span>
+                    <ChevronDown className={`h-4 w-4 text-neutral-400 transition ${expanded ? "rotate-180" : ""}`} />
                   </div>
                   {(event.shortDescription || event.subtitle) && <p className="mt-1 text-sm text-neutral-500">{event.shortDescription || event.subtitle}</p>}
                   <p className="mt-2 text-sm text-neutral-600">{formatWhen(event.startsAt)}</p>
@@ -697,8 +795,15 @@ export default function EventsManager({
                     {event.ticketTiers.length} ticket categor{event.ticketTiers.length === 1 ? "y" : "ies"}
                     {event.tablePackages.length > 0 ? ` · ${event.tablePackages.length} table package${event.tablePackages.length === 1 ? "" : "s"}` : ""}
                   </p>
-                </div>
+                </button>
                 <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleEventSelection(event.id)}
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold ${expanded ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-100"}`}
+                  >
+                    <Users className="h-3.5 w-3.5" /> {expanded ? "Hide guests" : "View guests"}
+                  </button>
                   <button
                     type="button"
                     onClick={() => startEdit(event)}
@@ -724,19 +829,58 @@ export default function EventsManager({
                   ))}
                 </div>
               )}
+              {expanded && (
+                <div className="mt-4 space-y-3 border-t border-neutral-200 pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Registered guests</p>
+                      <p className="mt-0.5 text-xs text-neutral-500">
+                        {eventBookings.length === 0
+                          ? "No registrations yet for this event."
+                          : `${eventBookings.length} booking${eventBookings.length === 1 ? "" : "s"} · ${activeCount} active`}
+                      </p>
+                    </div>
+                  </div>
+                  {eventBookings.length > 0 ? (
+                    <div className="space-y-2">
+                      {eventBookings.map((booking) => renderBookingCard(booking, { compact: true }))}
+                    </div>
+                  ) : (
+                    <p className="rounded-xl border border-dashed border-neutral-300 bg-white p-6 text-center text-sm text-neutral-500">
+                      No one has registered for this event yet.
+                    </p>
+                  )}
+                </div>
+              )}
             </article>
           );
         })}
         {events.length === 0 && <p className="rounded-2xl border border-dashed border-neutral-300 p-10 text-center text-sm text-neutral-500">No events yet.</p>}
       </section>
 
-      <section className="space-y-3">
+      <section id="guest-list" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <Ticket className="h-4 w-4 text-neutral-700" />
-            <h2 className="text-sm font-bold uppercase tracking-wide text-neutral-500">Guest list / bookings</h2>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <Ticket className="h-4 w-4 text-neutral-700" />
+              <h2 className="text-sm font-bold uppercase tracking-wide text-neutral-500">Guest list / bookings</h2>
+            </div>
+            <p className="mt-1 text-xs text-neutral-500">
+              {selectedEvent
+                ? `Showing guests for “${selectedEvent.title}”.`
+                : "Select an event above to focus its guest list, or browse all bookings here."}
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            {selectedEventId && (
+              <button
+                type="button"
+                onClick={() => setSelectedEventId(null)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-neutral-300 px-3 text-xs font-semibold text-neutral-700"
+              >
+                <X className="h-3.5 w-3.5" /> Show all
+              </button>
+            )}
             <label className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
               <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search guests…" className="h-9 rounded-xl border border-neutral-300 bg-white pl-9 pr-3 text-sm" />
@@ -747,44 +891,17 @@ export default function EventsManager({
           </div>
         </div>
 
-        {filteredBookings.map((booking) => {
-          const actions =
-            booking.status === "PENDING"
-              ? (["CONFIRMED", "CANCELLED"] as const)
-              : booking.status === "CONFIRMED"
-                ? (["CHECKED_IN", "CANCELLED"] as const)
-                : [];
-          return (
-            <article key={booking.id} className="rounded-2xl border border-neutral-200 bg-white p-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h3 className="font-bold text-neutral-900">{booking.customerName}</h3>
-                  <p className="text-sm text-neutral-500">{booking.customerPhone}{booking.customerEmail ? ` · ${booking.customerEmail}` : ""}</p>
-                  <p className="mt-1 text-sm text-neutral-600">{booking.eventTitleSnapshot} · {booking.tierOrPackageName} × {booking.quantity}</p>
-                  <p className="mt-1 font-mono text-xs text-neutral-500">{booking.bookingReference}</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-sm font-semibold text-neutral-800">₹{booking.totalAmount.toFixed(0)}</p>
-                  <p className="text-xs text-neutral-500">{booking.status.replace("_", " ")} · {booking.paymentStatus.replace("_", " ")}</p>
-                </div>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {actions.map((status) => (
-                  <button key={status} type="button" disabled={busyId === booking.id} onClick={() => void changeBookingStatus(booking, status)} className="h-8 rounded-lg border border-neutral-300 px-3 text-xs font-semibold text-neutral-700 disabled:opacity-50">
-                    {status === "CHECKED_IN" ? "Check in" : status === "CONFIRMED" ? "Confirm" : "Cancel"}
-                  </button>
-                ))}
-                {booking.paymentStatus === "UNPAID" && booking.totalAmount > 0 && (
-                  <button type="button" disabled={busyId === booking.id} onClick={() => void markPaidOffline(booking)} className="h-8 rounded-lg border border-emerald-200 px-3 text-xs font-semibold text-emerald-700 disabled:opacity-50">
-                    Mark paid (offline)
-                  </button>
-                )}
-              </div>
-            </article>
-          );
-        })}
+        {filteredBookings.map((booking) => renderBookingCard(booking))}
         {filteredBookings.length === 0 && (
-          <p className="rounded-2xl border border-dashed border-neutral-300 p-8 text-center text-sm text-neutral-500">No bookings match.</p>
+          <p className="rounded-2xl border border-dashed border-neutral-300 p-8 text-center text-sm text-neutral-500">
+            {selectedEvent
+              ? query.trim()
+                ? "No guests match this search for the selected event."
+                : "No registrations for this event yet."
+              : query.trim()
+                ? "No bookings match."
+                : "No bookings yet."}
+          </p>
         )}
       </section>
     </div>

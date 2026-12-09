@@ -771,27 +771,29 @@ export default function CustomerMenu({
       </footer>
 
       <div
-        className={`fixed right-3 z-30 flex flex-col items-end gap-2 sm:right-6 ${tableOrderingEnabled && loadedCartKey === cartKey && cart.length > 0 ? "bottom-24" : "bottom-5"}`}
+        className={`fixed right-3 z-30 flex w-[11.75rem] flex-col items-stretch gap-2 sm:right-6 ${tableOrderingEnabled && loadedCartKey === cartKey && cart.length > 0 ? "bottom-24" : "bottom-5"}`}
       >
         {eventsEnabled ? (
           <button
             type="button"
             onClick={() => setEventsOpen(true)}
             aria-label="Events"
-            className="inline-flex h-12 items-center gap-2 rounded-full border border-[var(--customer-border)] bg-white pl-2 pr-4 text-sm font-semibold text-neutral-900 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.4)] transition hover:-translate-y-0.5"
+            title="Events"
+            className="inline-flex h-12 w-full items-center gap-2 rounded-full border border-[var(--customer-border)] bg-white pl-2 pr-3 text-sm font-semibold text-neutral-900 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.4)] transition hover:-translate-y-0.5"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--restaurant-text)] text-white"><Ticket className="h-4 w-4" /></span>
-            Events
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[var(--restaurant-text)] text-white"><Ticket className="h-4 w-4" /></span>
+            <span className="min-w-0 flex-1 truncate text-left">Events</span>
           </button>
         ) : null}
         <button
           type="button"
           onClick={surpriseMe}
           title={t("surpriseHint")}
-          className="inline-flex h-12 items-center gap-2 rounded-full border border-[var(--customer-border)] bg-white pl-2 pr-4 text-sm font-semibold text-neutral-900 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.4)] transition hover:-translate-y-0.5"
+          aria-label={t("surpriseMe")}
+          className="inline-flex h-12 w-full items-center gap-2 rounded-full border border-[var(--customer-border)] bg-white pl-2 pr-3 text-sm font-semibold text-neutral-900 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.4)] transition hover:-translate-y-0.5"
         >
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--restaurant-text)] text-white"><Dices className="h-4 w-4" /></span>
-          {t("surpriseMe")}
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[var(--restaurant-text)] text-white"><Dices className="h-4 w-4" /></span>
+          <span className="min-w-0 flex-1 truncate text-left">{t("surpriseMe")}</span>
         </button>
       </div>
 

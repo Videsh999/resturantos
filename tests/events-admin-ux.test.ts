@@ -10,6 +10,25 @@ test("event service allows COMPLETED → PUBLISHED / UNPUBLISHED revive path", (
   assert.match(source, /Set a future start\/end time before publishing this event/);
 });
 
+test("admin events UI selects an event and shows its registered guests inline", () => {
+  const source = readFileSync(new URL("../components/admin/EventsManager.tsx", import.meta.url), "utf8");
+  assert.match(source, /selectedEventId/);
+  assert.match(source, /toggleEventSelection/);
+  assert.match(source, /booking\.eventId === selectedEventId/);
+  assert.match(source, /Registered guests/);
+  assert.match(source, /View guests/);
+  assert.match(source, /No one has registered for this event yet/);
+});
+
+test("guest menu Events and Surprise me FABs share equal visual weight", () => {
+  const source = readFileSync(new URL("../components/customer/CustomerMenu.tsx", import.meta.url), "utf8");
+  assert.match(source, /w-\[11\.75rem\] flex-col items-stretch/);
+  assert.match(source, /inline-flex h-12 w-full items-center gap-2 rounded-full border border-\[var\(--customer-border\)\] bg-white pl-2 pr-3 text-sm font-semibold text-neutral-900 shadow-\[0_12px_32px_-12px_rgba\(0,0,0,0\.4\)\]/);
+  const fabMatches = source.match(/inline-flex h-12 w-full items-center gap-2 rounded-full border border-\[var\(--customer-border\)\] bg-white pl-2 pr-3/g) ?? [];
+  assert.equal(fabMatches.length, 2, "Events and Surprise me must use the same full-width FAB class");
+  assert.doesNotMatch(source, /Menu \| Events|aria-label="Events"[^>]*>[\s\S]*?<\/nav>/);
+});
+
 test("create/update schemas accept multiple ticket categories and table packages", () => {
   const payload = {
     title: "Saturday Night",
