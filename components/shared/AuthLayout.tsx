@@ -20,7 +20,7 @@ export default function AuthLayout({ eyebrow, title, description, highlights, ch
         <div className="pointer-events-none absolute inset-0 bg-grid" />
         <div className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-neutral-900/[0.04] blur-3xl" />
         <Link href="/" className="relative w-fit">
-          <BrandMark subtitle="Digital video menus" />
+          <BrandMark showTagline />
         </Link>
         <div className="relative max-w-md">
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-neutral-500">{eyebrow}</p>
@@ -42,7 +42,7 @@ export default function AuthLayout({ eyebrow, title, description, highlights, ch
       <section className="flex min-h-dvh flex-col px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] sm:px-10 lg:justify-center">
         <div className="mx-auto flex w-full max-w-md items-center justify-between">
           <Link href="/" aria-label="Counter home">
-            <BrandMark />
+            <BrandMark showTagline />
           </Link>
           <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-500">
             <ArrowLeft className="h-4 w-4" /> Home

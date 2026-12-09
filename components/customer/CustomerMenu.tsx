@@ -8,7 +8,7 @@ import CategoryNav from "@/components/customer/CategoryNav";
 import MenuSection from "@/components/customer/MenuSection";
 import RestaurantHero from "@/components/customer/RestaurantHero";
 import { api } from "@/lib/api";
-import { AlertTriangle, CalendarDays, Check, ChevronDown, Dices, Minus, Plus, QrCode, Receipt, Search, ShoppingBag, SlidersHorizontal, Ticket, Trash2, Utensils, Wifi, X } from "lucide-react";
+import { AlertTriangle, CalendarDays, Check, ChevronDown, Dices, Images, Minus, Plus, QrCode, Receipt, Search, ShoppingBag, SlidersHorizontal, Ticket, Trash2, Utensils, Wifi, X } from "lucide-react";
 import SmartImage from "@/components/shared/SmartImage";
 import dynamic from "next/dynamic";
 import FeaturedCarousel from "@/components/customer/FeaturedCarousel";
@@ -24,6 +24,7 @@ import { resolveLineTaxRate } from "@/lib/billing/resolve-tax-rate";
 const SurpriseMe = dynamic(() => import("@/components/customer/SurpriseMe"));
 const ReservationPanel = dynamic(() => import("@/components/customer/ReservationPanel"));
 const EventsPanel = dynamic(() => import("@/components/customer/EventsPanel"));
+const ShowcasePanel = dynamic(() => import("@/components/customer/ShowcasePanel"));
 const WifiAccessPanel = dynamic(() => import("@/components/customer/WifiAccessPanel"));
 const CustomerLoyaltyPanel = dynamic(() => import("@/components/customer/CustomerLoyaltyPanel"));
 const UpiPaymentQr = dynamic(() => import("@/components/shared/UpiPaymentQr"));
@@ -118,6 +119,8 @@ type CustomerMenuProps = {
   initialReservationView?: boolean;
   eventsEnabled?: boolean;
   initialEventsView?: boolean;
+  showcaseEnabled?: boolean;
+  initialShowcaseView?: boolean;
   wifiEnabled?: boolean;
   videoMenuEnabled?: boolean;
   tableOrderingEnabled?: boolean;
@@ -137,6 +140,8 @@ export default function CustomerMenu({
   initialReservationView = false,
   eventsEnabled = false,
   initialEventsView = false,
+  showcaseEnabled = false,
+  initialShowcaseView = false,
   wifiEnabled = false,
   videoMenuEnabled = true,
   tableOrderingEnabled = true,
@@ -145,6 +150,7 @@ export default function CustomerMenu({
 }: CustomerMenuProps) {
   const [reservationOpen, setReservationOpen] = useState(initialReservationView);
   const [eventsOpen, setEventsOpen] = useState(initialEventsView);
+  const [showcaseOpen, setShowcaseOpen] = useState(initialShowcaseView);
   const [wifiOpen, setWifiOpen] = useState(false);
   const [refreshResult, setRefreshResult] = useState<{
     restaurantIdOrSlug: string;
@@ -630,6 +636,7 @@ export default function CustomerMenu({
               />
             ) : null}
             {wifiEnabled && <button type="button" onClick={() => setWifiOpen(true)} aria-label={t("wifiTitle")} className="hidden h-11 items-center gap-2 rounded-full border border-[var(--customer-border)] px-4 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-50 sm:inline-flex"><Wifi className="h-4 w-4" /><span className="hidden md:inline">{t("wifi")}</span></button>}
+            {showcaseEnabled && <button type="button" onClick={() => setShowcaseOpen(true)} aria-label="About" className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--customer-border)] px-3 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-50 sm:px-4"><Images className="h-4 w-4" /><span className="hidden md:inline">About</span></button>}
             {eventsEnabled && <button type="button" onClick={() => setEventsOpen(true)} aria-label="Events" className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--customer-border)] px-3 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-50 sm:px-4"><Ticket className="h-4 w-4" /><span className="hidden md:inline">Events</span></button>}
             {reservationsEnabled && <button type="button" onClick={() => setReservationOpen(true)} aria-label={t("reserveTitle")} className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--restaurant-text)] px-3 text-sm font-semibold text-white transition hover:bg-[var(--restaurant-primary)] sm:px-4"><CalendarDays className="h-4 w-4" /><span className="hidden md:inline">{t("reserve")}</span></button>}
           </div>
@@ -644,14 +651,20 @@ export default function CustomerMenu({
         locationType={locationType}
         extraActions={<>
           {wifiEnabled && <button type="button" onClick={() => setWifiOpen(true)} className={`${heroPill} sm:hidden`}><Wifi className="h-3.5 w-3.5" />{t("wifi")}</button>}
+          {showcaseEnabled && <button type="button" onClick={() => setShowcaseOpen(true)} className={heroPill}><Images className="h-3.5 w-3.5" />About</button>}
           {eventsEnabled && <button type="button" onClick={() => setEventsOpen(true)} className={heroPill}><Ticket className="h-3.5 w-3.5" />Events</button>}
           <button type="button" onClick={surpriseMe} className={heroPill}><Dices className="h-3.5 w-3.5" />{t("surpriseMe")}</button>
         </>}
       />
 
-      {(eventsEnabled || reservationsEnabled) && (
+      {(eventsEnabled || reservationsEnabled || showcaseEnabled) && (
         <nav aria-label="Guest sections" className="mx-auto mt-4 flex max-w-7xl gap-2 overflow-x-auto px-4 sm:px-6 lg:px-8">
           <span className="inline-flex h-10 shrink-0 items-center rounded-full bg-[var(--restaurant-text)] px-4 text-sm font-semibold text-white">Menu</span>
+          {showcaseEnabled && (
+            <button type="button" onClick={() => setShowcaseOpen(true)} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[var(--customer-border)] bg-white/80 px-4 text-sm font-semibold text-neutral-800">
+              <Images className="h-3.5 w-3.5" /> About
+            </button>
+          )}
           {eventsEnabled && (
             <button type="button" onClick={() => setEventsOpen(true)} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[var(--customer-border)] bg-white/80 px-4 text-sm font-semibold text-neutral-800">
               <Ticket className="h-3.5 w-3.5" /> Events
@@ -801,6 +814,7 @@ export default function CustomerMenu({
 
       {reservationsEnabled && reservationOpen && <ReservationPanel restaurantSlug={menu.restaurant.slug} onClose={() => setReservationOpen(false)} />}
       {eventsEnabled && eventsOpen && <EventsPanel restaurantSlug={menu.restaurant.slug} onClose={() => setEventsOpen(false)} />}
+      {showcaseEnabled && showcaseOpen && <ShowcasePanel restaurantSlug={menu.restaurant.slug} restaurantName={menu.restaurant.name} onClose={() => setShowcaseOpen(false)} />}
       {wifiEnabled && wifiOpen && <WifiAccessPanel slug={menu.restaurant.slug} onClose={() => setWifiOpen(false)} />}
 
       {tableOrderingEnabled && loadedCartKey === cartKey && cart.length > 0 && (

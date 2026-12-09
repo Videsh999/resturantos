@@ -11,6 +11,7 @@ import {
   QrCode,
   Sliders,
   Store,
+  Images,
   Ticket,
   Users,
   UtensilsCrossed,
@@ -21,6 +22,7 @@ import { orderService } from "@/lib/services/order.service";
 import { tableService } from "@/lib/services/table.service";
 import { reservationService } from "@/lib/services/reservation.service";
 import { eventService } from "@/lib/services/event.service";
+import { showcaseService } from "@/lib/services/showcase.service";
 import { captainService } from "@/lib/services/captain.service";
 import { analyticsService } from "@/lib/services/analytics.service";
 import { getAllRestaurantFeatures } from "@/lib/feature-access";
@@ -65,12 +67,13 @@ export default async function AdminRestaurantDashboardPage({
   const todayTo = new Date(new Date(startOfLocalDayIso(addLocalDays(today, 1), timeZone)).getTime() - 1).toISOString();
   const yesterdayFrom = startOfLocalDayIso(yesterday, timeZone);
   const yesterdayTo = new Date(new Date(todayFrom).getTime() - 1).toISOString();
-  const [menu, orders, tables, reservations, events, captains, wifi, todaySales, yesterdaySales, bestSellers] = await Promise.all([
+  const [menu, orders, tables, reservations, events, showcase, captains, wifi, todaySales, yesterdaySales, bestSellers] = await Promise.all([
     restaurantService.getFullMenu(restaurant.id),
     features.ORDER_MANAGEMENT ? orderService.listForRestaurant(restaurant.id) : Promise.resolve([]),
     features.TABLE_MANAGEMENT ? tableService.list(restaurant.id) : Promise.resolve([]),
     features.RESERVATIONS ? reservationService.list(restaurant.id, today) : Promise.resolve([]),
     features.EVENTS ? eventService.list(restaurant.id) : Promise.resolve([]),
+    features.SHOWCASE ? showcaseService.getOrCreate(restaurant.id) : Promise.resolve(null),
     features.CAPTAIN_ACCESS ? captainService.list(restaurant.id).catch(() => []) : Promise.resolve([]),
     features.WIFI ? restaurantService.getWifiCustomerDetails(restaurant.slug).catch(() => null) : Promise.resolve(null),
     features.ORDER_MANAGEMENT ? analyticsService.salesSummary(restaurant.id, todayFrom, todayTo) : Promise.resolve(null),
@@ -90,6 +93,8 @@ export default async function AdminRestaurantDashboardPage({
   const occupiedTables = tables.filter((table) => table.status === "OCCUPIED").length;
   const pendingReservations = reservations.filter((reservation) => reservation.status === "PENDING").length;
   const publishedEvents = events.filter((event) => event.status === "PUBLISHED").length;
+  const showcasePublished =
+    showcase?.aboutStatus === "PUBLISHED" || showcase?.galleryStatus === "PUBLISHED";
 
   const stats: { label: string; value: string; hint: string; icon: LucideIcon; href: string }[] = [
     ...(features.ORDER_MANAGEMENT ? [
@@ -108,6 +113,9 @@ export default async function AdminRestaurantDashboardPage({
     ...(features.EVENTS ? [
       { label: "Published events", value: String(publishedEvents), hint: `${events.length} total events`, icon: Ticket, href: `/admin/${slug}/events` },
     ] : []),
+    ...(features.SHOWCASE ? [
+      { label: "Showcase media", value: String(showcase?.media.length ?? 0), hint: showcasePublished ? "Published for guests" : "Still in draft", icon: Images, href: `/admin/${slug}/showcase` },
+    ] : []),
   ];
 
   const setupSteps: { label: string; body: string; href: string; done: boolean }[] = [
@@ -118,6 +126,7 @@ export default async function AdminRestaurantDashboardPage({
     ...(features.TABLE_MANAGEMENT ? [{ label: "Add tables and print QR codes", body: "Add all your tables at once, then print a QR card for each.", href: `/admin/${slug}/tables`, done: tables.length > 0 }] : []),
     ...(features.WIFI ? [{ label: "Share your Wi-Fi", body: "Guests can copy the password straight from the menu.", href: `/admin/${slug}/profile`, done: Boolean(wifi) }] : []),
     ...(features.EVENTS ? [{ label: "Publish your first event", body: "Tickets, VIP tables and guest list for clubs, pubs and lounges.", href: `/admin/${slug}/events`, done: publishedEvents > 0 }] : []),
+    ...(features.SHOWCASE ? [{ label: "Publish your showcase", body: "Share your story and gallery for premium guest discovery.", href: `/admin/${slug}/showcase`, done: showcasePublished }] : []),
     ...(features.CAPTAIN_ACCESS ? [{ label: "Invite your floor staff", body: "Captains get their own login for orders and tables.", href: `/admin/${slug}/captains`, done: captains.length > 0 }] : []),
   ];
   const stepsDone = setupSteps.filter((step) => step.done).length;
@@ -130,6 +139,7 @@ export default async function AdminRestaurantDashboardPage({
     { label: "Profile", body: "Branding, contact, Wi-Fi", href: `/admin/${slug}/profile`, icon: Store },
     { label: "Availability", body: "Open hours & items", href: `/admin/${slug}/availability`, icon: Clock },
     ...(features.EVENTS ? [{ label: "Events", body: "Tickets, VIP & guest list", href: `/admin/${slug}/events`, icon: Ticket }] : []),
+    ...(features.SHOWCASE ? [{ label: "Showcase", body: "Story, gallery & pride", href: `/admin/${slug}/showcase`, icon: Images }] : []),
     ...(features.CAPTAIN_ACCESS ? [{ label: "Captains", body: "Floor staff accounts", href: `/admin/${slug}/captains`, icon: Users }] : []),
   ];
 

@@ -70,7 +70,7 @@ export default async function Home() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[720px] bg-grid" />
       <header className="sticky top-0 z-40 border-b border-neutral-200 bg-background/70 backdrop-blur-xl">
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label="Main">
-          <Link href="/" aria-label="Counter home"><BrandMark subtitle="Digital video menus" /></Link>
+          <Link href="/" aria-label="Counter home"><BrandMark showTagline /></Link>
           <div className="hidden items-center gap-8 text-sm text-neutral-500 md:flex">
             <a href="#restaurants" className="transition hover:text-neutral-900">Restaurants</a>
             <a href="#features" className="transition hover:text-neutral-900">Features</a>
@@ -278,7 +278,7 @@ export default async function Home() {
 
       <footer className="border-t border-neutral-200">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-neutral-400 sm:flex-row sm:px-6 lg:px-8">
-          <BrandMark size="sm" subtitle="Digital video menus" />
+          <BrandMark size="sm" showTagline />
           <p>© {new Date().getFullYear()} Counter. Crafted for great dining.</p>
         </div>
       </footer>

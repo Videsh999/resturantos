@@ -5,7 +5,7 @@ import { I18nProvider } from "@/components/customer/I18nProvider";
 import { restaurantService } from "@/lib/services/restaurant.service";
 import { tableService } from "@/lib/services/table.service";
 import { hasRestaurantFeature } from "@/lib/feature-access";
-import { isEventsGuestEnabled } from "@/lib/features";
+import { isEventsGuestEnabled, isShowcaseGuestEnabled } from "@/lib/features";
 import { resolveStaticMerchantQrUrl } from "@/lib/upi-payment";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +33,7 @@ export default async function RestaurantMenuPage({
   const invalidTable = Boolean(tableValue) && (!tableNumber || !table || (table.locationType ?? "TABLE") !== expectedType);
   const reservationsEnabled = hasRestaurantFeature(menu.restaurant, "RESERVATIONS");
   const eventsEnabled = isEventsGuestEnabled(menu.restaurant);
+  const showcaseEnabled = isShowcaseGuestEnabled(menu.restaurant);
   // Only show Wi-Fi when the plan allows it AND an SSID is actually configured.
   // Otherwise guests open an empty “not configured” modal.
   const wifiEnabled = wifiConfigured;
@@ -58,6 +59,8 @@ export default async function RestaurantMenuPage({
         initialReservationView={reservationsEnabled && view === "reservation"}
         eventsEnabled={eventsEnabled}
         initialEventsView={eventsEnabled && view === "events"}
+        showcaseEnabled={showcaseEnabled}
+        initialShowcaseView={showcaseEnabled && (view === "about" || view === "showcase" || view === "gallery")}
         wifiEnabled={wifiEnabled}
         videoMenuEnabled={videoMenuEnabled}
         tableOrderingEnabled={tableOrderingEnabled}

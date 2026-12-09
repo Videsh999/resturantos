@@ -15,6 +15,7 @@ import type {
   Reservation,
   RestaurantEvent,
   EventBooking,
+  RestaurantShowcase,
   TableSession,
   MasterBill,
   DynamicPaymentRequest,
@@ -144,6 +145,9 @@ const restaurantSchema = new Schema<Restaurant>(
       enabled: { type: Boolean, default: false },
     },
     eventsSettings: {
+      enabled: { type: Boolean, default: false },
+    },
+    showcaseSettings: {
       enabled: { type: Boolean, default: false },
     },
     orderSettings: {
@@ -950,6 +954,61 @@ export const RestaurantEventModel =
 export const EventBookingModel =
   mongoose.models.EventBooking ??
   mongoose.model<EventBooking>("EventBooking", eventBookingSchema);
+
+const showcaseMediaItemSchema = new Schema(
+  {
+    id: { type: String, required: true },
+    type: { type: String, enum: ["IMAGE", "VIDEO"], required: true },
+    url: { type: String, required: true, trim: true, maxlength: 2000 },
+    posterUrl: { type: String, trim: true, maxlength: 2000 },
+    caption: { type: String, trim: true, maxlength: 200 },
+    sortOrder: { type: Number, required: true, default: 0, min: 0 },
+  },
+  { _id: false, strict: true },
+);
+
+const showcaseHighlightSchema = new Schema(
+  {
+    id: { type: String, required: true },
+    title: { type: String, required: true, trim: true, maxlength: 120 },
+    description: { type: String, trim: true, maxlength: 280 },
+    sortOrder: { type: Number, required: true, default: 0, min: 0 },
+  },
+  { _id: false, strict: true },
+);
+
+const restaurantShowcaseSchema = new Schema<RestaurantShowcase>(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    restaurantId: { type: String, required: true, unique: true, index: true },
+    headline: { type: String, trim: true, maxlength: 160 },
+    shortBody: { type: String, trim: true, maxlength: 400 },
+    story: { type: String, trim: true, maxlength: 6000 },
+    heroImageUrl: { type: String, trim: true, maxlength: 2000 },
+    heroVideoUrl: { type: String, trim: true, maxlength: 2000 },
+    aboutStatus: {
+      type: String,
+      required: true,
+      enum: ["DRAFT", "PUBLISHED"],
+      default: "DRAFT",
+    },
+    galleryStatus: {
+      type: String,
+      required: true,
+      enum: ["DRAFT", "PUBLISHED"],
+      default: "DRAFT",
+    },
+    media: { type: [showcaseMediaItemSchema], default: [] },
+    highlights: { type: [showcaseHighlightSchema], default: [] },
+    createdAt: { type: String, required: true },
+    updatedAt: { type: String, required: true },
+  },
+  { ...baseOptions, collection: "restaurantShowcases" },
+);
+
+export const RestaurantShowcaseModel =
+  mongoose.models.RestaurantShowcase ??
+  mongoose.model<RestaurantShowcase>("RestaurantShowcase", restaurantShowcaseSchema);
 
 export const PosShiftModel =
   mongoose.models.PosShift ?? mongoose.model("PosShift", posShiftSchema);

@@ -31,6 +31,19 @@ export const metadata: Metadata = {
   title: "Counter",
   description:
     "Explore the Counter digital video menu with interactive video previews and customisations.",
+  applicationName: "Counter",
+  icons: {
+    icon: [
+      { url: "/brand/counter-mark-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/brand/counter-mark-64.png", sizes: "64x64", type: "image/png" },
+      { url: "/brand/counter-mark-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [
+      { url: "/brand/counter-mark-180.png", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: ["/brand/counter-mark-32.png"],
+  },
+  manifest: "/site.webmanifest",
 };
 
 export const viewport: Viewport = {

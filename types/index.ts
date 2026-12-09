@@ -167,6 +167,7 @@ export type FeatureKey =
   | "MEDIA_LIBRARY"
   | "RESERVATIONS"
   | "EVENTS"
+  | "SHOWCASE"
   | "CAPTAIN_ACCESS"
   | "WIFI"
   | "CUSTOM_THEME"
@@ -285,6 +286,8 @@ export type Restaurant = {
   loyaltySettings?: RestaurantLoyaltySettings;
   /** Optional Events module guest visibility (plan FeatureKey EVENTS must also be entitled). */
   eventsSettings?: RestaurantEventsSettings;
+  /** Optional Gallery / About showcase guest visibility (plan FeatureKey SHOWCASE must also be entitled). */
+  showcaseSettings?: RestaurantShowcaseSettings;
   orderSettings?: RestaurantOrderSettings;
 };
 
@@ -320,6 +323,46 @@ export type RestaurantLoyaltySettings = {
 export type RestaurantEventsSettings = {
   /** When true (and EVENTS is entitled), show Events on the guest QR experience. Default off. */
   enabled?: boolean;
+};
+
+export type RestaurantShowcaseSettings = {
+  /** When true (and SHOWCASE is entitled), show About / Gallery on the guest QR experience. Default off. */
+  enabled?: boolean;
+};
+
+export type ShowcasePublishStatus = "DRAFT" | "PUBLISHED";
+
+export type ShowcaseMediaItem = {
+  id: string;
+  type: "IMAGE" | "VIDEO";
+  url: string;
+  posterUrl?: string;
+  caption?: string;
+  sortOrder: number;
+};
+
+export type ShowcaseHighlight = {
+  id: string;
+  title: string;
+  description?: string;
+  sortOrder: number;
+};
+
+/** Optional premium Gallery / About showcase — one document per restaurant. */
+export type RestaurantShowcase = {
+  id: string;
+  restaurantId: string;
+  headline?: string;
+  shortBody?: string;
+  story?: string;
+  heroImageUrl?: string;
+  heroVideoUrl?: string;
+  aboutStatus: ShowcasePublishStatus;
+  galleryStatus: ShowcasePublishStatus;
+  media: ShowcaseMediaItem[];
+  highlights: ShowcaseHighlight[];
+  createdAt: string;
+  updatedAt: string;
 };
 
 // Category

@@ -16,6 +16,7 @@ export const PLAN_ENTITLEMENTS: Record<SubscriptionPlan, FeatureKey[]> = {
     "MEDIA_LIBRARY",
     "RESERVATIONS",
     "EVENTS",
+    "SHOWCASE",
     "CAPTAIN_ACCESS",
     "MENU_IMPORT",
     "POS",
@@ -31,6 +32,7 @@ export const PLAN_ENTITLEMENTS: Record<SubscriptionPlan, FeatureKey[]> = {
     "MEDIA_LIBRARY",
     "RESERVATIONS",
     "EVENTS",
+    "SHOWCASE",
     "CAPTAIN_ACCESS",
     "WIFI",
     "CUSTOM_THEME",
@@ -98,4 +100,21 @@ export function canManageEvents(restaurant: {
  */
 export function isEventsGuestEnabled(restaurant: Pick<Restaurant, "subscriptionPlan" | "subscriptionEnabled" | "featureOverrides" | "eventsSettings">): boolean {
   return canManageEvents(restaurant) && restaurant.eventsSettings?.enabled === true;
+}
+
+/** Plan entitlement for Showcase (Gallery / About) admin tools. */
+export function canManageShowcase(restaurant: {
+  subscriptionPlan?: SubscriptionPlan;
+  subscriptionEnabled?: boolean;
+  featureOverrides?: Record<string, boolean>;
+}): boolean {
+  return hasRestaurantFeature(restaurant, "SHOWCASE");
+}
+
+/**
+ * Guest-facing Showcase visibility: entitled AND restaurant toggle ON.
+ * Default is OFF so ordinary restaurants stay menu-only until they enable it.
+ */
+export function isShowcaseGuestEnabled(restaurant: Pick<Restaurant, "subscriptionPlan" | "subscriptionEnabled" | "featureOverrides" | "showcaseSettings">): boolean {
+  return canManageShowcase(restaurant) && restaurant.showcaseSettings?.enabled === true;
 }

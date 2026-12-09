@@ -466,6 +466,39 @@ export const updateEventsSettingsSchema = z.object({
   enabled: z.boolean(),
 }).strict();
 
+export const updateShowcaseSettingsSchema = z.object({
+  enabled: z.boolean(),
+}).strict();
+
+const showcaseMediaItemSchema = z.object({
+  id: z.string().trim().min(1).max(200).optional(),
+  type: z.enum(["IMAGE", "VIDEO"]),
+  url: z.string().trim().url().max(2000),
+  posterUrl: z.string().trim().url().max(2000).optional().or(z.literal("")),
+  caption: z.string().trim().max(200).optional(),
+  sortOrder: z.number().int().min(0).max(999).optional(),
+});
+
+const showcaseHighlightSchema = z.object({
+  id: z.string().trim().min(1).max(200).optional(),
+  title: z.string().trim().min(1).max(120),
+  description: z.string().trim().max(280).optional(),
+  sortOrder: z.number().int().min(0).max(999).optional(),
+});
+
+export const updateRestaurantShowcaseSchema = z.object({
+  headline: z.string().trim().max(160).optional(),
+  shortBody: z.string().trim().max(400).optional(),
+  story: z.string().trim().max(6000).optional(),
+  heroImageUrl: z.string().trim().url().max(2000).optional().or(z.literal("")),
+  heroVideoUrl: z.string().trim().url().max(2000).optional().or(z.literal("")),
+  aboutStatus: z.enum(["DRAFT", "PUBLISHED"]).optional(),
+  galleryStatus: z.enum(["DRAFT", "PUBLISHED"]).optional(),
+  media: z.array(showcaseMediaItemSchema).max(48).optional(),
+  highlights: z.array(showcaseHighlightSchema).max(16).optional(),
+}).strict();
+export type UpdateRestaurantShowcaseInput = z.infer<typeof updateRestaurantShowcaseSchema>;
+
 export const captainLoginSchema = z.object({
   email: z.string().trim().email().max(254),
   password: z.string().min(1).max(256),
