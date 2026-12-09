@@ -637,7 +637,6 @@ export default function CustomerMenu({
             ) : null}
             {wifiEnabled && <button type="button" onClick={() => setWifiOpen(true)} aria-label={t("wifiTitle")} className="hidden h-11 items-center gap-2 rounded-full border border-[var(--customer-border)] px-4 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-50 sm:inline-flex"><Wifi className="h-4 w-4" /><span className="hidden md:inline">{t("wifi")}</span></button>}
             {showcaseEnabled && <button type="button" onClick={() => setShowcaseOpen(true)} aria-label="Our Story" className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--customer-border)] px-3 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-50 sm:px-4"><Images className="h-4 w-4" /><span className="hidden md:inline">Our Story</span></button>}
-            {eventsEnabled && <button type="button" onClick={() => setEventsOpen(true)} aria-label="Events" className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--customer-border)] px-3 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-50 sm:px-4"><Ticket className="h-4 w-4" /><span className="hidden md:inline">Events</span></button>}
             {reservationsEnabled && <button type="button" onClick={() => setReservationOpen(true)} aria-label={t("reserveTitle")} className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--restaurant-text)] px-3 text-sm font-semibold text-white transition hover:bg-[var(--restaurant-primary)] sm:px-4"><CalendarDays className="h-4 w-4" /><span className="hidden md:inline">{t("reserve")}</span></button>}
           </div>
         </div>
@@ -652,10 +651,7 @@ export default function CustomerMenu({
         extraActions={<>
           {wifiEnabled && <button type="button" onClick={() => setWifiOpen(true)} className={`${heroPill} sm:hidden`}><Wifi className="h-3.5 w-3.5" />{t("wifi")}</button>}
           {showcaseEnabled && <button type="button" onClick={() => setShowcaseOpen(true)} className={heroPill}><Images className="h-3.5 w-3.5" />Our Story</button>}
-          <span className="inline-flex gap-2">
-            {eventsEnabled && <button type="button" onClick={() => setEventsOpen(true)} className={heroPill}><Ticket className="h-3.5 w-3.5" />Events</button>}
-            <button type="button" onClick={surpriseMe} className={heroPill}><Dices className="h-3.5 w-3.5" />{t("surpriseMe")}</button>
-          </span>
+          <button type="button" onClick={surpriseMe} className={heroPill}><Dices className="h-3.5 w-3.5" />{t("surpriseMe")}</button>
         </>}
       />
 
@@ -774,15 +770,30 @@ export default function CustomerMenu({
         </div>
       </footer>
 
-      <button
-        type="button"
-        onClick={surpriseMe}
-        title={t("surpriseHint")}
-        className={`fixed right-3 z-30 inline-flex h-12 items-center gap-2 rounded-full border border-[var(--customer-border)] bg-white pl-2 pr-4 text-sm font-semibold text-neutral-900 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.4)] transition hover:-translate-y-0.5 sm:right-6 ${tableOrderingEnabled && loadedCartKey === cartKey && cart.length > 0 ? "bottom-24" : "bottom-5"}`}
+      <div
+        className={`fixed right-3 z-30 flex flex-col items-end gap-2 sm:right-6 ${tableOrderingEnabled && loadedCartKey === cartKey && cart.length > 0 ? "bottom-24" : "bottom-5"}`}
       >
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--restaurant-text)] text-white"><Dices className="h-4 w-4" /></span>
-        {t("surpriseMe")}
-      </button>
+        {eventsEnabled ? (
+          <button
+            type="button"
+            onClick={() => setEventsOpen(true)}
+            aria-label="Events"
+            className="inline-flex h-12 items-center gap-2 rounded-full border border-[var(--customer-border)] bg-white pl-2 pr-4 text-sm font-semibold text-neutral-900 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.4)] transition hover:-translate-y-0.5"
+          >
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--restaurant-text)] text-white"><Ticket className="h-4 w-4" /></span>
+            Events
+          </button>
+        ) : null}
+        <button
+          type="button"
+          onClick={surpriseMe}
+          title={t("surpriseHint")}
+          className="inline-flex h-12 items-center gap-2 rounded-full border border-[var(--customer-border)] bg-white pl-2 pr-4 text-sm font-semibold text-neutral-900 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.4)] transition hover:-translate-y-0.5"
+        >
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--restaurant-text)] text-white"><Dices className="h-4 w-4" /></span>
+          {t("surpriseMe")}
+        </button>
+      </div>
 
       {selectedDish ? (
         <DishDetailModal

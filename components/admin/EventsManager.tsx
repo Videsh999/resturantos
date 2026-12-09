@@ -317,7 +317,7 @@ export default function EventsManager({
       setEnabled(settings.data.enabled);
       showMessage(
         settings.data.enabled
-          ? "Events is ON — guests will see Events on the QR menu."
+          ? "Events is ON — guests will see the Events button above Surprise me."
           : "Events is OFF — hidden from guests. Your event data is kept.",
         "success",
       );
@@ -512,7 +512,7 @@ export default function EventsManager({
             </div>
             <p className="mt-1 text-sm text-neutral-600">
               {enabled
-                ? "Guests see an Events tab on the QR menu when this is ON."
+                ? "Guests see a floating Events button above Surprise me on the QR menu when this is ON."
                 : "Turn this ON or publish an event — we auto-enable guest Events when you publish so restaurants don’t miss bookings."}
             </p>
           </div>
