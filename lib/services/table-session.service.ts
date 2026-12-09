@@ -1,6 +1,11 @@
-import type { BillSplitMode, PaymentAuditActor, Restaurant, RestaurantTable, TableSession } from "@/types";
+import type { BillSplitMode, PaymentAuditActor, Restaurant, RestaurantOrder, RestaurantTable, TableSession } from "@/types";
 import { consolidateSessionOrders, createBillAllocations } from "@/lib/consolidated-billing";
 import { tableSessionRepository } from "@/lib/repositories/table-session.repository";
+import { tableRepository } from "@/lib/repositories/table.repository";
+import { orderRepository } from "@/lib/repositories/order.repository";
+import type { FloorTableRow, FloorTableStatus } from "@/lib/floor-status";
+
+export type { FloorTableRow, FloorTableStatus } from "@/lib/floor-status";
 
 export class TableSessionServiceError extends Error {
   constructor(message: string, readonly statusCode = 409) { super(message); }
@@ -141,6 +146,144 @@ export class TableSessionService {
     const closed = await tableSessionRepository.close(restaurantId, tableSessionId, actor);
     if (!closed) throw new TableSessionServiceError("This table visit could not be ended. Refresh and try again.");
     return closed;
+  }
+
+  async listFloor(restaurantId: string): Promise<FloorTableRow[]> {
+    const [tables, sessions, openOrders] = await Promise.all([
+      tableRepository.findByRestaurantId(restaurantId),
+      tableSessionRepository.listActiveByRestaurant(restaurantId),
+      orderRepository.findOpenForRestaurant(restaurantId),
+    ]);
+    const sessionByTable = new Map(sessions.map((session) => [session.serviceLocationId, session]));
+    const ordersByTable = new Map<string, RestaurantOrder[]>();
+    for (const order of openOrders) {
+      if (!order.tableId) continue;
+      const list = ordersByTable.get(order.tableId) ?? [];
+      list.push(order);
+      ordersByTable.set(order.tableId, list);
+    }
+    const bills = await Promise.all(
+      sessions.map(async (session) => [session.id, await tableSessionRepository.latestBill(restaurantId, session.id)] as const),
+    );
+    const billBySession = new Map(bills);
+
+    return tables
+      .slice()
+      .sort((a, b) => a.tableNumber - b.tableNumber)
+      .map((table) => {
+        const session = sessionByTable.get(table.id) ?? null;
+        const bill = session ? billBySession.get(session.id) ?? null : null;
+        const tableOrders = ordersByTable.get(table.id) ?? [];
+        const openOrderTotal = tableOrders.reduce((sum, order) => sum + Number(order.total ?? 0), 0);
+        const outstandingAmount = bill ? Number(bill.outstandingAmount ?? 0) : 0;
+        const paidReady = Boolean(bill && bill.status === "PAID" && outstandingAmount <= 0);
+        const unpaidBill = Boolean(bill && outstandingAmount > 0);
+        let status: FloorTableStatus = "FREE";
+        let statusLabel = "Free";
+        if (!table.isActive) {
+          status = "INACTIVE";
+          statusLabel = "Inactive";
+        } else if (unpaidBill) {
+          status = "UNPAID_BILL";
+          statusLabel = "Unpaid bill";
+        } else if (paidReady) {
+          status = "PAID_READY";
+          statusLabel = "Paid · ready to free";
+        } else if (session) {
+          status = "ACTIVE_PARTY";
+          statusLabel = tableOrders.length ? "Active party" : "Active party · no orders";
+        } else if (table.status === "CLEANING") {
+          status = "CLEANING";
+          statusLabel = "Cleaning";
+        } else if (table.status === "OCCUPIED" || table.status === "BILL_REQUESTED" || table.status === "PAYMENT_PENDING" || tableOrders.length) {
+          status = "OCCUPIED";
+          statusLabel = tableOrders.length ? "Occupied" : "Marked occupied";
+        }
+        const canFree = table.isActive && (Boolean(session) || status === "OCCUPIED" || status === "CLEANING" || tableOrders.length > 0);
+        const requiresUnpaidConfirm = Boolean(session && !paidReady);
+        return {
+          table,
+          status,
+          statusLabel,
+          session,
+          bill,
+          openOrderCount: tableOrders.length,
+          openOrderTotal,
+          outstandingAmount,
+          canFree,
+          requiresUnpaidConfirm,
+        };
+      });
+  }
+
+  /**
+   * Admin free-table: paid visits use the same close path as captain;
+   * unpaid / abandoned parties require confirmUnpaid and force-release (void + cancel).
+   */
+  async freeTable(
+    restaurantId: string,
+    tableId: string,
+    actor: PaymentAuditActor,
+    options: { confirmUnpaid?: boolean; organizationId?: string } = {},
+  ) {
+    const table = await tableRepository.findByRestaurantAndId(restaurantId, tableId);
+    if (!table) throw new TableSessionServiceError("Table not found.", 404);
+    if (!table.isActive) throw new TableSessionServiceError("This table is inactive.", 409);
+
+    let session = await tableSessionRepository.findActive(restaurantId, tableId);
+    const openOrders = await orderRepository.findOpenForTable(restaurantId, tableId);
+    if (!session && openOrders.length) {
+      // Attach legacy open orders into a session so release stays atomic.
+      const ensured = await tableSessionRepository.ensureActive({
+        organizationId: options.organizationId,
+        restaurantId,
+        serviceLocationId: table.id,
+        tableNumberSnapshot: table.tableNumber,
+        locationType: table.locationType ?? "TABLE",
+        openedBy: actor,
+        guestCount: undefined,
+        customerReference: undefined,
+        closedAt: undefined,
+        closedBy: undefined,
+      });
+      await tableSessionRepository.attachLegacyOpenOrders(restaurantId, table.id, ensured.id);
+      session = ensured;
+    }
+
+    if (session) {
+      const bill = await tableSessionRepository.latestBill(restaurantId, session.id);
+      const paidReady = Boolean(bill && bill.status === "PAID" && Number(bill.outstandingAmount) <= 0);
+      if (paidReady) {
+        // Same close path captains use after a fully paid bill.
+        const closed = await this.close(restaurantId, session.id, actor);
+        return { mode: "CLOSED" as const, session: closed, table: await tableRepository.findByRestaurantAndId(restaurantId, tableId) };
+      }
+      if (!options.confirmUnpaid) {
+        const outstanding = bill ? Number(bill.outstandingAmount) : 0;
+        throw new TableSessionServiceError(
+          outstanding > 0
+            ? `This table still has ₹${outstanding.toFixed(2)} unpaid. Confirm to void the bill, cancel open orders, and free the table.`
+            : "This table has an active party that is not fully paid. Confirm to cancel the visit and free the table.",
+          409,
+        );
+      }
+      const released = await tableSessionRepository.forceRelease(
+        restaurantId,
+        session.id,
+        actor,
+        "Admin freed table — active party cleared (bill voided / open orders cancelled).",
+      );
+      if (!released) throw new TableSessionServiceError("Unable to free this table. Refresh and try again.");
+      return { mode: "FORCE_RELEASED" as const, session: released, table: await tableRepository.findByRestaurantAndId(restaurantId, tableId) };
+    }
+
+    if (table.status !== "OPEN") {
+      const updated = await tableRepository.setFloorStatus(restaurantId, tableId, "OPEN");
+      if (!updated) throw new TableSessionServiceError("Unable to free this table. Refresh and try again.");
+      return { mode: "STATUS_RESET" as const, session: null, table: updated };
+    }
+
+    throw new TableSessionServiceError("This table is already free.", 409);
   }
 
   async move(restaurantId: string, tableSessionId: string, destination: { id: string; tableNumber: number; locationType: "TABLE" | "ROOM" }) {

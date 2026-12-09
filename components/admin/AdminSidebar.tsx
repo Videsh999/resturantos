@@ -14,6 +14,7 @@ import {
   Image as ImageIcon,
   ExternalLink,
   QrCode,
+  LayoutGrid,
   ClipboardList,
   Users,
   CalendarDays,
@@ -104,7 +105,12 @@ export default function AdminSidebar({
         features.HARDWARE_LOCAL_CONNECTOR
           ? [{ label: "Devices", href: buildRoute("/devices"), icon: Cpu }]
           : []),
-        ...(features.TABLE_MANAGEMENT ? [{ label: "Tables & QR", href: buildRoute("/tables"), icon: QrCode }] : []),
+        ...(features.TABLE_MANAGEMENT
+          ? [
+              { label: "Floor status", href: buildRoute("/floor"), icon: LayoutGrid },
+              { label: "Tables & QR", href: buildRoute("/tables"), icon: QrCode },
+            ]
+          : []),
         ...(features.RESERVATIONS ? [{ label: "Reservations", href: buildRoute("/reservations"), icon: CalendarDays }] : []),
         ...(features.EVENTS ? [{ label: "Events", href: buildRoute("/events"), icon: Ticket }] : []),
         ...(features.SHOWCASE ? [{ label: "Gallery & Story", href: buildRoute("/showcase"), icon: Images }] : []),

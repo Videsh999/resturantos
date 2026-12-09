@@ -11,6 +11,17 @@ export class TableSessionRepository {
     return row ? toDomain<TableSession>(row) : null;
   }
 
+  async listActiveByRestaurant(restaurantId: string) {
+    await connectToDatabase();
+    const rows = await TableSessionModel.find({
+      restaurantId,
+      status: { $in: ["ACTIVE", "BILLING", "PAYMENT_PENDING"] },
+    })
+      .sort({ openedAt: 1 })
+      .lean();
+    return rows.map((row) => toDomain<TableSession>(row));
+  }
+
   async findById(restaurantId: string, id: string) {
     await connectToDatabase();
     const row = await TableSessionModel.findOne({ restaurantId, id }).lean();
@@ -226,6 +237,105 @@ export class TableSessionRepository {
         return toDomain<TableSession>(row);
       });
       return closed ?? null;
+    } finally {
+      await transaction.endSession();
+    }
+  }
+
+  /**
+   * Admin/captain escape hatch: end an unpaid or abandoned visit.
+   * Voids unpaid bills, cancels open orders, marks the session CANCELLED, and opens the table.
+   */
+  async forceRelease(restaurantId: string, id: string, actor: PaymentAuditActor, reason: string) {
+    await connectToDatabase();
+    const now = new Date().toISOString();
+    const transaction = await TableSessionModel.startSession();
+    try {
+      const released = await transaction.withTransaction(async () => {
+        const session = await TableSessionModel.findOne({
+          restaurantId,
+          id,
+          status: { $in: ["ACTIVE", "BILLING", "PAYMENT_PENDING"] },
+        })
+          .session(transaction)
+          .lean();
+        if (!session) return null;
+
+        const bill = await MasterBillModel.findOne({ restaurantId, tableSessionId: id })
+          .sort({ version: -1 })
+          .session(transaction)
+          .lean();
+        if (bill && bill.status === "PAID" && Number(bill.outstandingAmount) <= 0) {
+          throw new Error("This bill is paid. Close the visit normally instead of forcing a release.");
+        }
+        if (bill && !["PAID", "VOID", "SUPERSEDED"].includes(String(bill.status))) {
+          await MasterBillModel.updateOne(
+            { restaurantId, id: bill.id, version: bill.version },
+            { $set: { status: "VOID", outstandingAmount: 0, updatedAt: now } },
+            { session: transaction },
+          );
+        }
+
+        const openOrders = await OrderModel.find({
+          restaurantId,
+          tableSessionId: id,
+          status: { $nin: ["COMPLETED", "CANCELLED", "REJECTED", "REFUNDED"] },
+        })
+          .session(transaction)
+          .lean();
+        for (const order of openOrders) {
+          await OrderModel.updateOne(
+            {
+              restaurantId,
+              id: order.id,
+              tableSessionId: id,
+              status: { $nin: ["COMPLETED", "CANCELLED", "REJECTED", "REFUNDED"] },
+            },
+            {
+              $set: {
+                status: "CANCELLED",
+                updatedAt: now,
+                "payment.status": (order as { payment?: { status?: string } }).payment?.status === "PAID" ? "PAID" : "UNPAID",
+              },
+              $push: {
+                events: {
+                  id: `event-${randomUUID()}`,
+                  type: "STATUS_CHANGED",
+                  at: now,
+                  actor,
+                  message: reason,
+                  meta: { to: "CANCELLED", tableSessionId: id, forceRelease: true },
+                },
+              },
+            },
+            { session: transaction },
+          );
+        }
+
+        const row = await TableSessionModel.findOneAndUpdate(
+          { restaurantId, id, status: { $in: ["ACTIVE", "BILLING", "PAYMENT_PENDING"] }, version: session.version },
+          {
+            $set: {
+              status: "CANCELLED",
+              billingStatus: "VOID",
+              closedAt: now,
+              closedBy: actor,
+              updatedAt: now,
+            },
+            $inc: { version: 1 },
+          },
+          { new: true, session: transaction },
+        ).lean();
+        if (!row) throw new Error("This table visit changed concurrently. Refresh and try again.");
+
+        await TableModel.updateOne(
+          { restaurantId, id: row.serviceLocationId, status: { $ne: "CLOSED" } },
+          { $set: { status: "OPEN", updatedAt: now } },
+          { session: transaction },
+        );
+        return toDomain<TableSession>(row);
+      });
+      return released ?? null;
     } finally {
       await transaction.endSession();
     }
