@@ -20,6 +20,8 @@ const sectionTitles: Record<string, string> = {
   orders: "Orders",
   tables: "Tables & QR",
   reservations: "Reservations",
+  events: "Events",
+  showcase: "Gallery & Our Story",
   captains: "Captains",
   profile: "Restaurant profile",
   availability: "Availability",

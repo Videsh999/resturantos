@@ -103,10 +103,10 @@ export default function ShowcaseManager({
       });
       setEnabled(settings.enabled);
       setMessage(settings.enabled
-        ? "Showcase is ON — guests will see About on the QR menu."
-        : "Showcase is OFF — hidden from guests. Your content is kept.");
+        ? "Gallery & Our Story is ON — guests will see it on the QR menu."
+        : "Gallery & Our Story is OFF — hidden from guests. Your content is kept.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Unable to update Showcase setting.");
+      setMessage(error instanceof Error ? error.message : "Unable to update Gallery & Story setting.");
     } finally {
       setToggling(false);
     }
@@ -176,9 +176,9 @@ export default function ShowcaseManager({
     <div className="space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-neutral-900 sm:text-3xl">Showcase</h1>
+          <h1 className="text-2xl font-bold text-neutral-900 sm:text-3xl">Gallery & Our Story</h1>
           <p className="mt-1 max-w-2xl text-sm text-neutral-500">
-            Tell your story and present a calm, premium gallery for guests — separate from menu and events.
+            Publish your story and a calm, premium gallery for guests — separate from menu and events.
           </p>
         </div>
         <button type="button" onClick={() => void refresh()} aria-label="Refresh showcase" className="grid h-10 w-10 place-items-center rounded-xl border border-neutral-300 text-neutral-700">
@@ -188,9 +188,9 @@ export default function ShowcaseManager({
 
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5">
         <div>
-          <h2 className="text-sm font-bold text-neutral-900">Enable Showcase</h2>
+          <h2 className="text-sm font-bold text-neutral-900">Show on guest QR menu</h2>
           <p className="mt-1 text-sm text-neutral-500">
-            When ON, guests see About on the QR menu. When OFF, Showcase stays hidden but your content is kept.
+            When ON, guests see Our Story & Gallery on the QR menu. When OFF, it stays hidden but your content is kept.
           </p>
         </div>
         <button
@@ -225,7 +225,7 @@ export default function ShowcaseManager({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-neutral-700" />
-              <h2 className="text-sm font-bold text-neutral-900">About / story</h2>
+              <h2 className="text-sm font-bold text-neutral-900">Our Story</h2>
             </div>
             <label className="text-xs text-neutral-500">
               Visibility
@@ -348,10 +348,10 @@ export default function ShowcaseManager({
 
         <div className="flex flex-wrap items-center gap-3">
           <button type="submit" disabled={saving} className="inline-flex h-11 items-center rounded-xl bg-neutral-900 px-5 text-sm font-bold text-white disabled:opacity-50">
-            {saving ? "Saving…" : "Save showcase"}
+            {saving ? "Saving…" : "Save Gallery & Story"}
           </button>
           <p className="text-xs text-neutral-500">
-            Draft content stays private. Only Published about/gallery appears for guests when Showcase is ON.
+            Draft content stays private. Only Published story/gallery appears for guests when this module is ON for the QR menu.
           </p>
         </div>
       </form>

@@ -12,6 +12,16 @@ import { DEFAULT_PLAN, PLAN_ENTITLEMENTS, hasRestaurantFeature } from "@/lib/fea
 
 const featureKeys: FeatureKey[] = ["VIDEO_MENU", "TABLE_MANAGEMENT", "TABLE_ORDERING", "ORDER_MANAGEMENT", "MEDIA_LIBRARY", "RESERVATIONS", "EVENTS", "SHOWCASE", "CAPTAIN_ACCESS", "WIFI", "CUSTOM_THEME", "ANALYTICS", "MENU_IMPORT", "POS", "KITCHEN_DISPLAY", "INVENTORY", "PROCUREMENT", "CRM_LOYALTY", "MULTI_OUTLET", "AI_BUSINESS_ASSISTANT", "AI_SALES_FORECAST", "AI_INVENTORY_INTELLIGENCE", "AI_MENU_INTELLIGENCE", "AI_OPERATIONAL_ALERTS", "HARDWARE_SIMULATOR", "HARDWARE_PRINTING", "HARDWARE_CASH_DRAWER", "HARDWARE_BARCODE", "HARDWARE_PAYMENT_TERMINAL", "HARDWARE_CUSTOMER_DISPLAY", "HARDWARE_LOCAL_CONNECTOR", "INTERNAL_TRACKING"];
 
+const featureLabels: Partial<Record<FeatureKey, string>> = {
+  EVENTS: "events (client admin + QR)",
+  SHOWCASE: "showcase — gallery & our story",
+  RESERVATIONS: "reservations",
+};
+
+function formatFeatureLabel(feature: FeatureKey) {
+  return featureLabels[feature] ?? feature.replace(/_/g, " ").toLowerCase();
+}
+
 type RestaurantFields = {
   name: string;
   slug: string;
@@ -423,7 +433,7 @@ export default function RestaurantEditor({
                   const configuredAccess = override ?? planAccess;
                   return <>
                     <div className="flex items-center justify-between gap-3">
-                      <p className="font-medium">{feature.replace(/_/g, " ").toLowerCase()}</p>
+                      <p className="font-medium">{formatFeatureLabel(feature)}</p>
                       <button
                         type="button"
                         role="switch"

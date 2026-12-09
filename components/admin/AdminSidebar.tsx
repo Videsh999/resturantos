@@ -106,7 +106,7 @@ export default function AdminSidebar({
         ...(features.TABLE_MANAGEMENT ? [{ label: "Tables & QR", href: buildRoute("/tables"), icon: QrCode }] : []),
         ...(features.RESERVATIONS ? [{ label: "Reservations", href: buildRoute("/reservations"), icon: CalendarDays }] : []),
         ...(features.EVENTS ? [{ label: "Events", href: buildRoute("/events"), icon: Ticket }] : []),
-        ...(features.SHOWCASE ? [{ label: "Showcase", href: buildRoute("/showcase"), icon: Images }] : []),
+        ...(features.SHOWCASE ? [{ label: "Gallery & Story", href: buildRoute("/showcase"), icon: Images }] : []),
         ...(features.CAPTAIN_ACCESS ? [{ label: "Captains", href: buildRoute("/captains"), icon: Users }] : []),
       ],
     },

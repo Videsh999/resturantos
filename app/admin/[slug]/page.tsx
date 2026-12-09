@@ -114,7 +114,7 @@ export default async function AdminRestaurantDashboardPage({
       { label: "Published events", value: String(publishedEvents), hint: `${events.length} total events`, icon: Ticket, href: `/admin/${slug}/events` },
     ] : []),
     ...(features.SHOWCASE ? [
-      { label: "Showcase media", value: String(showcase?.media.length ?? 0), hint: showcasePublished ? "Published for guests" : "Still in draft", icon: Images, href: `/admin/${slug}/showcase` },
+      { label: "Gallery & story", value: String(showcase?.media.length ?? 0), hint: showcasePublished ? "Published for guests" : "Still in draft", icon: Images, href: `/admin/${slug}/showcase` },
     ] : []),
   ];
 
@@ -126,7 +126,7 @@ export default async function AdminRestaurantDashboardPage({
     ...(features.TABLE_MANAGEMENT ? [{ label: "Add tables and print QR codes", body: "Add all your tables at once, then print a QR card for each.", href: `/admin/${slug}/tables`, done: tables.length > 0 }] : []),
     ...(features.WIFI ? [{ label: "Share your Wi-Fi", body: "Guests can copy the password straight from the menu.", href: `/admin/${slug}/profile`, done: Boolean(wifi) }] : []),
     ...(features.EVENTS ? [{ label: "Publish your first event", body: "Tickets, VIP tables and guest list for clubs, pubs and lounges.", href: `/admin/${slug}/events`, done: publishedEvents > 0 }] : []),
-    ...(features.SHOWCASE ? [{ label: "Publish your showcase", body: "Share your story and gallery for premium guest discovery.", href: `/admin/${slug}/showcase`, done: showcasePublished }] : []),
+    ...(features.SHOWCASE ? [{ label: "Publish Gallery & Our Story", body: "Share your story and gallery for premium guest discovery.", href: `/admin/${slug}/showcase`, done: showcasePublished }] : []),
     ...(features.CAPTAIN_ACCESS ? [{ label: "Invite your floor staff", body: "Captains get their own login for orders and tables.", href: `/admin/${slug}/captains`, done: captains.length > 0 }] : []),
   ];
   const stepsDone = setupSteps.filter((step) => step.done).length;
@@ -139,7 +139,7 @@ export default async function AdminRestaurantDashboardPage({
     { label: "Profile", body: "Branding, contact, Wi-Fi", href: `/admin/${slug}/profile`, icon: Store },
     { label: "Availability", body: "Open hours & items", href: `/admin/${slug}/availability`, icon: Clock },
     ...(features.EVENTS ? [{ label: "Events", body: "Tickets, VIP & guest list", href: `/admin/${slug}/events`, icon: Ticket }] : []),
-    ...(features.SHOWCASE ? [{ label: "Showcase", body: "Story, gallery & pride", href: `/admin/${slug}/showcase`, icon: Images }] : []),
+    ...(features.SHOWCASE ? [{ label: "Gallery & Story", body: "Our story, gallery & pride", href: `/admin/${slug}/showcase`, icon: Images }] : []),
     ...(features.CAPTAIN_ACCESS ? [{ label: "Captains", body: "Floor staff accounts", href: `/admin/${slug}/captains`, icon: Users }] : []),
   ];
 

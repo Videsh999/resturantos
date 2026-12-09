@@ -307,7 +307,7 @@ export default function EventsManager({
 
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5">
         <div>
-          <h2 className="text-sm font-bold text-neutral-900">Enable Events</h2>
+          <h2 className="text-sm font-bold text-neutral-900">Show on guest QR menu</h2>
           <p className="mt-1 text-sm text-neutral-500">
             When ON, guests see Events on the QR menu. When OFF, Events stays hidden but your data is kept.
           </p>

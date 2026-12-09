@@ -30,7 +30,16 @@ export function classifyApiRequest(method: string, pathname: string): ApiAuthCla
     method === "POST" &&
     (pathname === "/api/public/reservations/availability" ||
       pathname === "/api/public/reservations" ||
-      pathname === "/api/public/orders")
+      pathname === "/api/public/orders" ||
+      pathname === "/api/public/events/bookings")
+  ) {
+    return "public";
+  }
+
+  // Guest Events / Showcase (Gallery & Our Story) — handlers still enforce entitlement + restaurant enable.
+  if (
+    method === "GET" &&
+    (pathname === "/api/public/events" || pathname === "/api/public/showcase")
   ) {
     return "public";
   }

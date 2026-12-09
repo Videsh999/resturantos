@@ -47,3 +47,15 @@ test("guest loyalty routes stay public so register/login/reset work without staf
   assert.equal(classifyApiRequest("POST", "/api/public/loyalty/logout"), "public");
   assert.equal(apiSessionAllowed("public", { restaurantAdmin: false, superAdmin: false, captain: false }), true);
 });
+
+test("guest events and showcase routes stay public so QR menus work without staff cookies", () => {
+  assert.equal(classifyApiRequest("GET", "/api/public/events"), "public");
+  assert.equal(classifyApiRequest("POST", "/api/public/events/bookings"), "public");
+  assert.equal(classifyApiRequest("GET", "/api/public/showcase"), "public");
+  assert.equal(classifyApiRequest("PATCH", "/api/public/events"), "staff");
+  assert.equal(classifyApiRequest("POST", "/api/public/showcase"), "staff");
+  assert.equal(classifyApiRequest("GET", "/api/events"), "staff");
+  assert.equal(classifyApiRequest("GET", "/api/showcase"), "staff");
+  assert.equal(classifyApiRequest("PATCH", "/api/admin/events-settings"), "restaurant_admin");
+  assert.equal(classifyApiRequest("PATCH", "/api/admin/showcase-settings"), "restaurant_admin");
+});

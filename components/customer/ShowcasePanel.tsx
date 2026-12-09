@@ -98,14 +98,14 @@ export default function ShowcasePanel({
     };
   }, [restaurantSlug]);
 
-  const title = data?.headline?.trim() || restaurantName || "About";
+  const title = data?.headline?.trim() || restaurantName || "Our Story";
 
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-6">
       <section
         role="dialog"
         aria-modal="true"
-        aria-label="About"
+        aria-label="Our Story"
         className="flex max-h-[96dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[28px] bg-[#F7F3EC] shadow-2xl sm:max-h-[90vh] sm:rounded-[28px]"
       >
         <header className="flex items-center justify-between gap-3 border-b border-[#E7DFD4] px-4 py-3.5 sm:px-5">
@@ -114,7 +114,7 @@ export default function ShowcasePanel({
               <ArrowLeft className="h-4 w-4" />
             </button>
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A7B62]">About</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A7B62]">Our Story</p>
               <h2 className="truncate text-base font-semibold text-[#2D2926]">{title}</h2>
             </div>
           </div>
