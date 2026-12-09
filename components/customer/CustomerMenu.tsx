@@ -652,22 +652,19 @@ export default function CustomerMenu({
         extraActions={<>
           {wifiEnabled && <button type="button" onClick={() => setWifiOpen(true)} className={`${heroPill} sm:hidden`}><Wifi className="h-3.5 w-3.5" />{t("wifi")}</button>}
           {showcaseEnabled && <button type="button" onClick={() => setShowcaseOpen(true)} className={heroPill}><Images className="h-3.5 w-3.5" />Our Story</button>}
-          {eventsEnabled && <button type="button" onClick={() => setEventsOpen(true)} className={heroPill}><Ticket className="h-3.5 w-3.5" />Events</button>}
-          <button type="button" onClick={surpriseMe} className={heroPill}><Dices className="h-3.5 w-3.5" />{t("surpriseMe")}</button>
+          <span className="inline-flex gap-2">
+            {eventsEnabled && <button type="button" onClick={() => setEventsOpen(true)} className={heroPill}><Ticket className="h-3.5 w-3.5" />Events</button>}
+            <button type="button" onClick={surpriseMe} className={heroPill}><Dices className="h-3.5 w-3.5" />{t("surpriseMe")}</button>
+          </span>
         </>}
       />
 
-      {(eventsEnabled || reservationsEnabled || showcaseEnabled) && (
+      {(reservationsEnabled || showcaseEnabled) && (
         <nav aria-label="Guest sections" className="mx-auto mt-4 flex max-w-7xl gap-2 overflow-x-auto px-4 sm:px-6 lg:px-8">
           <span className="inline-flex h-10 shrink-0 items-center rounded-full bg-[var(--restaurant-text)] px-4 text-sm font-semibold text-white">Menu</span>
           {showcaseEnabled && (
             <button type="button" onClick={() => setShowcaseOpen(true)} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[var(--customer-border)] bg-white/80 px-4 text-sm font-semibold text-neutral-800">
               <Images className="h-3.5 w-3.5" /> Our Story
-            </button>
-          )}
-          {eventsEnabled && (
-            <button type="button" onClick={() => setEventsOpen(true)} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[var(--customer-border)] bg-white/80 px-4 text-sm font-semibold text-neutral-800">
-              <Ticket className="h-3.5 w-3.5" /> Events
             </button>
           )}
           {reservationsEnabled && (
