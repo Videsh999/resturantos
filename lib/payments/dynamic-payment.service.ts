@@ -39,7 +39,7 @@ export async function createDynamicUpiRequest(input: {
     description: `${input.restaurant.name} Bill #${input.order.orderNumber}`,
     expiresAt,
     notes: {
-      tronx_reference: paymentReferenceId,
+      counter_reference: paymentReferenceId,
       restaurant_id: input.restaurant.id,
       organization_id: input.restaurant.organizationId ?? input.restaurant.id,
       outlet_id: input.restaurant.id,

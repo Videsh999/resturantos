@@ -10,11 +10,11 @@ import { tableSessionService } from "../lib/services/table-session.service";
 
 const uri = process.env.MONGODB_URI ?? "";
 const parsed = new URL(uri);
-if (parsed.hostname !== "127.0.0.1" || parsed.port !== "27019" || parsed.pathname !== "/tronx_qa") {
-  throw new Error("Refusing to run: use the isolated mongodb://127.0.0.1:27019/tronx_qa database.");
+if (parsed.hostname !== "127.0.0.1" || parsed.port !== "27019" || parsed.pathname !== "/counter_qa") {
+  throw new Error("Refusing to run: use the isolated mongodb://127.0.0.1:27019/counter_qa database.");
 }
 
-const restaurantId = "tronx-demo-kitchen";
+const restaurantId = "counter-demo-kitchen";
 const actor = { role: "CAPTAIN" as const, id: "local-qa-captain", name: "Demo Captain" };
 
 async function main() {

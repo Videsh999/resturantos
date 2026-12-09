@@ -28,7 +28,7 @@ POS / KDS / Admin UI
    simulator/*  |  future: printer/cash-drawer/… / local connector
 ```
 
-Cloud browser sessions **never** claim USB/Bluetooth connection. Real hardware requires a future local **TRONX Device Connector** implementing the same adapter contract.
+Cloud browser sessions **never** claim USB/Bluetooth connection. Real hardware requires a future local **Counter Device Connector** implementing the same adapter contract.
 
 ## Sequence
 

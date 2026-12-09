@@ -15,7 +15,7 @@ export function localDateKey(iso: string, timeZone = "Asia/Kolkata"): string {
 }
 
 export function startOfLocalDayIso(dateKey: string, timeZone = "Asia/Kolkata"): string {
-  // Interpret dateKey as local midnight via iterative offset (sufficient for TRONX day buckets).
+  // Interpret dateKey as local midnight via iterative offset (sufficient for Counter day buckets).
   const probe = new Date(`${dateKey}T00:00:00.000Z`);
   const asLocal = localDateKey(probe.toISOString(), timeZone);
   const diffDays =

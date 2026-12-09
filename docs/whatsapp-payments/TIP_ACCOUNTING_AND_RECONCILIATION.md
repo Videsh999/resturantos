@@ -9,7 +9,7 @@
 
 # Tip Accounting & Reconciliation
 > **DRAFT — Finance Manager, 2026-11-07, pending Founder/CEO review.**
-> Sources: `FOUNDER_ORDER_2026-11-07.md` (this folder); `../TRONX_PRO_MAX_TASK_BOARD.md`; `/workspace/tronx-hq/projects/tasks.csv`. `PROVIDER_CAPABILITY_RESEARCH.md` did **not exist** at time of writing, so every provider fee, settlement timeline, capability, and report format below is **TBD**. The amounts are INR. Bill arithmetic belongs to `calculateRestaurantBill` (`lib/billing/calculate-bill.ts`). It exists in the ROS repo but not on the box, and Backend will supply its outputs. This doc defines no tax rules of its own. Provider facts remain TBD until PROVIDER_CAPABILITY_RESEARCH.md arrives from the CEO.
+> Sources: `FOUNDER_ORDER_2026-11-07.md` (this folder); `../COUNTER_PRO_MAX_TASK_BOARD.md`; `/workspace/counter-hq/projects/tasks.csv`. `PROVIDER_CAPABILITY_RESEARCH.md` did **not exist** at time of writing, so every provider fee, settlement timeline, capability, and report format below is **TBD**. The amounts are INR. Bill arithmetic belongs to `calculateRestaurantBill` (`lib/billing/calculate-bill.ts`). It exists in the ROS repo but not on the box, and Backend will supply its outputs. This doc defines no tax rules of its own. Provider facts remain TBD until PROVIDER_CAPABILITY_RESEARCH.md arrives from the CEO.
 
 ## 1. Principles (from Founder order 2)
 - ENABLE_CUSTOMER_TIPS is default OFF. When off, no tip lines appear except on historical records.
@@ -34,10 +34,10 @@ amount, currency=INR, selectionSource (none/fixed/percentage/custom), confirmati
 | Food & beverage sales (existing) | From `calculateRestaurantBill` |
 | Output taxes (existing) | From `calculateRestaurantBill` only. No tax is computed on the tip until the CA confirms treatment |
 | **Customer Tips Payable / Held** (liability, proposed) | Credited when a payment carrying a tip is VERIFIED |
-| Tip Payouts | Debit Tips Payable when the outlet pays out under its policy (recorded by the restaurant; TRONX holds no money) |
+| Tip Payouts | Debit Tips Payable when the outlet pays out under its policy (recorded by the restaurant; Counter holds no money) |
 | Tip Refunds | Reverses Tips Payable when a payment is refunded |
 
-Classifying tips as a liability rather than income is a **proposal for the CA**. Money settles to the restaurant's merchant account (Founder order), so TRONX records but never holds or distributes tips.
+Classifying tips as a liability rather than income is a **proposal for the CA**. Money settles to the restaurant's merchant account (Founder order), so Counter records but never holds or distributes tips.
 
 ## 4. Reconciliation
 - Settlement lines are gross (bill + tip). Split them via ledger allocation: tip = the confirmed tip on that bill version. Partial payments allocate bill components first and the tip last (D4, PAYMENT_WORKFLOWS.md §4).

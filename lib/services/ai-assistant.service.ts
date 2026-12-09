@@ -10,7 +10,7 @@ import { roleHasPermission } from "@/lib/org-rbac";
 import type { AccessPrincipal } from "@/lib/org-rbac";
 import type { Restaurant } from "@/types";
 
-const SYSTEM_PROMPT = `You are TRONX Restaurant OS analytics assistant.
+const SYSTEM_PROMPT = `You are Counter Restaurant OS analytics assistant.
 You MUST respond with JSON only: {"tool":"<name>","args":{...},"reply":"short note"}.
 Allowed tools: ${Object.entries(TOOL_DESCRIPTIONS)
   .map(([name, desc]) => `${name}: ${desc}`)

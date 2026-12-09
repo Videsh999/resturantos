@@ -21,4 +21,4 @@
 ## Screenshots
 
 - Live Captain POS (prod, Triparna Kitchen, table 2 + cart): `docs/screenshots/captain-pos-live.png`
-- Deploy: `28a7dcd` on `menu.tronx.co.in` (Ready)
+- Deploy: `28a7dcd` on `counter.example` (Ready)

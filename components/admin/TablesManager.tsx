@@ -312,7 +312,7 @@ export default function TablesManager({ initialTables, initialOrders = [], resta
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={url} alt="" className="mx-auto mt-4 h-56 w-56" />
               <p className="mt-3 text-base font-semibold">Scan to see the menu &amp; order</p>
-              <p className="text-xs text-neutral-500">Powered by TRONX</p>
+              <p className="text-xs text-neutral-500">Powered by Counter</p>
             </div>
           ))}
         </div>

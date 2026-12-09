@@ -1,6 +1,6 @@
-# TRONX Restaurant
+# Counter Restaurant
 
-TRONX is a digital restaurant menu with a public customer menu and an authenticated admin console for managing restaurants, categories, dishes, add-ons, availability, and media.
+Counter is a digital restaurant menu with a public customer menu and an authenticated admin console for managing restaurants, categories, dishes, add-ons, availability, and media.
 
 ## Stack
 

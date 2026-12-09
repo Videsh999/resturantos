@@ -1,6 +1,6 @@
 # ADR plan
 
-Status of every file in this directory is **Proposed**. Proposed author for 0001–0005: TRONX BACKEND ENGINEER. That author line is **pending CTO confirmation**. ADR 0005 covers KOT failure alerts and retries. No KOT ADR was numbered 0006, so none was renumbered to 0012. ADRs 0006–0011 are the CTO payment and WhatsApp records, also Proposed. The CTO accepts an ADR by changing its status in a later review. These documents record the decision the Pro Max wave is aiming at. They do not change application code.
+Status of every file in this directory is **Proposed**. Proposed author for 0001–0005: Counter BACKEND ENGINEER. That author line is **pending CTO confirmation**. ADR 0005 covers KOT failure alerts and retries. No KOT ADR was numbered 0006, so none was renumbered to 0012. ADRs 0006–0011 are the CTO payment and WhatsApp records, also Proposed. The CTO accepts an ADR by changing its status in a later review. These documents record the decision the Pro Max wave is aiming at. They do not change application code.
 
 | ADR | Title |
 | --- | --- |
@@ -16,4 +16,4 @@ Status of every file in this directory is **Proposed**. Proposed author for 0001
 | [0010](0010-optional-tip-ledger.md) | Optional tips as a separate ledger component |
 | [0011](0011-whatsapp-tenant-messaging.md) | Tenant-isolated WhatsApp billing messages |
 
-Related audit docs: `docs/pro-max/TRONX_PRO_MAX_ARCHITECTURE.md`, `docs/pro-max/PATH_OWNERS.md`, `docs/pro-max/TRONX_PRO_MAX_FINDINGS.md`.
+Related audit docs: `docs/pro-max/COUNTER_PRO_MAX_ARCHITECTURE.md`, `docs/pro-max/PATH_OWNERS.md`, `docs/pro-max/COUNTER_PRO_MAX_FINDINGS.md`.

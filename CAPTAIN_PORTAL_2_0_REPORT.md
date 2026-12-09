@@ -48,4 +48,4 @@
 - Guest count on order is not yet patched via SET_GUEST_COUNT (UI collects; note/request path works).
 - Shift summary is calendar-day based, not POS shift clock-in.
 - Full-project `tsc` hung in this environment when the Next plugin/`@types` resolution stalled; billing unit suite and scoped edits were verified instead. Re-run `npm run typecheck` / `npm run build` locally.
-- Demo restaurant seed for “TRONX Captain & Billing Demo” should be run via existing demo seed scripts when Atlas is available.
+- Demo restaurant seed for “Counter Captain & Billing Demo” should be run via existing demo seed scripts when Atlas is available.

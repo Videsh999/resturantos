@@ -6,9 +6,9 @@ import { CategoryModel, DishModel, RestaurantModel, TableModel } from "@/lib/db/
 import { restaurantAdminService } from "@/lib/services/restaurant-admin.service";
 
 export const DEMO_KITCHEN = {
-  restaurantId: "tronx-demo-kitchen",
-  slug: "tronx-demo-kitchen",
-  adminEmail: "demo@tronx.local",
+  restaurantId: "counter-demo-kitchen",
+  slug: "counter-demo-kitchen",
+  adminEmail: "demo@counter.local",
   adminPassword: "DemoKitchen!2026",
 } as const;
 
@@ -21,7 +21,7 @@ async function upsertById(
 }
 
 function loadMenuRows(): Record<string, unknown>[] {
-  const path = join(process.cwd(), "fixtures", "tronx-demo-kitchen-menu.xlsx");
+  const path = join(process.cwd(), "fixtures", "counter-demo-kitchen-menu.xlsx");
   if (!existsSync(path)) {
     throw new Error(`Missing ${path}. Run: npm run demo:workbook`);
   }
@@ -32,7 +32,7 @@ function loadMenuRows(): Record<string, unknown>[] {
   return XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet);
 }
 
-export async function seedTronxDemoKitchen() {
+export async function seedCounterDemoKitchen() {
   if (process.env.NODE_ENV === "production" && process.env.ALLOW_PRODUCTION_SEED !== "true") {
     throw new Error("Refusing to seed in production without ALLOW_PRODUCTION_SEED=true");
   }
@@ -43,10 +43,10 @@ export async function seedTronxDemoKitchen() {
     DEMO_KITCHEN;
 
   await upsertById(RestaurantModel, RESTAURANT_ID, {
-    name: "TRONX Demo Kitchen",
+    name: "Counter Demo Kitchen",
     slug: SLUG,
     tagline: "Audit & demo outlet — synthetic data only",
-    description: "Isolated demo restaurant for TRONX production-readiness testing.",
+    description: "Isolated demo restaurant for Counter production-readiness testing.",
     isOpen: true,
     isActive: true,
     currency: "INR",

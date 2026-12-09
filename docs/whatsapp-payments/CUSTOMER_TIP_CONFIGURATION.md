@@ -1,6 +1,6 @@
 # CUSTOMER_TIP_CONFIGURATION.md
 
-**Task:** ROS-E15-T018 · **Owner:** TRONX UI UX DESIGNER · **Reviewers:** TRONX CTO + TRONX FINANCE MANAGER
+**Task:** ROS-E15-T018 · **Owner:** Counter UI UX DESIGNER · **Reviewers:** Counter CTO + Counter FINANCE MANAGER
 **Version:** v1.0 · 2026-11-07 (IST) · **Status:** Draft for review
 **Sources:** `FOUNDER_ORDER_2026-11-07.md` (Order 2, Tips), CEO defaults D1–D7 (decision log in `TIP_ACCOUNTING_AND_RECONCILIATION.md`), `UX_SPEC.md` v1.1.
 **Board path note:** ROS-E15-T018's acceptance names `docs/whatsapp-payments/CUSTOMER_TIP_CONFIGURATION.md` (repo). This file is the workspace copy; it must be committed at that repo path to meet the first acceptance criterion.

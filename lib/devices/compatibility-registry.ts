@@ -68,8 +68,8 @@ export const HARDWARE_COMPATIBILITY_REGISTRY: HardwareCompatibilityProfile[] = [
     verificationStatus: "IMPLEMENTED_NOT_VERIFIED",
   },
   {
-    id: "tronx-simulator-suite",
-    manufacturer: "TRONX",
+    id: "counter-simulator-suite",
+    manufacturer: "Counter",
     model: "Simulator Suite",
     category: "RECEIPT_PRINTER",
     connectionType: "SIMULATOR",

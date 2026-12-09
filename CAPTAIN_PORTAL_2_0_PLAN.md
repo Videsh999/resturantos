@@ -9,7 +9,7 @@
 ## Phase 1 — Inspection findings
 
 ### Captain Portal today
-- Auth: `tronx_captain_session`, `requireCaptain`, plan feature `CAPTAIN_ACCESS` (PRO/ENTERPRISE).
+- Auth: `counter_captain_session`, `requireCaptain`, plan feature `CAPTAIN_ACCESS` (PRO/ENTERPRISE).
 - UI: Dashboard, restaurant-wide orders (status + browser KOT), **read-only** tables.
 - Admin: create / activate / password recovery for captains.
 - **Missing:** table→captain assignment, captain order placement, bill request, scoped “my tables”, hardware KOT from captain place.

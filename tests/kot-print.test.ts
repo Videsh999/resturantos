@@ -30,7 +30,7 @@ const order = {
 } as OrderSummary;
 
 test("browser KOT includes order, room, item pricing, addons, notes and totals", () => {
-  const html = buildKitchenOrderTicketHtml(order, "Hotel TRONX");
+  const html = buildKitchenOrderTicketHtml(order, "Hotel Counter");
   for (const expected of ["ORDER #412", "Room 204", "Paneer &lt;Hot&gt;", "Large", "Extra cheese", "No onion", "₹180.00", "₹380.00", "₹19.00", "₹399.00"]) {
     assert.ok(html.includes(expected), `missing ${expected}`);
   }

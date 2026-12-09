@@ -123,7 +123,7 @@ async function upsertDemoTables(
 }
 
 async function purgeLegacyRestaurantData(): Promise<void> {
-  const legacyIds = ["tronx-restaurant", "restaurant-1"];
+  const legacyIds = ["counter-restaurant", "restaurant-1"];
   const legacyGroups = await AddonGroupModel.find(
     { restaurantId: { $in: legacyIds } },
     { id: 1 },

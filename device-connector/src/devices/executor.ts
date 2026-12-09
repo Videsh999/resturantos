@@ -28,7 +28,7 @@ function printerConfig(device: CloudDevice | undefined): EscPosPrinterConfig {
     timeoutMs: 8_000,
     connectTimeoutMs: Number(cfg.connectTimeoutMs ?? 5_000),
     writeTimeoutMs: Number(cfg.writeTimeoutMs ?? 8_000),
-    brandName: typeof cfg.brandName === "string" ? cfg.brandName : "TRONX",
+    brandName: typeof cfg.brandName === "string" ? cfg.brandName : "Counter",
     footerLines: Array.isArray(cfg.footerLines) ? cfg.footerLines.map(String) : undefined,
     capabilities:
       typeof cfg.capabilities === "object" && cfg.capabilities

@@ -4,7 +4,7 @@
 
 - Windows 10/11 POS PC on the same LAN as network printers
 - Node.js 20+ (or packaged executable — see Packaging)
-- Outbound HTTPS to your TRONX Cloud URL
+- Outbound HTTPS to your Counter Cloud URL
 - ENTERPRISE feature `HARDWARE_LOCAL_CONNECTOR` enabled
 
 ## Install (development / MSI precursor)
@@ -12,8 +12,8 @@
 1. Copy the `device-connector/` folder to the POS PC (or clone the repo).
 2. `cd device-connector && npm install && npm run build`
 3. Set cloud URL:
-   - PowerShell: `$env:TRONX_CLOUD_BASE_URL="https://your-tronx-host"`
-   - Or edit `%ProgramData%\TRONX\DeviceConnector\config.json` after first run
+   - PowerShell: `$env:COUNTER_CLOUD_BASE_URL="https://your-counter-host"`
+   - Or edit `%ProgramData%\Counter\DeviceConnector\config.json` after first run
 4. Pair:
    - In admin: **Devices → Add Local Connector** → copy pairing code
    - On POS: `npm run pair` → enter code
@@ -31,12 +31,12 @@
 
 1. Stop/disable the scheduled task or service.
 2. Revoke the connector in the Devices dashboard.
-3. Delete `%ProgramData%\TRONX\DeviceConnector` (contains credentials — destroy securely).
+3. Delete `%ProgramData%\Counter\DeviceConnector` (contains credentials — destroy securely).
 
 ## Diagnostics
 
 - Console logs redact secrets.
-- Local uncertain jobs: `%ProgramData%\TRONX\DeviceConnector\local-jobs.json`
+- Local uncertain jobs: `%ProgramData%\Counter\DeviceConnector\local-jobs.json`
 - Cloud: Devices → print job history (`UNKNOWN` / `MANUAL_REVIEW`)
 
 ## Packaging note

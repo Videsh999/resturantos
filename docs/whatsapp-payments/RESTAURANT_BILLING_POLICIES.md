@@ -9,7 +9,7 @@
 
 # Restaurant Billing Policies (reference)
 > **DRAFT — Finance Manager, 2026-11-07, pending Founder/CEO review.**
-> Sources: `FOUNDER_ORDER_2026-11-07.md` (this folder); `../TRONX_PRO_MAX_TASK_BOARD.md`; `/workspace/tronx-hq/projects/tasks.csv`. `PROVIDER_CAPABILITY_RESEARCH.md` did **not exist** at time of writing, so every provider fee, settlement timeline, capability, and report format below is **TBD**. The amounts are INR. Bill arithmetic belongs to `calculateRestaurantBill` (`lib/billing/calculate-bill.ts`). It exists in the ROS repo but not on the box, and Backend will supply its outputs. This doc defines no tax rules of its own. Provider facts remain TBD until PROVIDER_CAPABILITY_RESEARCH.md arrives from the CEO.
+> Sources: `FOUNDER_ORDER_2026-11-07.md` (this folder); `../COUNTER_PRO_MAX_TASK_BOARD.md`; `/workspace/counter-hq/projects/tasks.csv`. `PROVIDER_CAPABILITY_RESEARCH.md` did **not exist** at time of writing, so every provider fee, settlement timeline, capability, and report format below is **TBD**. The amounts are INR. Bill arithmetic belongs to `calculateRestaurantBill` (`lib/billing/calculate-bill.ts`). It exists in the ROS repo but not on the box, and Backend will supply its outputs. This doc defines no tax rules of its own. Provider facts remain TBD until PROVIDER_CAPABILITY_RESEARCH.md arrives from the CEO.
 
 > Board: ROS-E15-T016. Target path in the repo is `docs/whatsapp-payments/RESTAURANT_BILLING_POLICIES.md`. This draft lives in this folder, to be committed via the CEO's commit path.
 

@@ -231,7 +231,7 @@ export default function DevicesManager() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `tronx-device-diagnostics-${Date.now()}.json`;
+      a.download = `counter-device-diagnostics-${Date.now()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       setMessage("Diagnostics exported (secrets redacted)");

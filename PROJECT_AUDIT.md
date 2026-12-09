@@ -1,15 +1,15 @@
-# TRONX Restaurant OS — Project Audit (Phase 0)
+# Counter Restaurant OS — Project Audit (Phase 0)
 
 **Date:** 2026-11-05 (Phase 0) · **Updated:** 2026-11-05 (Phase 4.1 hardening)  
-**Production URL:** https://menu.tronx.co.in (also previously deployed as https://tronxvideomenu.vercel.app)  
-**Codebase:** `/Users/nareshbonam/Desktop/tronxvideomenu`  
+**Production URL:** https://counter.example (also previously deployed as https://resturantos-nine.vercel.app)  
+**Codebase:** `/Users/nareshbonam/Desktop/resturantos`  
 **Status:** Phase 0–4.1. See `PHASE_4_REPORT.md`, `PHASE_4_1_REPORT.md`, `POS_KDS.md`, `MENU_IMPORT_ENGINE.md`.
 
 ---
 
 ## 1. Executive summary
 
-TRONX today is a **strong video-first digital menu + table QR ordering platform**, not yet a full Restaurant Operating System.
+Counter today is a **strong video-first digital menu + table QR ordering platform**, not yet a full Restaurant Operating System.
 
 | Area | Maturity |
 |------|----------|
@@ -157,7 +157,7 @@ Legend: **Done** | **Partial** | **Missing**
 | `dish-media`, `local-qr-generation`, `meal-builder`, `order-board` | **Pass** (12 assertions) |
 | `wifi-configuration.test.ts` | **Fail** under `node --import tsx` (Zod v4 `util.derived` load error) |
 | Remaining tests (auth, payments, crypto, etc.) | **Not fully run** in this session (prior full-suite run hung / env-sensitive) |
-| `npm run build` / production E2E against menu.tronx.co.in | **Not run** in Phase 0 |
+| `npm run build` / production E2E against counter.example | **Not run** in Phase 0 |
 
 **Action:** Add `npm test` script; fix Zod/tsx loading; add CI; introduce Playwright for critical journeys later.
 
@@ -265,7 +265,7 @@ Delivered end-to-end Excel/CSV import integrated into existing admin menu (not a
 - [x] Proxy role gates + authz regression tests  
 - [x] Typecheck + production build green  
 - [ ] Design additive schemas for ImportJob + Dish variants/SKU (starts with Phase 2)  
-- [ ] Confirm production env vars on menu.tronx.co.in match `.env.example` required set  
+- [ ] Confirm production env vars on counter.example match `.env.example` required set  
 
 ### Next (Phase 2 — Menu Import)
 - [ ] Feature flag `MENU_IMPORT` (ENTERPRISE or PRO+)  

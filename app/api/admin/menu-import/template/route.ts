@@ -17,7 +17,7 @@ export async function GET() {
   return new NextResponse(SAMPLE, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": 'attachment; filename="tronx-menu-import-template.csv"',
+      "Content-Disposition": 'attachment; filename="counter-menu-import-template.csv"',
       "Cache-Control": "private, no-store",
     },
   });

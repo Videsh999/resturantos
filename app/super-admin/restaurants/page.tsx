@@ -21,7 +21,7 @@ export default async function SuperAdminRestaurantsPage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Restaurants</h1>
           <p className="mt-1 text-sm text-neutral-500">
-            Create and manage restaurant accounts on TRONX.
+            Create and manage restaurant accounts on Counter.
           </p>
         </div>
         <Link

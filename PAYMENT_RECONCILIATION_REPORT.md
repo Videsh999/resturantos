@@ -12,6 +12,6 @@
 
 ## Current limitation
 
-TRONX currently records staff-verified Cash/UPI/Card payments. No bank/provider webhook credentials or signature contract exist in this repository. Therefore QR scanning never marks a bill paid automatically. Production automatic UPI reconciliation still requires a configured PSP webhook adapter, signature verification, status lookup, late-payment handling and provider event persistence.
+Counter currently records staff-verified Cash/UPI/Card payments. No bank/provider webhook credentials or signature contract exist in this repository. Therefore QR scanning never marks a bill paid automatically. Production automatic UPI reconciliation still requires a configured PSP webhook adapter, signature verification, status lookup, late-payment handling and provider event persistence.
 
 Revenue reporting must choose either master bills or legacy per-order totals for a period, never sum both.

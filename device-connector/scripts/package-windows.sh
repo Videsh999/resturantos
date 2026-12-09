@@ -11,9 +11,9 @@ mkdir -p "$STAGE"
 cp -R dist package.json "$STAGE/"
 cp -R src/installer "$STAGE/installer" 2>/dev/null || true
 cat > "$STAGE/README-RUN.txt" <<'EOF'
-TRONX Device Connector — Windows package
+Counter Device Connector — Windows package
 1. Install Node.js 20+ LTS (or use a bundled runtime in a future MSI).
-2. Set TRONX_CLOUD_BASE_URL to your cloud HTTPS URL.
+2. Set COUNTER_CLOUD_BASE_URL to your cloud HTTPS URL.
 3. npm install --omit=dev
 4. node dist/main.js pair
 5. Configure printer host/port in cloud Devices UI.
@@ -22,5 +22,5 @@ TRONX Device Connector — Windows package
 
 Physical printer verification is separate — see HARDWARE_PILOT_CHECKLIST.md.
 EOF
-(cd "$STAGE" && zip -qr ../tronx-device-connector-windows.zip .)
-echo "Wrote tronx-device-connector-windows.zip"
+(cd "$STAGE" && zip -qr ../counter-device-connector-windows.zip .)
+echo "Wrote counter-device-connector-windows.zip"

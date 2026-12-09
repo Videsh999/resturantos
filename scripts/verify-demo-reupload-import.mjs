@@ -46,10 +46,10 @@ const login = await req("/api/auth/login", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
-    email: "demo@tronx.local",
+    email: "demo@counter.local",
     password: "DemoKitchen!2026",
     role: "RESTAURANT_ADMIN",
-    restaurantSlug: "tronx-demo-kitchen",
+    restaurantSlug: "counter-demo-kitchen",
   }),
 });
 if (!login.json.success) {
@@ -57,12 +57,12 @@ if (!login.json.success) {
   process.exit(1);
 }
 
-const filePath = join(process.cwd(), "fixtures", "tronx-demo-kitchen-reupload.xlsx");
+const filePath = join(process.cwd(), "fixtures", "counter-demo-kitchen-reupload.xlsx");
 const blob = new Blob([readFileSync(filePath)], {
   type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 });
 const form = new FormData();
-form.append("file", blob, "tronx-demo-kitchen-reupload.xlsx");
+form.append("file", blob, "counter-demo-kitchen-reupload.xlsx");
 const upload = await req("/api/admin/menu-import", { method: "POST", body: form });
 if (!upload.json.success) {
   console.error("UPLOAD_FAILED", upload);
@@ -100,7 +100,7 @@ if (!commit.json.success) {
 }
 console.log("commit", commit.json.data?.result || commit.json.data);
 
-const menu = await req("/api/restaurants/tronx-demo-kitchen?fullMenu=true");
+const menu = await req("/api/restaurants/counter-demo-kitchen?fullMenu=true");
 const dishes = menu.json.data?.dishes || [];
 const bySku = new Map();
 for (const dish of dishes) {

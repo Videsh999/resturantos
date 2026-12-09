@@ -5,10 +5,10 @@ Phase 4.1 closure concurrency tests require a **replica set** (or Atlas cluster)
 ## Local Docker (recommended)
 
 ```bash
-docker run -d --name tronx-mongo-rs -p 27017:27017 mongo:7 \
+docker run -d --name counter-mongo-rs -p 27017:27017 mongo:7 \
   --replSet rs0 --bind_ip_all
 
-docker exec tronx-mongo-rs mongosh --eval \
+docker exec counter-mongo-rs mongosh --eval \
   'rs.initiate({_id:"rs0", members:[{_id:0, host:"127.0.0.1:27017"}]})'
 ```
 
@@ -16,14 +16,14 @@ Wait until `rs.status().ok === 1`, then:
 
 ```bash
 export RUN_INTEGRATION=1
-export MONGODB_URI='mongodb://127.0.0.1:27017/tronx_integration?replicaSet=rs0'
+export MONGODB_URI='mongodb://127.0.0.1:27017/counter_integration?replicaSet=rs0'
 npm run test:integration
 ```
 
 ## Atlas / staging
 
 1. Use any Atlas M0+ replica set URI (already a replica set).
-2. Point `MONGODB_URI` at a dedicated `tronx_integration` database.
+2. Point `MONGODB_URI` at a dedicated `counter_integration` database.
 3. Run the same `npm run test:integration` command from CI or a staging bastion.
 
 ## What the suite verifies

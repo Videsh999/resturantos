@@ -28,9 +28,9 @@ const bebasNeue = Bebas_Neue({
 });
 
 export const metadata: Metadata = {
-  title: "TRONX Video Menu",
+  title: "Counter",
   description:
-    "Explore the TRONX Restaurant digital video menu with interactive video previews and customisations.",
+    "Explore the Counter digital video menu with interactive video previews and customisations.",
 };
 
 export const viewport: Viewport = {

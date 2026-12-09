@@ -22,7 +22,7 @@
    - Dishes manager → **Export Excel**
    - Import wizard → **Export current menu**
 4. Automated tests: `tests/menu-export.test.ts` (4 passing)
-5. Demo workbook: `fixtures/tronx-demo-kitchen-menu.xlsx` (80 menu rows + Negative-Tests sheet)
+5. Demo workbook: `fixtures/counter-demo-kitchen-menu.xlsx` (80 menu rows + Negative-Tests sheet)
 
 ## Verification evidence
 

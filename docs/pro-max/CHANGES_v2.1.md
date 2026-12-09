@@ -1,8 +1,8 @@
 # Changes v2.1 vs v2 (2026-11-07)
 
-Backups: `TRONX_PRO_MAX_TASK_BOARD.md.v2.bak`, `TRONX_PRO_MAX_MASTER_PLAN.md.v2.bak`, `../tasks.csv.v2.bak`. The repo was not touched.
+Backups: `COUNTER_PRO_MAX_TASK_BOARD.md.v2.bak`, `COUNTER_PRO_MAX_MASTER_PLAN.md.v2.bak`, `../tasks.csv.v2.bak`. The repo was not touched.
 
-1. **Reviewer:** ROS-E15-T001, T002, T010 and T047 now have TRONX CEO as reviewer (was "Founder (via CEO)").
+1. **Reviewer:** ROS-E15-T001, T002, T010 and T047 now have Counter CEO as reviewer (was "Founder (via CEO)").
 2. **Founder approval (via CEO) gate** added to the acceptance criteria of:
    - ROS-E15-T001 (payment provider choice)
    - ROS-E15-T047 (first real-money test, going live, any merge or deploy to `main`)
@@ -30,7 +30,7 @@ Status counts: In Progress 39, Backlog 61, Ready 14, In Review 2, Blocked 8 (124
 
 # Changes v2.2 vs v2.1 (2026-11-07)
 
-Backups: `TRONX_PRO_MAX_TASK_BOARD.md.v2.1.bak`, `TRONX_PRO_MAX_MASTER_PLAN.md.v2.1.bak`, `../tasks.csv.v2.1.bak`. The repo was not touched.
+Backups: `COUNTER_PRO_MAX_TASK_BOARD.md.v2.1.bak`, `COUNTER_PRO_MAX_MASTER_PLAN.md.v2.1.bak`, `../tasks.csv.v2.1.bak`. The repo was not touched.
 
 1. **Coverage gaps closed.** New acceptance criteria, each citing its test or failure ID:
    - ROS-E15-T037 (tips UI): Part H #7, #8, #9 and #10 as separate checks.
@@ -42,9 +42,9 @@ Backups: `TRONX_PRO_MAX_TASK_BOARD.md.v2.1.bak`, `TRONX_PRO_MAX_MASTER_PLAN.md.v
    - ROS-E15-T033 (WhatsApp): §9 invalid customer number and §9 template rejected.
    - ROS-E15-T027 (ledger): §9 customer pays twice (ledger idempotency, Manual review flag) and §9 webhook duplicated.
    - ROS-E15-T028 (partial payments): §9 customer pays twice / overpayment, with the excess flagged for refund.
-2. **New gate tasks** (Backlog, reviewer TRONX CEO, extra gate "Founder approval (via CEO)"):
-   - ROS-E15-T048 First real-money test. Owner TRONX QA ENGINEER. Depends on T001, T045 and T046.
-   - ROS-E12-T014 Release merge/deploy of `pro-max/release` to `main`. Owner TRONX DEVOPS ENGINEER. Depends on ROS-E00-T001, E01-T003, E02-T009 and E12-T003.
+2. **New gate tasks** (Backlog, reviewer Counter CEO, extra gate "Founder approval (via CEO)"):
+   - ROS-E15-T048 First real-money test. Owner Counter QA ENGINEER. Depends on T001, T045 and T046.
+   - ROS-E12-T014 Release merge/deploy of `pro-max/release` to `main`. Owner Counter DEVOPS ENGINEER. Depends on ROS-E00-T001, E01-T003, E02-T009 and E12-T003.
 3. **ROS-E15-T047** keeps only the go-live gate. The first real-money and `main` merge gates moved to T048 and E12-T014. The plan's "Founder gates" section is updated.
 4. **Open question removed:** "No task covers a merge or deploy to `main`, or the first real-money test."
 

@@ -29,6 +29,6 @@ Never includes:
 
 ## Local connector
 
-- `%ProgramData%\TRONX\DeviceConnector\local-jobs.json`  
+- `%ProgramData%\Counter\DeviceConnector\local-jobs.json`  
 - Console logs (secrets redacted)  
 - Disk-full persistence raises a clear error and does not silently drop jobs  

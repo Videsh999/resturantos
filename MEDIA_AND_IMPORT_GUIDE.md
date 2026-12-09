@@ -35,8 +35,8 @@ Also available:
 
 Fixtures for testing:
 
-- `fixtures/tronx-demo-kitchen-menu.xlsx` — full 80-item demo menu  
-- `fixtures/tronx-demo-kitchen-reupload.xlsx` — overlaps + new specials + in-file duplicate  
+- `fixtures/counter-demo-kitchen-menu.xlsx` — full 80-item demo menu  
+- `fixtures/counter-demo-kitchen-reupload.xlsx` — overlaps + new specials + in-file duplicate  
 
 ```bash
 npm run demo:workbook
@@ -45,7 +45,7 @@ npm run demo:seed:http          # while next dev is running
 npm run demo:verify:reupload    # live login → import reupload xlsx → assert no SKU dups
 ```
 
-Demo login: `demo@tronx.local` / `DemoKitchen!2026` (local only).
+Demo login: `demo@counter.local` / `DemoKitchen!2026` (local only).
 
 ### Media → menu (POS same)
 

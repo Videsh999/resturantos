@@ -1,6 +1,6 @@
-export const SUPER_ADMIN_SESSION_COOKIE = "tronx_super_admin_session";
-export const RESTAURANT_ADMIN_SESSION_COOKIE = "tronx_restaurant_admin_session";
-export const CAPTAIN_SESSION_COOKIE = "tronx_captain_session";
+export const SUPER_ADMIN_SESSION_COOKIE = "counter_super_admin_session";
+export const RESTAURANT_ADMIN_SESSION_COOKIE = "counter_restaurant_admin_session";
+export const CAPTAIN_SESSION_COOKIE = "counter_captain_session";
 export type SessionRole = "SUPER_ADMIN" | "RESTAURANT_ADMIN" | "CAPTAIN";
 export function sessionCookieForRole(role: SessionRole) {
   if (role === "SUPER_ADMIN") return SUPER_ADMIN_SESSION_COOKIE;

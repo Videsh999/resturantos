@@ -34,4 +34,4 @@ Also retain prior billing + captain schema suites.
 | 14 | History intact | append + snapshots |
 
 ## Demo restaurant
-`TRONX Captain Approval Demo` seed not run in this session (Atlas/env). Use existing demo seed tooling after deploy.
+`Counter Captain Approval Demo` seed not run in this session (Atlas/env). Use existing demo seed tooling after deploy.

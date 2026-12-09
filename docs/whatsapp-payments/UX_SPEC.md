@@ -1,6 +1,6 @@
 # UX SPEC — WhatsApp Billing, Dynamic UPI QR, Billing Policies & Optional Tips
 
-**Owner:** TRONX UI UX DESIGNER · **Status:** v1.1 (2026-11-07, IST) · Task: ROS-E15-T003 · **Source:** `FOUNDER_ORDER_2026-11-07.md` (Orders 1 & 2), `../TRONX_PRO_MAX_MASTER_PLAN.md`, `../TRONX_PRO_MAX_TASK_BOARD.md`, `/workspace/tronx-hq/design/research/restaurant-os-ux-patterns.md`.
+**Owner:** Counter UI UX DESIGNER · **Status:** v1.1 (2026-11-07, IST) · Task: ROS-E15-T003 · **Source:** `FOUNDER_ORDER_2026-11-07.md` (Orders 1 & 2), `../COUNTER_PRO_MAX_MASTER_PLAN.md`, `../COUNTER_PRO_MAX_TASK_BOARD.md`, `/workspace/counter-hq/design/research/restaurant-os-ux-patterns.md`.
 **Format:** Markdown only (Figma account is View seat; no editable file). ASCII wireframes are layout intent, not pixel spec.
 
 ## Changelog
@@ -17,7 +17,7 @@
 > 3. Never claim exact-amount enforcement unless the provider guarantees it (**verify with provider**). Copy says "QR for ₹550" not "you can only pay ₹550".
 > 4. Tips: when `ENABLE_CUSTOMER_TIPS` is OFF for the outlet/order type, **no tip UI, component, placeholder or receipt line exists** (historical receipts excepted). When ON: nothing preselected, explicit confirm. Never say a tip goes to a specific employee.
 > 5. Secrets never displayed. Masked fields, write-only.
-> 6. Money settles provider → restaurant's own merchant account. No TRONX wallet copy anywhere.
+> 6. Money settles provider → restaurant's own merchant account. No Counter wallet copy anywhere.
 
 ---
 
@@ -555,7 +555,7 @@ All text/background pairs target ≥4.5:1 (verify in build). Dark-mode variants 
 
 ## 13. Visual direction — premium, simple
 - One hero number (amount) per screen; one primary action.
-- White/neutral surfaces, single brand accent (from restaurant brand if supplied, else TRONX neutral); status colours only for status.
+- White/neutral surfaces, single brand accent (from restaurant brand if supplied, else Counter neutral); status colours only for status.
 - No confetti or upsell. Success = calm green check + receipt.
 - Trust row ("Paid directly to {restaurant}'s account via {provider}") — exact wording verified with provider/legal.
 - Few taps: customer = 1 tap (intent) or 2 with tip (choose + confirm); captain = 0–1 (QR auto-shows); POS = 1 (method) + close.
@@ -600,7 +600,7 @@ Board numbering in brackets. Status: **Open**, **Resolved**, **Awaiting Founder*
 - [ ] Tip component conditionally imported — absent when OFF (test asserts DOM absence).
 - [ ] Secret fields write-only; API never returns values.
 - [ ] TEST band on all payment surfaces in test mode.
-- [ ] All states in §10 reachable in sandbox demo "TRONX WHATSAPP PAYMENT DEMO" (no real money, no real customers).
+- [ ] All states in §10 reachable in sandbox demo "Counter WHATSAPP PAYMENT DEMO" (no real money, no real customers).
 - [ ] E2E (ROS-E13-T005) covers AC-1…AC-5; restaurants A/B/C scenarios.
 - [ ] Accessibility audit (contrast, screen reader, 200% zoom) and Hindi string pass with Noto UI.
 - [ ] Design QA by UI/UX on preview build before QA hand-off.

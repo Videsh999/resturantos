@@ -1,4 +1,4 @@
-# TRONX Restaurant OS — Phase 4.1 Closure Report
+# Counter Restaurant OS — Phase 4.1 Closure Report
 
 **Date:** 2026-11-05  
 **Scope:** Close production-readiness gaps from `PHASE_4_1_REPORT.md` without new product modules.
@@ -55,7 +55,7 @@ Acceptance: with `maxRedemptions=1`, 20 concurrent reserves → ≤1 success (in
 **Executed 2026-11-05** against local `mongod --replSet rs0 --port 27018`:
 
 ```bash
-RUN_INTEGRATION=1 MONGODB_URI='mongodb://127.0.0.1:27018/tronx_integration?replicaSet=rs0' npm run test:integration
+RUN_INTEGRATION=1 MONGODB_URI='mongodb://127.0.0.1:27018/counter_integration?replicaSet=rs0' npm run test:integration
 ```
 
 | Test | Result |

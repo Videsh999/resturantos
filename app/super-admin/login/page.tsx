@@ -48,7 +48,7 @@ function SuperAdminLoginForm() {
     <AuthLayout
       eyebrow="Super Admin"
       title="Platform control"
-      description="Sign in to manage every restaurant on TRONX."
+      description="Sign in to manage every restaurant on Counter."
       highlights={[
         "Onboard restaurants and control their branding",
         "Toggle plans and features per restaurant",
@@ -63,7 +63,7 @@ function SuperAdminLoginForm() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             autoComplete="username"
-            placeholder="admin@tronx.app"
+            placeholder="admin@counter.app"
             required
             className={authInputClass}
           />

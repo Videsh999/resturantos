@@ -13,6 +13,8 @@ import type {
   Captain,
   RestaurantAdminAccount,
   Reservation,
+  RestaurantEvent,
+  EventBooking,
   TableSession,
   MasterBill,
   DynamicPaymentRequest,
@@ -139,6 +141,9 @@ const restaurantSchema = new Schema<Restaurant>(
     loyaltySettings: {
       pointsPerCurrencyUnit: { type: Number, min: 0 },
       currencyPerPoint: { type: Number, min: 0 },
+      enabled: { type: Boolean, default: false },
+    },
+    eventsSettings: {
       enabled: { type: Boolean, default: false },
     },
     orderSettings: {
@@ -806,6 +811,146 @@ export const RestaurantAdminAccountModel =
 export const ReservationModel =
   mongoose.models.Reservation ??
   mongoose.model<Reservation>("Reservation", reservationSchema);
+
+const eventTicketTierSchema = new Schema(
+  {
+    id: { type: String, required: true },
+    name: { type: String, required: true, trim: true, maxlength: 80 },
+    price: { type: Number, required: true, min: 0 },
+    capacity: { type: Number, required: true, min: 0 },
+    soldCount: { type: Number, required: true, min: 0, default: 0 },
+    description: { type: String, maxlength: 500 },
+    bookingOpensAt: String,
+    bookingClosesAt: String,
+    maxPerBooking: { type: Number, min: 1, max: 50 },
+  },
+  { _id: false, strict: true },
+);
+
+const eventTablePackageSchema = new Schema(
+  {
+    id: { type: String, required: true },
+    name: { type: String, required: true, trim: true, maxlength: 80 },
+    price: { type: Number, required: true, min: 0 },
+    capacity: { type: Number, required: true, min: 0 },
+    soldCount: { type: Number, required: true, min: 0, default: 0 },
+    guestCount: { type: Number, required: true, min: 1 },
+    includes: { type: String, maxlength: 500 },
+    description: { type: String, maxlength: 500 },
+    tableId: String,
+    bookingOpensAt: String,
+    bookingClosesAt: String,
+    maxPerBooking: { type: Number, min: 1, max: 20 },
+  },
+  { _id: false, strict: true },
+);
+
+const restaurantEventSchema = new Schema<RestaurantEvent>(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    restaurantId: { type: String, required: true, index: true },
+    title: { type: String, required: true, trim: true, maxlength: 160 },
+    shortDescription: { type: String, trim: true, maxlength: 280 },
+    subtitle: { type: String, trim: true, maxlength: 200 },
+    description: { type: String, trim: true, maxlength: 4000 },
+    category: {
+      type: String,
+      enum: [
+        "LIVE_MUSIC",
+        "DJ_NIGHT",
+        "CLUB_NIGHT",
+        "COMEDY",
+        "SPECIAL_DINING",
+        "BRUNCH",
+        "THEME_NIGHT",
+        "FESTIVAL",
+        "PRIVATE_EVENT",
+        "OTHER",
+      ],
+    },
+    posterUrl: { type: String, trim: true, maxlength: 2000 },
+    videoUrl: { type: String, trim: true, maxlength: 2000 },
+    mediaUrls: { type: [String], default: undefined },
+    startsAt: { type: String, required: true },
+    endsAt: { type: String },
+    venueLabel: { type: String, trim: true, maxlength: 160 },
+    highlights: { type: [String], default: undefined },
+    termsAndConditions: { type: String, maxlength: 4000 },
+    contactPhone: { type: String, maxlength: 40 },
+    contactEmail: { type: String, maxlength: 254 },
+    status: {
+      type: String,
+      required: true,
+      enum: ["DRAFT", "PUBLISHED", "UNPUBLISHED", "CANCELLED", "COMPLETED"],
+      default: "DRAFT",
+      index: true,
+    },
+    entryType: {
+      type: String,
+      required: true,
+      enum: ["FREE", "PAID", "MIXED"],
+      default: "PAID",
+    },
+    ticketTiers: { type: [eventTicketTierSchema], default: [] },
+    tablePackages: { type: [eventTablePackageSchema], default: [] },
+    tags: { type: [String], default: undefined },
+    maxPerBooking: { type: Number, min: 1, max: 50 },
+    bookingOpensAt: String,
+    bookingClosesAt: String,
+    publishedAt: { type: String },
+    createdAt: { type: String, required: true },
+    updatedAt: { type: String, required: true },
+  },
+  { ...baseOptions, collection: "restaurantEvents" },
+);
+restaurantEventSchema.index({ restaurantId: 1, status: 1, startsAt: 1 });
+
+const eventBookingSchema = new Schema<EventBooking>(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    restaurantId: { type: String, required: true, index: true },
+    eventId: { type: String, required: true, index: true },
+    eventTitleSnapshot: { type: String, required: true },
+    bookingReference: { type: String, required: true, index: true },
+    kind: { type: String, required: true, enum: ["TICKET", "TABLE_PACKAGE"] },
+    tierOrPackageId: { type: String, required: true },
+    tierOrPackageName: { type: String, required: true },
+    quantity: { type: Number, required: true, min: 1 },
+    unitPrice: { type: Number, required: true, min: 0 },
+    totalAmount: { type: Number, required: true, min: 0 },
+    customerName: { type: String, required: true, trim: true },
+    customerPhone: { type: String, required: true },
+    customerEmail: { type: String, lowercase: true },
+    guestCount: { type: Number, min: 1 },
+    status: {
+      type: String,
+      required: true,
+      enum: ["PENDING", "CONFIRMED", "CHECKED_IN", "CANCELLED"],
+      default: "PENDING",
+    },
+    paymentStatus: {
+      type: String,
+      required: true,
+      enum: ["NOT_REQUIRED", "UNPAID", "PENDING_PAYMENT", "PAID", "REFUNDED"],
+      default: "UNPAID",
+    },
+    paymentProviderRef: { type: String, maxlength: 200 },
+    checkInAt: { type: String },
+    createdAt: { type: String, required: true },
+    updatedAt: { type: String, required: true },
+  },
+  { ...baseOptions, collection: "eventBookings" },
+);
+eventBookingSchema.index({ restaurantId: 1, eventId: 1, createdAt: -1 });
+eventBookingSchema.index({ restaurantId: 1, bookingReference: 1 }, { unique: true });
+
+export const RestaurantEventModel =
+  mongoose.models.RestaurantEvent ??
+  mongoose.model<RestaurantEvent>("RestaurantEvent", restaurantEventSchema);
+export const EventBookingModel =
+  mongoose.models.EventBooking ??
+  mongoose.model<EventBooking>("EventBooking", eventBookingSchema);
+
 export const PosShiftModel =
   mongoose.models.PosShift ?? mongoose.model("PosShift", posShiftSchema);
 

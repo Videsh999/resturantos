@@ -12,7 +12,7 @@ function money(value: number) {
 }
 
 /** Pure ticket markup used by browser/mobile printing and regression tests. */
-export function buildKitchenOrderTicketHtml(order: OrderSummary, restaurantName = "TRONX") {
+export function buildKitchenOrderTicketHtml(order: OrderSummary, restaurantName = "Counter") {
   const itemsHtml = order.items.map((item) => {
     const activeQuantity = Math.max(0, item.quantity - (item.cancelledQuantity ?? 0));
     const addons = item.addons.map((addon) => `<div class="detail">+ ${escapeHtml(addon.nameSnapshot)}${addon.quantity > 1 ? ` × ${addon.quantity}` : ""} · ${money(addon.total)}</div>`).join("");
@@ -22,29 +22,29 @@ export function buildKitchenOrderTicketHtml(order: OrderSummary, restaurantName 
     return `<tr><td class="qty">${activeQuantity}×</td><td class="item"><div class="dish">${escapeHtml(item.dishNameSnapshot)}</div>${variant}${addons}${note}${cancelled}</td><td class="price"><div>${money(item.unitPriceSnapshot)}</div><strong>${money(item.itemTotal)}</strong></td></tr>`;
   }).join("");
   const discount = order.billDiscountAmount ?? 0;
-  return `<section class="kot-ticket" aria-label="Kitchen order ticket ${order.orderNumber}"><header><div class="brand">${escapeHtml(restaurantName)}</div><div class="kind">KITCHEN ORDER TICKET</div><div class="order-number">ORDER #${escapeHtml(String(order.orderNumber))}</div><div class="location">${escapeHtml(orderLocationName(order))}</div><div class="meta">${escapeHtml(formatOrderClock(order.createdAt))} · ${escapeHtml((order.source ?? order.channel ?? "ORDER").replace(/_/g, " "))}</div></header><div class="rule"></div><table><thead><tr><th>Qty</th><th>Item</th><th class="price">Price</th></tr></thead><tbody>${itemsHtml}</tbody></table><div class="rule"></div><dl class="totals"><div><dt>Subtotal</dt><dd>${money(order.subtotal)}</dd></div>${discount > 0 ? `<div><dt>Discount</dt><dd>−${money(discount)}</dd></div>` : ""}${(order.packagingCharge ?? 0) > 0 ? `<div><dt>Packaging</dt><dd>${money(order.packagingCharge ?? 0)}</dd></div>` : ""}${(order.serviceCharge ?? 0) > 0 ? `<div><dt>Service</dt><dd>${money(order.serviceCharge ?? 0)}</dd></div>` : ""}<div><dt>Tax</dt><dd>${money(order.taxAmount ?? 0)}</dd></div><div class="grand"><dt>TOTAL</dt><dd>${money(order.total)}</dd></div></dl>${order.orderNote ? `<div class="order-note"><strong>ORDER NOTE</strong><br>${escapeHtml(order.orderNote)}</div>` : ""}<footer>Kitchen copy · ${escapeHtml(order.payment?.status ?? "UNPAID")} · Powered by TRONX</footer></section>`;
+  return `<section class="kot-ticket" aria-label="Kitchen order ticket ${order.orderNumber}"><header><div class="brand">${escapeHtml(restaurantName)}</div><div class="kind">KITCHEN ORDER TICKET</div><div class="order-number">ORDER #${escapeHtml(String(order.orderNumber))}</div><div class="location">${escapeHtml(orderLocationName(order))}</div><div class="meta">${escapeHtml(formatOrderClock(order.createdAt))} · ${escapeHtml((order.source ?? order.channel ?? "ORDER").replace(/_/g, " "))}</div></header><div class="rule"></div><table><thead><tr><th>Qty</th><th>Item</th><th class="price">Price</th></tr></thead><tbody>${itemsHtml}</tbody></table><div class="rule"></div><dl class="totals"><div><dt>Subtotal</dt><dd>${money(order.subtotal)}</dd></div>${discount > 0 ? `<div><dt>Discount</dt><dd>−${money(discount)}</dd></div>` : ""}${(order.packagingCharge ?? 0) > 0 ? `<div><dt>Packaging</dt><dd>${money(order.packagingCharge ?? 0)}</dd></div>` : ""}${(order.serviceCharge ?? 0) > 0 ? `<div><dt>Service</dt><dd>${money(order.serviceCharge ?? 0)}</dd></div>` : ""}<div><dt>Tax</dt><dd>${money(order.taxAmount ?? 0)}</dd></div><div class="grand"><dt>TOTAL</dt><dd>${money(order.total)}</dd></div></dl>${order.orderNote ? `<div class="order-note"><strong>ORDER NOTE</strong><br>${escapeHtml(order.orderNote)}</div>` : ""}<footer>Kitchen copy · ${escapeHtml(order.payment?.status ?? "UNPAID")} · Powered by Counter</footer></section>`;
 }
 
 const PRINT_CSS = `
 @page { margin: 3mm; size: 80mm auto; }
-#tronx-kot-print-root { display: none; }
+#counter-kot-print-root { display: none; }
 @media print {
  html,body{width:100%;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
- body>*:not(#tronx-kot-print-root){display:none!important}
- #tronx-kot-print-root{display:block!important;position:static!important;width:74mm!important;max-width:100%!important;margin:0 auto!important;color:#000!important;background:#fff!important;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace!important}
+ body>*:not(#counter-kot-print-root){display:none!important}
+ #counter-kot-print-root{display:block!important;position:static!important;width:74mm!important;max-width:100%!important;margin:0 auto!important;color:#000!important;background:#fff!important;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace!important}
  .kot-ticket{width:100%;font-size:10.5pt;line-height:1.25;print-color-adjust:exact;-webkit-print-color-adjust:exact}.kot-ticket header{text-align:center}.kot-ticket .brand{font-size:9pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.kot-ticket .kind{margin-top:2mm;font-size:11pt;font-weight:900}.kot-ticket .order-number{margin-top:1mm;font-size:22pt;line-height:1;font-weight:900}.kot-ticket .location{margin-top:2mm;font-size:16pt;font-weight:900}.kot-ticket .meta{margin-top:1mm;font-size:8.5pt}.kot-ticket .rule{border-top:.35mm dashed #000;margin:2.5mm 0}.kot-ticket table{width:100%;border-collapse:collapse;table-layout:fixed}.kot-ticket th{padding:0 0 1.5mm;border-bottom:.25mm solid #000;font-size:8pt;text-align:left;text-transform:uppercase}.kot-ticket td{padding:2mm 0;vertical-align:top;border-bottom:.15mm dotted #777;break-inside:avoid}.kot-ticket .qty{width:10mm;font-size:15pt;font-weight:900}.kot-ticket .item{padding-right:1.5mm;overflow-wrap:anywhere}.kot-ticket .dish{font-size:11pt;font-weight:900}.kot-ticket .detail{margin-top:.7mm;font-size:8.5pt}.kot-ticket .note{margin-top:1mm;padding:1mm;border:.25mm solid #000;font-size:9pt;font-weight:900}.kot-ticket .cancelled{text-decoration:line-through;font-size:8pt}.kot-ticket .price{width:21mm;text-align:right;font-size:8.5pt;white-space:nowrap}.kot-ticket .price strong{display:block;margin-top:1mm;font-size:10pt}.kot-ticket .totals{margin:0}.kot-ticket .totals div{display:flex;justify-content:space-between;gap:3mm;margin:.8mm 0}.kot-ticket .totals dt,.kot-ticket .totals dd{margin:0}.kot-ticket .grand{margin-top:1.5mm!important;padding-top:1.5mm;border-top:.4mm solid #000;font-size:15pt;font-weight:900}.kot-ticket .order-note{margin-top:2.5mm;padding:2mm;border:.35mm solid #000;font-size:9pt}.kot-ticket footer{margin-top:3mm;text-align:center;font-size:8pt}
 }`;
 
 /** Uses the current page because mobile Safari/Chrome often block popup and iframe printing. */
 export function printKitchenOrderTicket(order: OrderSummary, restaurantName?: string) {
   if (typeof window === "undefined") return;
-  document.getElementById("tronx-kot-print-root")?.remove();
-  document.getElementById("tronx-kot-print-style")?.remove();
+  document.getElementById("counter-kot-print-root")?.remove();
+  document.getElementById("counter-kot-print-style")?.remove();
   const style = document.createElement("style");
-  style.id = "tronx-kot-print-style";
+  style.id = "counter-kot-print-style";
   style.textContent = PRINT_CSS;
   const root = document.createElement("div");
-  root.id = "tronx-kot-print-root";
+  root.id = "counter-kot-print-root";
   root.innerHTML = buildKitchenOrderTicketHtml(order, restaurantName);
   document.head.appendChild(style);
   document.body.appendChild(root);
@@ -73,7 +73,7 @@ export function printQueuedKitchenOrderTicket(order: OrderSummary, restaurantNam
 }
 
 /** Prints one consolidated kitchen ticket for all orders in a table session. */
-export function printSessionKitchenTicket(orders: OrderSummary[], restaurantName = "TRONX", location = "Table") {
+export function printSessionKitchenTicket(orders: OrderSummary[], restaurantName = "Counter", location = "Table") {
   if (typeof window === "undefined" || orders.length === 0) return;
   const merged = new Map<string, { name: string; quantity: number; total: number; note?: string }>();
   for (const order of orders) {
@@ -87,11 +87,11 @@ export function printSessionKitchenTicket(orders: OrderSummary[], restaurantName
       else merged.set(key, { name: `${item.dishNameSnapshot}${item.variantNameSnapshot ? ` · ${item.variantNameSnapshot}` : ""}${item.addons.length ? ` · ${item.addons.map((addon) => addon.nameSnapshot).join(", ")}` : ""}`, quantity: activeQuantity, total: lineTotal, note: item.note });
     }
   }
-  const html = `<section class="kot-ticket" aria-label="Consolidated kitchen ticket"><header><div class="brand">${escapeHtml(restaurantName)}</div><div class="kind">CONSOLIDATED KITCHEN ORDER</div><div class="order-number">${escapeHtml(location)}</div><div class="meta">${orders.length} orders · ${escapeHtml(new Date().toLocaleString())}</div></header><div class="rule"></div><table><thead><tr><th>Qty</th><th>Item</th><th class="price">Price</th></tr></thead><tbody>${[...merged.values()].map((item) => `<tr><td class="qty">${item.quantity}×</td><td class="item"><div class="dish">${escapeHtml(item.name)}</div>${item.note ? `<div class="note">NOTE: ${escapeHtml(item.note)}</div>` : ""}</td><td class="price"><strong>${money(item.total)}</strong></td></tr>`).join("")}</tbody></table><div class="rule"></div><footer>Session KOT · ${orders.map((order) => `#${order.orderNumber}`).join(", ")} · Powered by TRONX</footer></section>`;
-  document.getElementById("tronx-kot-print-root")?.remove();
-  document.getElementById("tronx-kot-print-style")?.remove();
-  const style = document.createElement("style"); style.id = "tronx-kot-print-style"; style.textContent = PRINT_CSS;
-  const root = document.createElement("div"); root.id = "tronx-kot-print-root"; root.innerHTML = html;
+  const html = `<section class="kot-ticket" aria-label="Consolidated kitchen ticket"><header><div class="brand">${escapeHtml(restaurantName)}</div><div class="kind">CONSOLIDATED KITCHEN ORDER</div><div class="order-number">${escapeHtml(location)}</div><div class="meta">${orders.length} orders · ${escapeHtml(new Date().toLocaleString())}</div></header><div class="rule"></div><table><thead><tr><th>Qty</th><th>Item</th><th class="price">Price</th></tr></thead><tbody>${[...merged.values()].map((item) => `<tr><td class="qty">${item.quantity}×</td><td class="item"><div class="dish">${escapeHtml(item.name)}</div>${item.note ? `<div class="note">NOTE: ${escapeHtml(item.note)}</div>` : ""}</td><td class="price"><strong>${money(item.total)}</strong></td></tr>`).join("")}</tbody></table><div class="rule"></div><footer>Session KOT · ${orders.map((order) => `#${order.orderNumber}`).join(", ")} · Powered by Counter</footer></section>`;
+  document.getElementById("counter-kot-print-root")?.remove();
+  document.getElementById("counter-kot-print-style")?.remove();
+  const style = document.createElement("style"); style.id = "counter-kot-print-style"; style.textContent = PRINT_CSS;
+  const root = document.createElement("div"); root.id = "counter-kot-print-root"; root.innerHTML = html;
   document.head.appendChild(style); document.body.appendChild(root); window.addEventListener("afterprint", () => { root.remove(); style.remove(); }, { once: true }); window.setTimeout(() => window.print(), 120);
 }
 
@@ -100,7 +100,7 @@ function pdfMoney(value: number) {
 }
 
 /** Downloads a durable digital KOT copy without requiring a configured printer. */
-export function downloadKitchenOrderTicketPdf(order: OrderSummary, restaurantName = "TRONX") {
+export function downloadKitchenOrderTicketPdf(order: OrderSummary, restaurantName = "Counter") {
   if (typeof window === "undefined") return;
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const left = 16;

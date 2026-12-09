@@ -80,7 +80,7 @@ export function buildDocumentBytes(
   const w = charsForWidth(width);
   const caps = resolveCaps(config);
   const encoding = String(config.encoding ?? "ascii");
-  const brand = config.brandName ?? "TRONX";
+  const brand = config.brandName ?? "Counter";
   const unsupported: string[] = [];
   const chunks: number[] = [];
   const push = (...b: number[]) => chunks.push(...b);
@@ -142,7 +142,7 @@ export function buildDocumentBytes(
       line(`Ref: ${String(payload.qrPayload).slice(0, w)}`);
     }
   }
-  for (const footer of config.footerLines ?? ["Thank you", "Powered by TRONX"]) {
+  for (const footer of config.footerLines ?? ["Thank you", "Powered by Counter"]) {
     line(String(footer).slice(0, w));
   }
   line(`Width ${width}mm · ${encoding}`);
@@ -169,7 +169,7 @@ export function buildKotBytes(
 export function buildTestPageBytes(config: EscPosPrinterConfig = { host: "", port: 9100 }): Buffer {
   return buildDocumentBytes(
     "TEST_PAGE",
-    { orderNumber: "TEST", items: [{ name: "TRONX Connector Test", qty: 1, total: 0 }], total: 0 },
+    { orderNumber: "TEST", items: [{ name: "Counter Connector Test", qty: 1, total: 0 }], total: 0 },
     config,
   ).bytes;
 }

@@ -1,6 +1,6 @@
-# TRONX PRO MAX Master Plan – Restaurant OS (ROS): Level 1 → Pro Max
+# Counter PRO MAX Master Plan – Restaurant OS (ROS): Level 1 → Pro Max
 
-**Status:** Draft v0.2.2 (v0.2.1 backed up as `.v2.1.bak`). Earlier: v0.2.1 (v0.2 as `.v2.bak`). Earlier: v0.2 (v0.1 backed up as `.v1.bak`; adds CEO decisions, CTO review incl. `docs/pro-max/PATH_OWNERS.md`, Epic E15). Originally drafted (TRONX Project Director, 2026-11-07). Source of every fact: audit PR https://github.com/Videsh999/tronxvideomenu/pull/1, branch `pro-max/audit`, files `docs/pro-max/TRONX_PRO_MAX_MODULE_INVENTORY.md`, `docs/pro-max/TRONX_PRO_MAX_FINDINGS.md`, `docs/pro-max/TRONX_PRO_MAX_ARCHITECTURE.md`. Audit baseline: `main` @ `fcc89586190e2dd40673c7cb04f6baa358dd7969`. Task detail: `TRONX_PRO_MAX_TASK_BOARD.md`.
+**Status:** Draft v0.2.2 (v0.2.1 backed up as `.v2.1.bak`). Earlier: v0.2.1 (v0.2 as `.v2.bak`). Earlier: v0.2 (v0.1 backed up as `.v1.bak`; adds CEO decisions, CTO review incl. `docs/pro-max/PATH_OWNERS.md`, Epic E15). Originally drafted (Counter Project Director, 2026-11-07). Source of every fact: audit PR https://github.com/Videsh999/resturantos/pull/1, branch `pro-max/audit`, files `docs/pro-max/COUNTER_PRO_MAX_MODULE_INVENTORY.md`, `docs/pro-max/COUNTER_PRO_MAX_FINDINGS.md`, `docs/pro-max/COUNTER_PRO_MAX_ARCHITECTURE.md`. Audit baseline: `main` @ `fcc89586190e2dd40673c7cb04f6baa358dd7969`. Task detail: `COUNTER_PRO_MAX_TASK_BOARD.md`.
 
 ## 1. Goal
 
@@ -11,8 +11,8 @@ Take the existing Restaurant OS to production-grade ("Pro Max") by **evolving th
 | Client | TBD – needs Founder approval via CEO |
 | Deadline / milestone dates | TBD – needs Founder approval via CEO |
 | Budget | TBD – needs Founder approval via CEO |
-| Repo | `Videsh999/tronxvideomenu` (default branch `main`) |
-| Live site | `https://tronxvideomenu.vercel.app` (config NOT TESTED by audit) |
+| Repo | `Videsh999/resturantos` (default branch `main`) |
+| Live site | `https://resturantos-nine.vercel.app` (config NOT TESTED by audit) |
 
 ## 2. Current state (from the module inventory)
 
@@ -110,12 +110,12 @@ Founder approval (via CEO) is an extra gate, on top of normal review, for:
 
 ## 7. Roles
 
-- **TRONX Project Director** – owns the task board and register; assigns, tracks status.
-- **TRONX CTO** – reviews all engineering work; gates production deploy on A + B.
-- **TRONX QA ENGINEER** – verifies against acceptance criteria; only QA sets **Verified**.
+- **Counter Project Director** – owns the task board and register; assigns, tracks status.
+- **Counter CTO** – reviews all engineering work; gates production deploy on A + B.
+- **Counter QA ENGINEER** – verifies against acceptance criteria; only QA sets **Verified**.
 - **Founder** – approves scope, deadline and budget changes, routed via **CEO**.
-- **TRONX FINANCE MANAGER:** E15 billing workflows, reconciliation and tip accounting. Finance-related tasks are reviewed by CTO + Finance.
-- Engineers: TRONX BACKEND / FRONTEND / DEVOPS ENGINEER, TRONX UI UX DESIGNER, TRONX OPERATIONS & SUPPORT – one accountable owner per task.
+- **Counter FINANCE MANAGER:** E15 billing workflows, reconciliation and tip accounting. Finance-related tasks are reviewed by CTO + Finance.
+- Engineers: Counter BACKEND / FRONTEND / DEVOPS ENGINEER, Counter UI UX DESIGNER, Counter OPERATIONS & SUPPORT – one accountable owner per task.
 
 ## 8. Status workflow
 
@@ -126,8 +126,8 @@ Founder approval (via CEO) is an extra gate, on top of normal review, for:
 
 ## 9. Decisions and open items
 
-CEO decisions (2026-11-07), the CTO review mapping, the UX_SPEC TBD-PD mapping and the open questions are all in `TRONX_PRO_MAX_TASK_BOARD.md`. F-20 payment adapter: Founder decision pending.
+CEO decisions (2026-11-07), the CTO review mapping, the UX_SPEC TBD-PD mapping and the open questions are all in `COUNTER_PRO_MAX_TASK_BOARD.md`. F-20 payment adapter: Founder decision pending.
 
 ## 10. Open items
 
-See "Open questions" in `TRONX_PRO_MAX_TASK_BOARD.md`. All dates, budget and client details: TBD – needs Founder approval via CEO.
+See "Open questions" in `COUNTER_PRO_MAX_TASK_BOARD.md`. All dates, budget and client details: TBD – needs Founder approval via CEO.

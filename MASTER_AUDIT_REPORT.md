@@ -1,4 +1,4 @@
-# TRONX Restaurant OS — Master Audit Report
+# Counter Restaurant OS — Master Audit Report
 
 **Date:** 2026-11-05  
 **Mode:** Incremental production-readiness pass on existing Phases 0–6.3 codebase  
@@ -45,7 +45,7 @@
 ## Remaining P0/P1 for operators
 
 1. Hard-refresh POS while logged in and confirm bill panel fully visible.  
-2. Run `npm run demo:seed` locally to create TRONX Demo Kitchen.  
+2. Run `npm run demo:seed` locally to create Counter Demo Kitchen.  
 3. Export Lilles menu from Dishes → open file in Excel.  
 4. Run `npm run test:integration` + production `npm run build` before deploy.  
 5. Staging k6 for order/payment concurrency (not done here).

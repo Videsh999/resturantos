@@ -1,6 +1,6 @@
-# TRONX PRO MAX module inventory
+# Counter PRO MAX module inventory
 
-Audit date: 2026-11-07. Source of truth is the tree at `main` `fcc89586190e2dd40673c7cb04f6baa358dd7969`. Status is from reading code and from the commands in `TRONX_PRO_MAX_ARCHITECTURE.md`. Nothing was clicked in a browser. Nothing was executed against MongoDB.
+Audit date: 2026-11-07. Source of truth is the tree at `main` `fcc89586190e2dd40673c7cb04f6baa358dd7969`. Status is from reading code and from the commands in `COUNTER_PRO_MAX_ARCHITECTURE.md`. Nothing was clicked in a browser. Nothing was executed against MongoDB.
 
 Status words:
 

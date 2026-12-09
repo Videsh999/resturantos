@@ -52,4 +52,4 @@ Statuses: `QUEUED` → `PROCESSING` → `COMPLETED` | `FAILED` | `CANCELLED`.
 
 ## Local connector (Phase 6.1)
 
-A restaurant POS PC runs **TRONX Device Connector** (`device-connector/`), pairs with a short-lived code, authenticates with hashed credentials, and polls `/api/connector/jobs`. Cloud `adapterType: CONNECTOR` devices stay queued until the connector acks. See `LOCAL_CONNECTOR_ARCHITECTURE.md`.
+A restaurant POS PC runs **Counter Device Connector** (`device-connector/`), pairs with a short-lived code, authenticates with hashed credentials, and polls `/api/connector/jobs`. Cloud `adapterType: CONNECTOR` devices stay queued until the connector acks. See `LOCAL_CONNECTOR_ARCHITECTURE.md`.

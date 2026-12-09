@@ -166,6 +166,7 @@ export type FeatureKey =
   | "ORDER_MANAGEMENT"
   | "MEDIA_LIBRARY"
   | "RESERVATIONS"
+  | "EVENTS"
   | "CAPTAIN_ACCESS"
   | "WIFI"
   | "CUSTOM_THEME"
@@ -282,6 +283,8 @@ export type Restaurant = {
   organizationId?: string;
   inventorySettings?: RestaurantInventorySettings;
   loyaltySettings?: RestaurantLoyaltySettings;
+  /** Optional Events module guest visibility (plan FeatureKey EVENTS must also be entitled). */
+  eventsSettings?: RestaurantEventsSettings;
   orderSettings?: RestaurantOrderSettings;
 };
 
@@ -311,6 +314,11 @@ export type RestaurantInventorySettings = {
 export type RestaurantLoyaltySettings = {
   pointsPerCurrencyUnit?: number;
   currencyPerPoint?: number;
+  enabled?: boolean;
+};
+
+export type RestaurantEventsSettings = {
+  /** When true (and EVENTS is entitled), show Events on the guest QR experience. Default off. */
   enabled?: boolean;
 };
 
@@ -491,6 +499,133 @@ export type Reservation = {
   status: ReservationStatus;
   createdAt: string;
   updatedAt: string;
+};
+
+/** Optional venue Events module (clubs, pubs, lounges, cafés) — separate from OrderEvent audit. */
+export type RestaurantEventStatus =
+  | "DRAFT"
+  | "PUBLISHED"
+  | "UNPUBLISHED"
+  | "CANCELLED"
+  | "COMPLETED";
+export type EventEntryType = "FREE" | "PAID" | "MIXED";
+export type EventBookingKind = "TICKET" | "TABLE_PACKAGE";
+export type EventBookingStatus = "PENDING" | "CONFIRMED" | "CHECKED_IN" | "CANCELLED";
+export type EventPaymentStatus =
+  | "NOT_REQUIRED"
+  | "UNPAID"
+  | "PENDING_PAYMENT"
+  | "PAID"
+  | "REFUNDED";
+export type EventCategory =
+  | "LIVE_MUSIC"
+  | "DJ_NIGHT"
+  | "CLUB_NIGHT"
+  | "COMEDY"
+  | "SPECIAL_DINING"
+  | "BRUNCH"
+  | "THEME_NIGHT"
+  | "FESTIVAL"
+  | "PRIVATE_EVENT"
+  | "OTHER";
+
+export type EventTicketTier = {
+  id: string;
+  name: string;
+  price: number;
+  capacity: number;
+  soldCount: number;
+  description?: string;
+  /** ISO — when sales open for this tier (optional). */
+  bookingOpensAt?: string;
+  /** ISO — when sales close for this tier (optional). */
+  bookingClosesAt?: string;
+  maxPerBooking?: number;
+};
+
+export type EventTablePackage = {
+  id: string;
+  name: string;
+  price: number;
+  capacity: number;
+  soldCount: number;
+  guestCount: number;
+  includes?: string;
+  description?: string;
+  /** Optional link to an existing restaurant table id to reduce double-booking. */
+  tableId?: string;
+  bookingOpensAt?: string;
+  bookingClosesAt?: string;
+  maxPerBooking?: number;
+};
+
+export type RestaurantEvent = {
+  id: string;
+  restaurantId: string;
+  title: string;
+  /** Short blurb for cards. */
+  shortDescription?: string;
+  subtitle?: string;
+  description?: string;
+  category?: EventCategory;
+  posterUrl?: string;
+  videoUrl?: string;
+  mediaUrls?: string[];
+  startsAt: string;
+  endsAt?: string;
+  venueLabel?: string;
+  highlights?: string[];
+  termsAndConditions?: string;
+  contactPhone?: string;
+  contactEmail?: string;
+  status: RestaurantEventStatus;
+  entryType: EventEntryType;
+  ticketTiers: EventTicketTier[];
+  tablePackages: EventTablePackage[];
+  tags?: string[];
+  /** Default max tickets/packages per booking when tier does not override. */
+  maxPerBooking?: number;
+  bookingOpensAt?: string;
+  bookingClosesAt?: string;
+  publishedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type EventBooking = {
+  id: string;
+  restaurantId: string;
+  eventId: string;
+  eventTitleSnapshot: string;
+  /** Human-friendly confirmation code shown to guests. */
+  bookingReference: string;
+  kind: EventBookingKind;
+  tierOrPackageId: string;
+  tierOrPackageName: string;
+  quantity: number;
+  unitPrice: number;
+  totalAmount: number;
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+  guestCount?: number;
+  status: EventBookingStatus;
+  paymentStatus: EventPaymentStatus;
+  /** Reserved for Razorpay / payment provider ids — do not set PAID without provider confirmation. */
+  paymentProviderRef?: string;
+  checkInAt?: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type EventModuleStats = {
+  totalEvents: number;
+  upcomingEvents: number;
+  publishedEvents: number;
+  totalBookings: number;
+  ticketsSold: number;
+  /** Confirmed/paid/free revenue only — separate from F&B POS sales. */
+  eventRevenue: number;
 };
 
 export type OrderStatus =

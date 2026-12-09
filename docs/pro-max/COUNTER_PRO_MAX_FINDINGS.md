@@ -1,4 +1,4 @@
-# TRONX PRO MAX findings
+# Counter PRO MAX findings
 
 Audit date: 2026-11-07. Evidence is from source at `main` `fcc89586190e2dd40673c7cb04f6baa358dd7969` and from commands run in this audit environment. No application code was changed. No production database was contacted.
 

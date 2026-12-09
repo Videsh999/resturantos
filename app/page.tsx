@@ -40,7 +40,7 @@ const portals = [
     href: "/super-admin/login",
     icon: ShieldCheck,
     title: "Platform Admin",
-    eyebrow: "TRONX team",
+    eyebrow: "Counter team",
     body: "Our control room — onboard every restaurant, set plans and features, and open any venue from one place.",
   },
   {
@@ -70,7 +70,7 @@ export default async function Home() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[720px] bg-grid" />
       <header className="sticky top-0 z-40 border-b border-neutral-200 bg-background/70 backdrop-blur-xl">
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label="Main">
-          <Link href="/" aria-label="TRONX home"><BrandMark subtitle="Digital video menus" /></Link>
+          <Link href="/" aria-label="Counter home"><BrandMark subtitle="Digital video menus" /></Link>
           <div className="hidden items-center gap-8 text-sm text-neutral-500 md:flex">
             <a href="#restaurants" className="transition hover:text-neutral-900">Restaurants</a>
             <a href="#features" className="transition hover:text-neutral-900">Features</a>
@@ -93,7 +93,7 @@ export default async function Home() {
               Menus that make <span className="text-brand-gradient italic">guests hungry.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-500 sm:text-lg">
-              TRONX turns every table into a cinematic, video-rich ordering experience — with live order tracking,
+              Counter turns every table into a cinematic, video-rich ordering experience — with live order tracking,
               reservations, and a clear kitchen flow for captains and owners.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -151,7 +151,7 @@ export default async function Home() {
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-neutral-500">Explore</p>
                 <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Partner restaurants</h2>
-                <p className="mt-3 max-w-xl text-sm text-neutral-500 sm:text-base">Browse a live TRONX menu. Scan a table QR in-venue to order.</p>
+                <p className="mt-3 max-w-xl text-sm text-neutral-500 sm:text-base">Browse a live Counter menu. Scan a table QR in-venue to order.</p>
               </div>
             </div>
 
@@ -255,7 +255,7 @@ export default async function Home() {
         <section id="portals" className="scroll-mt-20 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-neutral-500">TRONX OS</p>
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-neutral-500">Counter OS</p>
               <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Three portals. One restaurant OS.</h2>
               <p className="mt-3 text-sm text-neutral-500">Guests only see menus. Your team signs in here — platform, restaurant, or captain.</p>
             </div>
@@ -279,7 +279,7 @@ export default async function Home() {
       <footer className="border-t border-neutral-200">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-neutral-400 sm:flex-row sm:px-6 lg:px-8">
           <BrandMark size="sm" subtitle="Digital video menus" />
-          <p>© {new Date().getFullYear()} TRONX. Crafted for great dining.</p>
+          <p>© {new Date().getFullYear()} Counter. Crafted for great dining.</p>
         </div>
       </footer>
     </div>

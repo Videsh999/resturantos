@@ -20,7 +20,7 @@ test("Local QRCode.toDataURL generates a valid base64 image data URL", async () 
 test("Local QRCode encodes the exact restaurant slug and table number parameter", async () => {
   const slug = "native-south";
   const table = 12;
-  const target = `https://tronx.menu/menu/${slug}?table=${table}`;
+  const target = `https://counter.menu/menu/${slug}?table=${table}`;
 
   const qrString = await QRCode.toString(target, { type: "utf8" });
   assert.ok(typeof qrString === "string");

@@ -58,7 +58,7 @@ export class CloudConnectorAdapter implements DeviceAdapter {
         ok: true,
         simulated: false,
         status: "PENDING",
-        message: "Command deferred to local TRONX Device Connector",
+        message: "Command deferred to local Counter Device Connector",
         data: {
           connectorId: device.configuration?.connectorId,
           command: command.name,

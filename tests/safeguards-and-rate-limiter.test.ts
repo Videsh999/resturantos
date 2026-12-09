@@ -35,8 +35,8 @@ test("Seed script production guard logic blocks non-local URI without override",
   };
 
   // Localhost URI in development
-  assert.equal(shouldBlock("mongodb://localhost:27017/tronx", "development"), false);
-  assert.equal(shouldBlock("mongodb://127.0.0.1:27017/tronx", "development"), false);
+  assert.equal(shouldBlock("mongodb://localhost:27017/counter", "development"), false);
+  assert.equal(shouldBlock("mongodb://127.0.0.1:27017/counter", "development"), false);
 
   // Production Atlas URI without override
   assert.equal(

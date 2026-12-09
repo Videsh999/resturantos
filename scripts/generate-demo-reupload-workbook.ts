@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import * as XLSX from "xlsx";
 
-const OUT = join(process.cwd(), "fixtures", "tronx-demo-kitchen-reupload.xlsx");
+const OUT = join(process.cwd(), "fixtures", "counter-demo-kitchen-reupload.xlsx");
 
 const rows = [
   // Overlaps with primary workbook — should match & update, not duplicate

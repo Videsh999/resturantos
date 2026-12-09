@@ -367,6 +367,105 @@ export const updateReservationStatusSchema = z.object({
   status: z.enum(["CONFIRMED", "CANCELLED", "COMPLETED", "NO_SHOW"]),
 });
 
+const eventTicketTierInputSchema = z.object({
+  id: z.string().trim().min(1).max(120).optional(),
+  name: z.string().trim().min(1).max(80),
+  price: z.number().min(0).max(1_000_000),
+  capacity: z.number().int().min(0).max(100_000),
+  description: z.string().trim().max(500).optional(),
+  bookingOpensAt: z.string().min(10).max(40).optional(),
+  bookingClosesAt: z.string().min(10).max(40).optional(),
+  maxPerBooking: z.number().int().min(1).max(50).optional(),
+});
+
+const eventTablePackageInputSchema = z.object({
+  id: z.string().trim().min(1).max(120).optional(),
+  name: z.string().trim().min(1).max(80),
+  price: z.number().min(0).max(1_000_000),
+  capacity: z.number().int().min(0).max(10_000),
+  guestCount: z.number().int().min(1).max(100),
+  includes: z.string().trim().max(500).optional(),
+  description: z.string().trim().max(500).optional(),
+  tableId: z.string().trim().min(1).max(200).optional(),
+  bookingOpensAt: z.string().min(10).max(40).optional(),
+  bookingClosesAt: z.string().min(10).max(40).optional(),
+  maxPerBooking: z.number().int().min(1).max(20).optional(),
+});
+
+const eventCategorySchema = z.enum([
+  "LIVE_MUSIC",
+  "DJ_NIGHT",
+  "CLUB_NIGHT",
+  "COMEDY",
+  "SPECIAL_DINING",
+  "BRUNCH",
+  "THEME_NIGHT",
+  "FESTIVAL",
+  "PRIVATE_EVENT",
+  "OTHER",
+]);
+
+export const createRestaurantEventSchema = z.object({
+  title: z.string().trim().min(2).max(160),
+  shortDescription: z.string().trim().max(280).optional(),
+  subtitle: z.string().trim().max(200).optional(),
+  description: z.string().trim().max(4000).optional(),
+  category: eventCategorySchema.optional(),
+  posterUrl: z.string().trim().url().max(2000).optional().or(z.literal("")),
+  videoUrl: z.string().trim().url().max(2000).optional().or(z.literal("")),
+  mediaUrls: z.array(z.string().trim().url().max(2000)).max(12).optional(),
+  startsAt: z.string().datetime({ offset: true }).or(z.string().min(10).max(40)),
+  endsAt: z.string().datetime({ offset: true }).or(z.string().min(10).max(40)).optional(),
+  venueLabel: z.string().trim().max(160).optional(),
+  highlights: z.array(z.string().trim().min(1).max(120)).max(12).optional(),
+  termsAndConditions: z.string().trim().max(4000).optional(),
+  contactPhone: z.string().trim().max(40).optional(),
+  contactEmail: z.string().trim().email().max(254).optional().or(z.literal("")),
+  ticketTiers: z.array(eventTicketTierInputSchema).max(12).optional(),
+  tablePackages: z.array(eventTablePackageInputSchema).max(12).optional(),
+  tags: z.array(z.string().trim().min(1).max(40)).max(12).optional(),
+  maxPerBooking: z.number().int().min(1).max(50).optional(),
+  bookingOpensAt: z.string().min(10).max(40).optional(),
+  bookingClosesAt: z.string().min(10).max(40).optional(),
+  publish: z.boolean().optional(),
+});
+export type CreateRestaurantEventInput = z.infer<typeof createRestaurantEventSchema>;
+
+export const updateRestaurantEventSchema = createRestaurantEventSchema.partial().extend({
+  endsAt: z.string().datetime({ offset: true }).or(z.string().min(10).max(40)).nullable().optional(),
+});
+export type UpdateRestaurantEventInput = z.infer<typeof updateRestaurantEventSchema>;
+
+export const updateRestaurantEventStatusSchema = z.object({
+  status: z.enum(["DRAFT", "PUBLISHED", "UNPUBLISHED", "CANCELLED", "COMPLETED"]),
+});
+
+export const createEventBookingSchema = z.object({
+  slug: z.string().trim().min(1).max(120),
+  eventId: z.string().trim().min(1).max(200),
+  kind: z.enum(["TICKET", "TABLE_PACKAGE"]),
+  tierOrPackageId: z.string().trim().min(1).max(200),
+  quantity: z.number().int().min(1).max(50).default(1),
+  customerName: z.string().trim().min(2).max(100),
+  customerPhone: reservationPhoneSchema,
+  customerEmail: reservationEmailSchema,
+  guestCount: z.number().int().min(1).max(100).optional(),
+});
+export type CreateEventBookingInput = z.infer<typeof createEventBookingSchema>;
+
+export const updateEventBookingStatusSchema = z.object({
+  status: z.enum(["CONFIRMED", "CHECKED_IN", "CANCELLED"]),
+});
+
+export const updateEventBookingPaymentSchema = z.object({
+  paymentStatus: z.enum(["UNPAID", "PENDING_PAYMENT", "PAID", "REFUNDED"]),
+  paymentProviderRef: z.string().trim().max(200).optional(),
+});
+
+export const updateEventsSettingsSchema = z.object({
+  enabled: z.boolean(),
+}).strict();
+
 export const captainLoginSchema = z.object({
   email: z.string().trim().email().max(254),
   password: z.string().min(1).max(256),

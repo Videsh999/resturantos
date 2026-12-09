@@ -91,7 +91,7 @@ export async function POST(request: Request) {
     const result = await new Promise<UploadApiResponse>((resolve, reject) => {
       const uploadStream = cloudinary.uploader.upload_stream(
         {
-          folder: `tronx/${restaurantId}/media`,
+          folder: `counter/${restaurantId}/media`,
           resource_type: "auto",
         },
         (

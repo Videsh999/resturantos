@@ -29,7 +29,7 @@ export default async function SuperAdminPage() {
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-neutral-500">Platform</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight">TRONX Super Admin</h1>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight">Counter Super Admin</h1>
           <p className="mt-1 text-sm text-neutral-500">
             Manage restaurant identity, plans, credentials, and platform availability.
           </p>

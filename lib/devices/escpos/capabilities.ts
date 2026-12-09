@@ -54,10 +54,10 @@ export function resolveProfile(config: Record<string, unknown> = {}): EscPosPrin
     paperWidthMm,
     encoding,
     capabilities: caps,
-    brandName: typeof config.brandName === "string" ? config.brandName : "TRONX",
+    brandName: typeof config.brandName === "string" ? config.brandName : "Counter",
     footerLines: Array.isArray(config.footerLines)
       ? config.footerLines.map(String)
-      : ["Thank you", "Powered by TRONX"],
+      : ["Thank you", "Powered by Counter"],
     charsPerLine: charsForWidth(paperWidthMm),
   };
 }

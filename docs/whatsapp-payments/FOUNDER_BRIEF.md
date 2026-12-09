@@ -2,7 +2,7 @@
 
 ## Order 1: WhatsApp billing + dynamic UPI payment
 Flow: ORDER -> BILL -> WHATSAPP -> EXACT AMOUNT QR -> VERIFIED PAYMENT -> RECEIPT.
-- Money settles directly from the provider to the restaurant's own verified merchant account. No TRONX wallet. No collect-and-redistribute.
+- Money settles directly from the provider to the restaurant's own verified merchant account. No Counter wallet. No collect-and-redistribute.
 - Admin: Settings -> Payments & WhatsApp
   - A. Payment provider: selection, merchant onboarding and connection, status, UPI methods, dynamic QR and payment link capability, webhook config, test/live mode.
   - B. WhatsApp Business: account and phone number, templates, message status, consent, delivery logs.
@@ -16,7 +16,7 @@ Flow: ORDER -> BILL -> WHATSAPP -> EXACT AMOUNT QR -> VERIFIED PAYMENT -> RECEIP
 - Each outlet has its own merchant config, fully isolated. Store no bank passwords, UPI PINs or secrets in the browser or logs. Use encrypted secret storage, rate limits, consent records and phone protection.
 - Failure cases: WA down, invalid number, template rejected, QR fail, provider down, expiry, delayed or duplicate webhook, wrong amount, partial, full, refund, double pay, bill changed after QR, merchant disconnected. If WA fails, the bill stays available in POS. If the QR fails, other authorized methods can be used. If in doubt, show Pending or Manual Review.
 - The CTO reviews India payment requirements and WhatsApp policy before production.
-- Demo: "TRONX WHATSAPP PAYMENT DEMO", provider sandbox only, no real money, no messages to real customers.
+- Demo: "Counter WHATSAPP PAYMENT DEMO", provider sandbox only, no real money, no messages to real customers.
 - Docs: WHATSAPP_BILLING_ARCHITECTURE.md, DYNAMIC_UPI_QR_IMPLEMENTATION.md, PAYMENT_WEBHOOK_SECURITY.md, WHATSAPP_TEMPLATE_GUIDE.md, PAYMENT_RECONCILIATION_REPORT.md, WHATSAPP_PAYMENT_E2E_REPORT.md.
 - No live payments until merchant onboarding and production credentials are properly configured.
 
@@ -64,6 +64,6 @@ Restaurant C: Flexible billing by order type.
 20. Captain cannot bypass payment permissions.
 Plus regression tests for existing POS, Captain, QR, KDS and payment functionality.
 
-## Appendix: Order 1 section 11 tests ("TRONX WHATSAPP PAYMENT DEMO", sandbox, amounts Rs 1, 20, 149, 520, 1,250)
+## Appendix: Order 1 section 11 tests ("Counter WHATSAPP PAYMENT DEMO", sandbox, amounts Rs 1, 20, 149, 520, 1,250)
 Bill generation; dynamic QR generation; exact expected amount; WhatsApp message generation; payment success; payment failure; partial payment; duplicate webhook; wrong amount; expired QR; refund; multi-outlet isolation; customer consent; receipt generation.
 Section 9 failure cases: WhatsApp unavailable; invalid customer number; template rejected; QR generation fails; provider unavailable; payment expires; webhook delayed; webhook duplicated; incorrect amount; partial payment; full payment; refund; customer pays twice; bill changes after QR generation; merchant account disconnected.

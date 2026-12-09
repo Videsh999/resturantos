@@ -1,4 +1,4 @@
-# TRONX Demo Kitchen — Guide
+# Counter Demo Kitchen — Guide
 
 Isolated local/staging demo outlet. **Do not run against production** unless `ALLOW_PRODUCTION_SEED=true` is intentionally set.
 
@@ -11,8 +11,8 @@ npm run demo:workbook:reupload
 
 | File | Purpose |
 | --- | --- |
-| `fixtures/tronx-demo-kitchen-menu.xlsx` | 80 dishes, 12 categories |
-| `fixtures/tronx-demo-kitchen-reupload.xlsx` | Overlaps (should update) + new specials + in-file duplicate |
+| `fixtures/counter-demo-kitchen-menu.xlsx` | 80 dishes, 12 categories |
+| `fixtures/counter-demo-kitchen-reupload.xlsx` | Overlaps (should update) + new specials + in-file duplicate |
 
 ## 2. Seed restaurant
 
@@ -30,12 +30,12 @@ npm run demo:seed
 
 | Field | Value |
 | --- | --- |
-| Name | TRONX Demo Kitchen |
-| Slug | `tronx-demo-kitchen` |
-| Admin | `demo@tronx.local` |
+| Name | Counter Demo Kitchen |
+| Slug | `counter-demo-kitchen` |
+| Admin | `demo@counter.local` |
 | Password | `DemoKitchen!2026` (local only) |
-| Menu | `/menu/tronx-demo-kitchen` |
-| Admin | `/admin/tronx-demo-kitchen` |
+| Menu | `/menu/counter-demo-kitchen` |
+| Admin | `/admin/counter-demo-kitchen` |
 
 ## 3. Workflow checklist
 

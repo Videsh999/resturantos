@@ -17,7 +17,7 @@ test("buildUpiPaymentUri creates an exact per-order INR payment intent", () => {
   assert.equal(parsed.searchParams.get("am"), "228.90");
   assert.equal(parsed.searchParams.get("cu"), "INR");
   assert.equal(parsed.searchParams.get("tn"), "Order #1042");
-  assert.equal(parsed.searchParams.get("tr"), "TRONX-1042");
+  assert.equal(parsed.searchParams.get("tr"), "COUNTER-1042");
 });
 
 test("UPI payment intent rejects invalid accounts and amounts", () => {

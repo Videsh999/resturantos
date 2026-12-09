@@ -1,6 +1,6 @@
 # WhatsApp/payment test traceability — document review
 
-- Repository: `Videsh999/tronxvideomenu`.
+- Repository: `Videsh999/resturantos`.
 - Branch head confirmed through cursor-github `get_branch`: `pro-max/audit` = `bf376e7fa98563f023a52e9ca790c3aa10145b29`.
 - All source reads pinned to that full SHA: `docs/adr/0006-payment-provider-abstraction.md`, `0007-payment-request-lifecycle.md`, `0008-payment-verification-ledger.md`, `0009-billing-and-kitchen-policies.md`, `0010-optional-tip-ledger.md`, `0011-whatsapp-tenant-messaging.md`; `docs/pro-max/PATH_OWNERS.md`; `docs/whatsapp-payments/FOUNDER_BRIEF.md`.
 - Review date: 2026-11-07 (IST). No GitHub writes, source changes, payments or messages. This file is the only follow-up deliverable.

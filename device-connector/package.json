@@ -1,11 +1,11 @@
 {
-  "name": "@tronx/device-connector",
+  "name": "@counter/device-connector",
   "version": "0.1.0",
   "private": true,
-  "description": "TRONX local Windows device connector — bridges cloud print jobs to ESC/POS hardware",
+  "description": "Counter local Windows device connector — bridges cloud print jobs to ESC/POS hardware",
   "type": "module",
   "bin": {
-    "tronx-device-connector": "./dist/main.js"
+    "counter-device-connector": "./dist/main.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

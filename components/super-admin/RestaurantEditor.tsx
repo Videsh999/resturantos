@@ -10,7 +10,7 @@ import type {
 } from "@/types";
 import { DEFAULT_PLAN, PLAN_ENTITLEMENTS, hasRestaurantFeature } from "@/lib/features";
 
-const featureKeys: FeatureKey[] = ["VIDEO_MENU", "TABLE_MANAGEMENT", "TABLE_ORDERING", "ORDER_MANAGEMENT", "MEDIA_LIBRARY", "RESERVATIONS", "CAPTAIN_ACCESS", "WIFI", "CUSTOM_THEME", "ANALYTICS", "MENU_IMPORT", "POS", "KITCHEN_DISPLAY", "INVENTORY", "PROCUREMENT", "CRM_LOYALTY", "MULTI_OUTLET", "AI_BUSINESS_ASSISTANT", "AI_SALES_FORECAST", "AI_INVENTORY_INTELLIGENCE", "AI_MENU_INTELLIGENCE", "AI_OPERATIONAL_ALERTS", "HARDWARE_SIMULATOR", "HARDWARE_PRINTING", "HARDWARE_CASH_DRAWER", "HARDWARE_BARCODE", "HARDWARE_PAYMENT_TERMINAL", "HARDWARE_CUSTOMER_DISPLAY", "HARDWARE_LOCAL_CONNECTOR", "INTERNAL_TRACKING"];
+const featureKeys: FeatureKey[] = ["VIDEO_MENU", "TABLE_MANAGEMENT", "TABLE_ORDERING", "ORDER_MANAGEMENT", "MEDIA_LIBRARY", "RESERVATIONS", "EVENTS", "CAPTAIN_ACCESS", "WIFI", "CUSTOM_THEME", "ANALYTICS", "MENU_IMPORT", "POS", "KITCHEN_DISPLAY", "INVENTORY", "PROCUREMENT", "CRM_LOYALTY", "MULTI_OUTLET", "AI_BUSINESS_ASSISTANT", "AI_SALES_FORECAST", "AI_INVENTORY_INTELLIGENCE", "AI_MENU_INTELLIGENCE", "AI_OPERATIONAL_ALERTS", "HARDWARE_SIMULATOR", "HARDWARE_PRINTING", "HARDWARE_CASH_DRAWER", "HARDWARE_BARCODE", "HARDWARE_PAYMENT_TERMINAL", "HARDWARE_CUSTOMER_DISPLAY", "HARDWARE_LOCAL_CONNECTOR", "INTERNAL_TRACKING"];
 
 type RestaurantFields = {
   name: string;
@@ -460,7 +460,7 @@ export default function RestaurantEditor({
         </div>
       </div>
       <div className="space-y-4 border-t border-neutral-200 pt-6">
-        <SectionHeading step={6} title="Brand colours" body="Applied when the subscription and the Custom theme feature are on. Otherwise the clean TRONX theme is used." />
+        <SectionHeading step={6} title="Brand colours" body="Applied when the subscription and the Custom theme feature are on. Otherwise the clean Counter theme is used." />
         <div className="grid gap-4 sm:grid-cols-3">
           {(
             [

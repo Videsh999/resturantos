@@ -2,8 +2,8 @@
 
 # TEST PLAN — ROS Epic E15: WhatsApp Billing, Dynamic UPI QR, Billing Policies & Optional Tips
 
-**Task:** ROS-E15-T009 · **Owner:** TRONX QA ENGINEER · **Reviewer:** TRONX CTO · **Version:** 0.1 · **Status: DRAFT** (written 2026-11-07, before build; execution happens after build)
-**Inputs:** FOUNDER_ORDER_2026-11-07.md (Orders 1–2, Appendix Part H, §11 demo tests, §9 failure cases), UX_SPEC.md v1.1, ../TRONX_PRO_MAX_TASK_BOARD.md v2, BILLING_VALIDATION_CASES.md (V01–V32, CEO defaults D1–D7), ADRs 0006–0011.
+**Task:** ROS-E15-T009 · **Owner:** Counter QA ENGINEER · **Reviewer:** Counter CTO · **Version:** 0.1 · **Status: DRAFT** (written 2026-11-07, before build; execution happens after build)
+**Inputs:** FOUNDER_ORDER_2026-11-07.md (Orders 1–2, Appendix Part H, §11 demo tests, §9 failure cases), UX_SPEC.md v1.1, ../COUNTER_PRO_MAX_TASK_BOARD.md v2, BILLING_VALIDATION_CASES.md (V01–V32, CEO defaults D1–D7), ADRs 0006–0011.
 No requirement here is new. Anything the brief does not state is marked **ASSUMPTION** or listed in §8 Open questions. Results will **never** be fabricated: T015/T021 report only executed runs.
 
 ## 1. Scope
@@ -55,8 +55,8 @@ Steps to reproduce: 1. … 2. …
 Expected:
 Actual:
 Evidence: links
-Assignee: building engineer of the covering task (e.g. ROS-E15-T026 → TRONX BACKEND ENGINEER; T036–T044 → TRONX FRONTEND ENGINEER)
-Reviewer: TRONX CTO (S1/S2 also notify Project Director)
+Assignee: building engineer of the covering task (e.g. ROS-E15-T026 → Counter BACKEND ENGINEER; T036–T044 → Counter FRONTEND ENGINEER)
+Reviewer: Counter CTO (S1/S2 also notify Project Director)
 ```
 
 ## 8. Test cases

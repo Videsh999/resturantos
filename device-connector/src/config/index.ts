@@ -12,18 +12,18 @@ export type ConnectorConfig = {
 export function defaultDataDir(): string {
   if (process.platform === "win32") {
     const base = process.env.PROGRAMDATA || "C:\\ProgramData";
-    return join(base, "TRONX", "DeviceConnector");
+    return join(base, "Counter", "DeviceConnector");
   }
-  return join(homedir(), ".tronx-device-connector");
+  return join(homedir(), ".counter-device-connector");
 }
 
 export function loadConfig(): ConnectorConfig {
-  const dataDir = process.env.TRONX_CONNECTOR_DATA_DIR || defaultDataDir();
+  const dataDir = process.env.COUNTER_CONNECTOR_DATA_DIR || defaultDataDir();
   if (!existsSync(dataDir)) mkdirSync(dataDir, { recursive: true });
   const configPath = join(dataDir, "config.json");
   if (!existsSync(configPath)) {
     const initial: ConnectorConfig = {
-      cloudBaseUrl: process.env.TRONX_CLOUD_BASE_URL || "https://localhost:3000",
+      cloudBaseUrl: process.env.COUNTER_CLOUD_BASE_URL || "https://localhost:3000",
       dataDir,
     };
     writeFileSync(configPath, JSON.stringify(initial, null, 2), { mode: 0o600 });

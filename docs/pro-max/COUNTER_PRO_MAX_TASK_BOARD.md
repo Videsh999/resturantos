@@ -1,6 +1,6 @@
-# TRONX PRO MAX Task Board – Restaurant OS (ROS) — v2.3
+# Counter PRO MAX Task Board – Restaurant OS (ROS) — v2.3
 
-Sources: audit PR https://github.com/Videsh999/tronxvideomenu/pull/1 (branch `pro-max/audit`): `docs/pro-max/TRONX_PRO_MAX_MODULE_INVENTORY.md`, `TRONX_PRO_MAX_FINDINGS.md`, `TRONX_PRO_MAX_ARCHITECTURE.md` (CTO-revised), `PATH_OWNERS.md`. E15 from `whatsapp-payments/FOUNDER_ORDER_2026-11-07.md` and `whatsapp-payments/UX_SPEC.md`. v2.3 by TRONX Project Director, 2026-11-07. Previous versions: `.v2.2.bak`, `.v2.1.bak`, `.v2.bak`, `.v1.bak`; change log in `CHANGES_v2.1.md` (includes v2.2 and v2.3 sections). A task is done only when TRONX QA ENGINEER marks it **Verified**. `EXT:` dependencies are external inputs, not tasks.
+Sources: audit PR https://github.com/Videsh999/resturantos/pull/1 (branch `pro-max/audit`): `docs/pro-max/COUNTER_PRO_MAX_MODULE_INVENTORY.md`, `COUNTER_PRO_MAX_FINDINGS.md`, `COUNTER_PRO_MAX_ARCHITECTURE.md` (CTO-revised), `PATH_OWNERS.md`. E15 from `whatsapp-payments/FOUNDER_ORDER_2026-11-07.md` and `whatsapp-payments/UX_SPEC.md`. v2.3 by Counter Project Director, 2026-11-07. Previous versions: `.v2.2.bak`, `.v2.1.bak`, `.v2.bak`, `.v1.bak`; change log in `CHANGES_v2.1.md` (includes v2.2 and v2.3 sections). A task is done only when Counter QA ENGINEER marks it **Verified**. `EXT:` dependencies are external inputs, not tasks.
 
 ## Epic → workstream mapping
 
@@ -29,146 +29,146 @@ Sources: audit PR https://github.com/Videsh999/tronxvideomenu/pull/1 (branch `pr
 
 | ID | Title | Owner | Status | Reviewer |
 |---|---|---|---|---|
-| ROS-E00-T001 | Wave 0 validation contracts: split lib/validations/index.ts into domain modules | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E01-T001 | Explicit anonymous allow-list for the six loyalty handlers (no blanket customer class) | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E01-T002 | Connector edge contracts: pair = pairing-code claim; heartbeat/jobs/ack = connector secret | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E01-T003 | Route-enumeration authz test covering every app/api/**/route.ts method (173 handlers) | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E01-T004 | Edge: stop classifying POST /api/dev/seed-demo-kitchen as `public` (A half of seed lockdown) | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E02-T001 | Line cancel uses B's snapshot-safe bill function and writes every money field together | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E02-T002 | QR (public) orders accept and price variants like POS | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E02-T003 | Public QR idempotency returns the existing order instead of bare 409 | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E02-T004 | Rate limit on POST /api/public/orders | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E02-T005 | Allocate order numbers atomically with the insert; remove 1001 fallback | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E02-T006 | Surface KOT print failures instead of swallowing them | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E03-T001 | POS terminal preview uses calculateRestaurantBill | TRONX FRONTEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E03-T002 | Captain order pad preview uses calculateRestaurantBill | TRONX FRONTEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E03-T003 | Screen half of UI-vs-server bill parity matrix | TRONX FRONTEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E04-T001 | Fix stale captain credential test double (touchLastActiveAt) | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E04-T002 | Remove legacy demo credential literals (seed + verify script); rotation assessment | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E04-T003 | Remove recoverable staff passwords or gate behind an audited reveal with reason | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E04-T004 | Staff memberships: many managers / cashiers / kitchen per outlet | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E04-T005 | Cashier/manager role for cash shift and refunds | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E04-T006 | Login limiter: fail closed, trusted client IP, constant-time secret compare | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E04-T007 | PaymentAdapter interface with mock implementation (no live gateway) | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E04-T008 | Identity UI: membership and credential screens | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E05-T001 | TablesManager labels/styles for BILL_REQUESTED, PAYMENT_PENDING, CLEANING (tsc clean) | TRONX FRONTEND ENGINEER | In Progress | TRONX CTO (diff also reviewed by owning C/E/F lead in the Wave 1 PR) |
-| ROS-E05-T002 | Table admin API/schema accepts full floor status enum | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E05-T003 | Resolve dead captain branch of GET /api/kitchen/orders | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E05-T004 | Floor UI regression: captain approval and KDS still compile and work | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E06-T001 | Replace or isolate xlsx@0.18.5 for untrusted workbook parsing | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E07-T001 | Customer menu variant selection UI | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E07-T002 | Loyalty pages work end-to-end once proxy allows them | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E07-T003 | Correct marketing copy that claims instant/real-time kitchen | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E07-T004 | Wi-Fi reveal rate limit | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E08-T001 | Membership collection schema and indexes | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E08-T002 | Reservation timezone not hard-locked to Asia/Kolkata | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E08-T003 | Require Mongo replica set; fail startup if transaction probe fails | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E09-T001 | Inventory/procurement/CRM/org-reports regression guard | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E10-T001 | AI safety invariants preserved | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E11-T001 | Connector handlers and client work with new connector class | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E12-T001 | GitHub Actions PR workflow: lint, typecheck, unit tests | TRONX DEVOPS ENGINEER | In Progress | TRONX CTO |
-| ROS-E12-T002 | CI integration job on Mongo replica-set service container | TRONX DEVOPS ENGINEER | In Progress | TRONX CTO |
-| ROS-E12-T003 | Remove typescript.ignoreBuildErrors once tsc is clean | TRONX DEVOPS ENGINEER | In Progress | TRONX CTO |
-| ROS-E12-T004 | Production env template listing required names without values | TRONX DEVOPS ENGINEER | In Progress | TRONX CTO |
-| ROS-E12-T005 | Fix lint errors (15 errors) so lint gate can pass | TRONX FRONTEND ENGINEER | In Progress | TRONX CTO (diff also reviewed by owning C/E/F lead in the Wave 1 PR) |
-| ROS-E12-T006 | CI npm audit and secret scan | TRONX DEVOPS ENGINEER | In Progress | TRONX CTO |
-| ROS-E12-T007 | Remove hardcoded dev LAN origin | TRONX DEVOPS ENGINEER | In Progress | TRONX CTO |
-| ROS-E12-T008 | Assess next@16.3.6 critical and zod/source-map-js high advisories | TRONX DEVOPS ENGINEER | Backlog | TRONX CTO |
-| ROS-E13-T001 | scripts/seed-pro-max-demo.ts (Phase A, loopback only) | TRONX QA ENGINEER | Backlog | TRONX CTO |
-| ROS-E13-T002 | scripts/cleanup-pro-max-demo.ts | TRONX QA ENGINEER | Backlog | TRONX CTO |
-| ROS-E13-T003 | Demo seed Phase B: 2 managers, 2 cashiers, 3 kitchen users | TRONX QA ENGINEER | Backlog | TRONX CTO |
-| ROS-E13-T004 | QA demo acceptance run | TRONX QA ENGINEER | Backlog | TRONX CTO |
-| ROS-E13-T005 | Playwright E2E against localhost | TRONX QA ENGINEER | Backlog | TRONX CTO |
-| ROS-E13-T006 | API tests incl. IDOR and connector-secret checks on local replica set | TRONX QA ENGINEER | Backlog | TRONX CTO |
-| ROS-E13-T007 | 100-user load and concurrency run with mock payment adapter | TRONX QA ENGINEER | Backlog | TRONX CTO |
-| ROS-E14-T001 | UI shell invariants and sidebar-link process | TRONX UI UX DESIGNER | Backlog | TRONX CTO |
-| ROS-E00-T002 | ADR 0001: Tenancy (proposed → CTO accepts) | TRONX BACKEND ENGINEER | Ready | TRONX CTO |
-| ROS-E00-T003 | ADR 0002: Identity (proposed → CTO accepts) | TRONX BACKEND ENGINEER | Ready | TRONX CTO |
-| ROS-E00-T004 | ADR 0003: Billing snapshots (proposed → CTO accepts) | TRONX BACKEND ENGINEER | Ready | TRONX CTO |
-| ROS-E00-T005 | ADR 0004: Transaction requirements (proposed → CTO accepts) | TRONX BACKEND ENGINEER | Ready | TRONX CTO |
-| ROS-E00-T006 | ADR 0005: Polling (proposed → CTO accepts) | TRONX BACKEND ENGINEER | Ready | TRONX CTO |
-| ROS-E01-T005 | IDOR / tenant-boundary matrix test | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E01-T006 | Origin/CSRF check spec for cookie-authenticated mutations | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E02-T007 | Append keeps frozen line prices/GST rates; settings frozen in billSnapshot | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E02-T008 | replaceItemsAndTotals compare-and-swap on version/updatedAt (lost updates) | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E02-T009 | Cancel idempotency marker commits in the same transaction as the money write | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E02-T010 | Server half of UI-vs-server bill parity matrix | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E02-T011 | Correlation id on order events and payment ledger entries | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E03-T004 | Integrate E→C handoff of captain billing callers (take-order, bills) | TRONX FRONTEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E04-T009 | Lock down seed route handler POST /api/dev/seed-demo-kitchen | TRONX BACKEND ENGINEER | In Progress | TRONX CTO |
-| ROS-E04-T010 | Credential rotation and reset policy | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E04-T011 | Trim public restaurant payload (billing, organizationId, subscription, feature overrides) | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E07-T005 | Rate limit on loyalty login, register and reset | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E08-T004 | Schema-change protocol: schemaVersion, idempotent backfill, staged indexes, rollback, restore note | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E11-T002 | Deliver KOT failure alerts and retries; correlation id on print jobs | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E12-T009 | Land xlsx replacement in root package.json/package-lock.json (F's dependency request) | TRONX DEVOPS ENGINEER | In Progress | TRONX CTO |
-| ROS-E12-T010 | Structured redacted JSON logger | TRONX DEVOPS ENGINEER | Backlog | TRONX CTO |
-| ROS-E12-T011 | Request/correlation id at the edge | TRONX DEVOPS ENGINEER | Backlog | TRONX CTO |
-| ROS-E12-T012 | Backup/restore drill on a synthetic database copy | TRONX DEVOPS ENGINEER | Backlog | TRONX CTO |
-| ROS-E12-T013 | Shared rate-limit store | TRONX DEVOPS ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T001 | Provider capability verification and architecture/provider approval | TRONX CTO | Ready | TRONX CEO |
-| ROS-E15-T002 | India payment requirements and WhatsApp policy/template review (pre-production) | TRONX CTO | Ready | TRONX CEO |
-| ROS-E15-T003 | Payment & tip UX spec v1.1 (UX_SPEC.md) | TRONX UI UX DESIGNER | In Review | TRONX CTO |
-| ROS-E15-T004 | Design tokens + shared status chip (icon+label) and TEST band design | TRONX UI UX DESIGNER | Ready | TRONX CTO |
-| ROS-E15-T005 | Accessibility & localisation audit (contrast, screen reader, 200% zoom, Hindi with Noto UI) | TRONX UI UX DESIGNER | Backlog | TRONX CTO |
-| ROS-E15-T006 | Design QA on preview build before QA hand-off | TRONX UI UX DESIGNER | Backlog | TRONX CTO |
-| ROS-E15-T007 | Reconciliation workflow: late/superseded requests, wrong amount, partial, double pay, manual review | TRONX FINANCE MANAGER | In Review | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T008 | Tip tax treatment, receipt presentation and customer tip wording | TRONX FINANCE MANAGER | In Progress | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T009 | QA test plan TEST_PLAN.md (78 cases E15-TC-001…078) | TRONX QA ENGINEER | In Review | TRONX CTO |
-| ROS-E15-T010 | Doc: WHATSAPP_BILLING_ARCHITECTURE.md | TRONX CTO | Ready | TRONX CEO |
-| ROS-E15-T011 | Doc: DYNAMIC_UPI_QR_IMPLEMENTATION.md | TRONX BACKEND ENGINEER | Ready | TRONX CTO |
-| ROS-E15-T012 | Doc: PAYMENT_WEBHOOK_SECURITY.md | TRONX BACKEND ENGINEER | Ready | TRONX CTO |
-| ROS-E15-T013 | Doc: WHATSAPP_TEMPLATE_GUIDE.md | TRONX BACKEND ENGINEER | Ready | TRONX CTO |
-| ROS-E15-T014 | Doc: PAYMENT_RECONCILIATION_REPORT.md | TRONX FINANCE MANAGER | Blocked | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T015 | Doc: WHATSAPP_PAYMENT_E2E_REPORT.md | TRONX QA ENGINEER | Blocked | TRONX CTO |
-| ROS-E15-T016 | Doc: RESTAURANT_BILLING_POLICIES.md | TRONX FINANCE MANAGER | In Review | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T017 | Doc: BILL_GENERATION_WORKFLOW.md | TRONX FINANCE MANAGER | In Review | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T018 | Doc: CUSTOMER_TIP_CONFIGURATION.md | TRONX UI UX DESIGNER | In Review | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T019 | Doc: TIP_ACCOUNTING_AND_RECONCILIATION.md | TRONX FINANCE MANAGER | In Review | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T020 | Doc: DYNAMIC_PAYMENT_AMOUNT_RULES.md | TRONX BACKEND ENGINEER | Ready | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T021 | Doc: BILLING_POLICY_E2E_REPORT.md | TRONX QA ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T022 | Payment provider abstraction (extends PaymentAdapter) | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T023 | Per-outlet merchant mapping + encrypted write-only secrets | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T024 | Payment request model bound to org/outlet/order/bill version; supersede on change | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T025 | Dynamic exact-amount QR / payment link per request | TRONX BACKEND ENGINEER | Blocked | TRONX CTO |
-| ROS-E15-T026 | Signature-verified webhook + authenticated status check (idempotent) | TRONX BACKEND ENGINEER | Blocked | TRONX CTO |
-| ROS-E15-T027 | Ledger integration and ADR 0007 payment-request statuses | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T028 | Partial payments with remainder request; overpay guard | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T029 | Provider refunds, role-gated | TRONX BACKEND ENGINEER | Blocked | TRONX CTO |
-| ROS-E15-T030 | Billing policy engine + bill timing (PAY_BEFORE_PREPARATION, PAY_AFTER_MEAL, FLEXIBLE) | TRONX BACKEND ENGINEER | Backlog | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T031 | Bill versioning: finalized-only send, new version on item add, no duplicate per version | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T032 | Tip records separate from food revenue; ENABLE_CUSTOMER_TIPS default OFF | TRONX BACKEND ENGINEER | Backlog | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T033 | WhatsApp Cloud API integration: templates, send, status, delivery logs, consent | TRONX BACKEND ENGINEER | Blocked | TRONX CTO |
-| ROS-E15-T034 | Payment security: rate limits, consent records, phone protection, no secrets in browser/logs | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T035 | Failure handling and fallbacks (WA down, QR fail, provider down, merchant disconnected, offline) | TRONX BACKEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T036 | Customer payment web page (Screen 1b) incl. tip step, receipt, expired/checking states | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T037 | Tips UI component (conditionally imported) | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T038 | Staff WhatsApp send/resend controls + delivery status (Screen 1) | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T039 | Shared PaymentPanel logic for captain + POS (role props, no duplication) | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T040 | Captain bill / QR / status / remaining (Screen 2) | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T041 | POS payment panel (Screen 3) incl. manual-review resolution | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T042 | Admin › Settings › Payments & WhatsApp (Screen 4) | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T043 | Settings › Billing & Payments › Billing Preferences (Screen 4b) | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T044 | Payment state catalogue on all surfaces (Screen 5) | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T045 | TRONX WHATSAPP PAYMENT DEMO + test restaurants A/B/C (sandbox only) | TRONX QA ENGINEER | Blocked | TRONX CTO |
-| ROS-E15-T046 | Execute all scenarios (TEST_PLAN E15-TC-001…078: Part H, §11, §9, UX ACs, regression) | TRONX QA ENGINEER | Blocked | TRONX CTO |
-| ROS-E15-T047 | Production readiness gate: no live payments before onboarding + production credentials + Founder approval | TRONX CTO | Backlog | TRONX CEO |
-| ROS-E15-T048 | First real-money test (gate) | TRONX QA ENGINEER | Backlog | TRONX CEO |
-| ROS-E12-T014 | Release merge/deploy of pro-max/release to main (gate) | TRONX DEVOPS ENGINEER | Backlog | TRONX CEO |
-| ROS-E15-T049 | Tip report/export in Reports (I5) | TRONX BACKEND ENGINEER | Backlog | TRONX CTO + TRONX FINANCE MANAGER |
-| ROS-E15-T050 | Customer 'request bill' screen (Part H #4) | TRONX FRONTEND ENGINEER | Backlog | TRONX CTO |
-| ROS-E15-T051 | E15 regression run (POS, Captain, QR, KDS, payment) | TRONX QA ENGINEER | Backlog | TRONX CTO |
+| ROS-E00-T001 | Wave 0 validation contracts: split lib/validations/index.ts into domain modules | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E01-T001 | Explicit anonymous allow-list for the six loyalty handlers (no blanket customer class) | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E01-T002 | Connector edge contracts: pair = pairing-code claim; heartbeat/jobs/ack = connector secret | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E01-T003 | Route-enumeration authz test covering every app/api/**/route.ts method (173 handlers) | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E01-T004 | Edge: stop classifying POST /api/dev/seed-demo-kitchen as `public` (A half of seed lockdown) | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E02-T001 | Line cancel uses B's snapshot-safe bill function and writes every money field together | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E02-T002 | QR (public) orders accept and price variants like POS | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E02-T003 | Public QR idempotency returns the existing order instead of bare 409 | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E02-T004 | Rate limit on POST /api/public/orders | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E02-T005 | Allocate order numbers atomically with the insert; remove 1001 fallback | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E02-T006 | Surface KOT print failures instead of swallowing them | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E03-T001 | POS terminal preview uses calculateRestaurantBill | Counter FRONTEND ENGINEER | In Progress | Counter CTO |
+| ROS-E03-T002 | Captain order pad preview uses calculateRestaurantBill | Counter FRONTEND ENGINEER | In Progress | Counter CTO |
+| ROS-E03-T003 | Screen half of UI-vs-server bill parity matrix | Counter FRONTEND ENGINEER | In Progress | Counter CTO |
+| ROS-E04-T001 | Fix stale captain credential test double (touchLastActiveAt) | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E04-T002 | Remove legacy demo credential literals (seed + verify script); rotation assessment | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E04-T003 | Remove recoverable staff passwords or gate behind an audited reveal with reason | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E04-T004 | Staff memberships: many managers / cashiers / kitchen per outlet | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E04-T005 | Cashier/manager role for cash shift and refunds | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E04-T006 | Login limiter: fail closed, trusted client IP, constant-time secret compare | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E04-T007 | PaymentAdapter interface with mock implementation (no live gateway) | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E04-T008 | Identity UI: membership and credential screens | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E05-T001 | TablesManager labels/styles for BILL_REQUESTED, PAYMENT_PENDING, CLEANING (tsc clean) | Counter FRONTEND ENGINEER | In Progress | Counter CTO (diff also reviewed by owning C/E/F lead in the Wave 1 PR) |
+| ROS-E05-T002 | Table admin API/schema accepts full floor status enum | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E05-T003 | Resolve dead captain branch of GET /api/kitchen/orders | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E05-T004 | Floor UI regression: captain approval and KDS still compile and work | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E06-T001 | Replace or isolate xlsx@0.18.5 for untrusted workbook parsing | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E07-T001 | Customer menu variant selection UI | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E07-T002 | Loyalty pages work end-to-end once proxy allows them | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E07-T003 | Correct marketing copy that claims instant/real-time kitchen | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E07-T004 | Wi-Fi reveal rate limit | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E08-T001 | Membership collection schema and indexes | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E08-T002 | Reservation timezone not hard-locked to Asia/Kolkata | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E08-T003 | Require Mongo replica set; fail startup if transaction probe fails | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E09-T001 | Inventory/procurement/CRM/org-reports regression guard | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E10-T001 | AI safety invariants preserved | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E11-T001 | Connector handlers and client work with new connector class | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E12-T001 | GitHub Actions PR workflow: lint, typecheck, unit tests | Counter DEVOPS ENGINEER | In Progress | Counter CTO |
+| ROS-E12-T002 | CI integration job on Mongo replica-set service container | Counter DEVOPS ENGINEER | In Progress | Counter CTO |
+| ROS-E12-T003 | Remove typescript.ignoreBuildErrors once tsc is clean | Counter DEVOPS ENGINEER | In Progress | Counter CTO |
+| ROS-E12-T004 | Production env template listing required names without values | Counter DEVOPS ENGINEER | In Progress | Counter CTO |
+| ROS-E12-T005 | Fix lint errors (15 errors) so lint gate can pass | Counter FRONTEND ENGINEER | In Progress | Counter CTO (diff also reviewed by owning C/E/F lead in the Wave 1 PR) |
+| ROS-E12-T006 | CI npm audit and secret scan | Counter DEVOPS ENGINEER | In Progress | Counter CTO |
+| ROS-E12-T007 | Remove hardcoded dev LAN origin | Counter DEVOPS ENGINEER | In Progress | Counter CTO |
+| ROS-E12-T008 | Assess next@16.3.6 critical and zod/source-map-js high advisories | Counter DEVOPS ENGINEER | Backlog | Counter CTO |
+| ROS-E13-T001 | scripts/seed-pro-max-demo.ts (Phase A, loopback only) | Counter QA ENGINEER | Backlog | Counter CTO |
+| ROS-E13-T002 | scripts/cleanup-pro-max-demo.ts | Counter QA ENGINEER | Backlog | Counter CTO |
+| ROS-E13-T003 | Demo seed Phase B: 2 managers, 2 cashiers, 3 kitchen users | Counter QA ENGINEER | Backlog | Counter CTO |
+| ROS-E13-T004 | QA demo acceptance run | Counter QA ENGINEER | Backlog | Counter CTO |
+| ROS-E13-T005 | Playwright E2E against localhost | Counter QA ENGINEER | Backlog | Counter CTO |
+| ROS-E13-T006 | API tests incl. IDOR and connector-secret checks on local replica set | Counter QA ENGINEER | Backlog | Counter CTO |
+| ROS-E13-T007 | 100-user load and concurrency run with mock payment adapter | Counter QA ENGINEER | Backlog | Counter CTO |
+| ROS-E14-T001 | UI shell invariants and sidebar-link process | Counter UI UX DESIGNER | Backlog | Counter CTO |
+| ROS-E00-T002 | ADR 0001: Tenancy (proposed → CTO accepts) | Counter BACKEND ENGINEER | Ready | Counter CTO |
+| ROS-E00-T003 | ADR 0002: Identity (proposed → CTO accepts) | Counter BACKEND ENGINEER | Ready | Counter CTO |
+| ROS-E00-T004 | ADR 0003: Billing snapshots (proposed → CTO accepts) | Counter BACKEND ENGINEER | Ready | Counter CTO |
+| ROS-E00-T005 | ADR 0004: Transaction requirements (proposed → CTO accepts) | Counter BACKEND ENGINEER | Ready | Counter CTO |
+| ROS-E00-T006 | ADR 0005: Polling (proposed → CTO accepts) | Counter BACKEND ENGINEER | Ready | Counter CTO |
+| ROS-E01-T005 | IDOR / tenant-boundary matrix test | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E01-T006 | Origin/CSRF check spec for cookie-authenticated mutations | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E02-T007 | Append keeps frozen line prices/GST rates; settings frozen in billSnapshot | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E02-T008 | replaceItemsAndTotals compare-and-swap on version/updatedAt (lost updates) | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E02-T009 | Cancel idempotency marker commits in the same transaction as the money write | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E02-T010 | Server half of UI-vs-server bill parity matrix | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E02-T011 | Correlation id on order events and payment ledger entries | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E03-T004 | Integrate E→C handoff of captain billing callers (take-order, bills) | Counter FRONTEND ENGINEER | In Progress | Counter CTO |
+| ROS-E04-T009 | Lock down seed route handler POST /api/dev/seed-demo-kitchen | Counter BACKEND ENGINEER | In Progress | Counter CTO |
+| ROS-E04-T010 | Credential rotation and reset policy | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E04-T011 | Trim public restaurant payload (billing, organizationId, subscription, feature overrides) | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E07-T005 | Rate limit on loyalty login, register and reset | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E08-T004 | Schema-change protocol: schemaVersion, idempotent backfill, staged indexes, rollback, restore note | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E11-T002 | Deliver KOT failure alerts and retries; correlation id on print jobs | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E12-T009 | Land xlsx replacement in root package.json/package-lock.json (F's dependency request) | Counter DEVOPS ENGINEER | In Progress | Counter CTO |
+| ROS-E12-T010 | Structured redacted JSON logger | Counter DEVOPS ENGINEER | Backlog | Counter CTO |
+| ROS-E12-T011 | Request/correlation id at the edge | Counter DEVOPS ENGINEER | Backlog | Counter CTO |
+| ROS-E12-T012 | Backup/restore drill on a synthetic database copy | Counter DEVOPS ENGINEER | Backlog | Counter CTO |
+| ROS-E12-T013 | Shared rate-limit store | Counter DEVOPS ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T001 | Provider capability verification and architecture/provider approval | Counter CTO | Ready | Counter CEO |
+| ROS-E15-T002 | India payment requirements and WhatsApp policy/template review (pre-production) | Counter CTO | Ready | Counter CEO |
+| ROS-E15-T003 | Payment & tip UX spec v1.1 (UX_SPEC.md) | Counter UI UX DESIGNER | In Review | Counter CTO |
+| ROS-E15-T004 | Design tokens + shared status chip (icon+label) and TEST band design | Counter UI UX DESIGNER | Ready | Counter CTO |
+| ROS-E15-T005 | Accessibility & localisation audit (contrast, screen reader, 200% zoom, Hindi with Noto UI) | Counter UI UX DESIGNER | Backlog | Counter CTO |
+| ROS-E15-T006 | Design QA on preview build before QA hand-off | Counter UI UX DESIGNER | Backlog | Counter CTO |
+| ROS-E15-T007 | Reconciliation workflow: late/superseded requests, wrong amount, partial, double pay, manual review | Counter FINANCE MANAGER | In Review | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T008 | Tip tax treatment, receipt presentation and customer tip wording | Counter FINANCE MANAGER | In Progress | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T009 | QA test plan TEST_PLAN.md (78 cases E15-TC-001…078) | Counter QA ENGINEER | In Review | Counter CTO |
+| ROS-E15-T010 | Doc: WHATSAPP_BILLING_ARCHITECTURE.md | Counter CTO | Ready | Counter CEO |
+| ROS-E15-T011 | Doc: DYNAMIC_UPI_QR_IMPLEMENTATION.md | Counter BACKEND ENGINEER | Ready | Counter CTO |
+| ROS-E15-T012 | Doc: PAYMENT_WEBHOOK_SECURITY.md | Counter BACKEND ENGINEER | Ready | Counter CTO |
+| ROS-E15-T013 | Doc: WHATSAPP_TEMPLATE_GUIDE.md | Counter BACKEND ENGINEER | Ready | Counter CTO |
+| ROS-E15-T014 | Doc: PAYMENT_RECONCILIATION_REPORT.md | Counter FINANCE MANAGER | Blocked | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T015 | Doc: WHATSAPP_PAYMENT_E2E_REPORT.md | Counter QA ENGINEER | Blocked | Counter CTO |
+| ROS-E15-T016 | Doc: RESTAURANT_BILLING_POLICIES.md | Counter FINANCE MANAGER | In Review | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T017 | Doc: BILL_GENERATION_WORKFLOW.md | Counter FINANCE MANAGER | In Review | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T018 | Doc: CUSTOMER_TIP_CONFIGURATION.md | Counter UI UX DESIGNER | In Review | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T019 | Doc: TIP_ACCOUNTING_AND_RECONCILIATION.md | Counter FINANCE MANAGER | In Review | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T020 | Doc: DYNAMIC_PAYMENT_AMOUNT_RULES.md | Counter BACKEND ENGINEER | Ready | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T021 | Doc: BILLING_POLICY_E2E_REPORT.md | Counter QA ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T022 | Payment provider abstraction (extends PaymentAdapter) | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T023 | Per-outlet merchant mapping + encrypted write-only secrets | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T024 | Payment request model bound to org/outlet/order/bill version; supersede on change | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T025 | Dynamic exact-amount QR / payment link per request | Counter BACKEND ENGINEER | Blocked | Counter CTO |
+| ROS-E15-T026 | Signature-verified webhook + authenticated status check (idempotent) | Counter BACKEND ENGINEER | Blocked | Counter CTO |
+| ROS-E15-T027 | Ledger integration and ADR 0007 payment-request statuses | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T028 | Partial payments with remainder request; overpay guard | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T029 | Provider refunds, role-gated | Counter BACKEND ENGINEER | Blocked | Counter CTO |
+| ROS-E15-T030 | Billing policy engine + bill timing (PAY_BEFORE_PREPARATION, PAY_AFTER_MEAL, FLEXIBLE) | Counter BACKEND ENGINEER | Backlog | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T031 | Bill versioning: finalized-only send, new version on item add, no duplicate per version | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T032 | Tip records separate from food revenue; ENABLE_CUSTOMER_TIPS default OFF | Counter BACKEND ENGINEER | Backlog | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T033 | WhatsApp Cloud API integration: templates, send, status, delivery logs, consent | Counter BACKEND ENGINEER | Blocked | Counter CTO |
+| ROS-E15-T034 | Payment security: rate limits, consent records, phone protection, no secrets in browser/logs | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T035 | Failure handling and fallbacks (WA down, QR fail, provider down, merchant disconnected, offline) | Counter BACKEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T036 | Customer payment web page (Screen 1b) incl. tip step, receipt, expired/checking states | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T037 | Tips UI component (conditionally imported) | Counter FRONTEND ENGINEER | Backlog | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T038 | Staff WhatsApp send/resend controls + delivery status (Screen 1) | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T039 | Shared PaymentPanel logic for captain + POS (role props, no duplication) | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T040 | Captain bill / QR / status / remaining (Screen 2) | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T041 | POS payment panel (Screen 3) incl. manual-review resolution | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T042 | Admin › Settings › Payments & WhatsApp (Screen 4) | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T043 | Settings › Billing & Payments › Billing Preferences (Screen 4b) | Counter FRONTEND ENGINEER | Backlog | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T044 | Payment state catalogue on all surfaces (Screen 5) | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T045 | Counter WHATSAPP PAYMENT DEMO + test restaurants A/B/C (sandbox only) | Counter QA ENGINEER | Blocked | Counter CTO |
+| ROS-E15-T046 | Execute all scenarios (TEST_PLAN E15-TC-001…078: Part H, §11, §9, UX ACs, regression) | Counter QA ENGINEER | Blocked | Counter CTO |
+| ROS-E15-T047 | Production readiness gate: no live payments before onboarding + production credentials + Founder approval | Counter CTO | Backlog | Counter CEO |
+| ROS-E15-T048 | First real-money test (gate) | Counter QA ENGINEER | Backlog | Counter CEO |
+| ROS-E12-T014 | Release merge/deploy of pro-max/release to main (gate) | Counter DEVOPS ENGINEER | Backlog | Counter CEO |
+| ROS-E15-T049 | Tip report/export in Reports (I5) | Counter BACKEND ENGINEER | Backlog | Counter CTO + Counter FINANCE MANAGER |
+| ROS-E15-T050 | Customer 'request bill' screen (Part H #4) | Counter FRONTEND ENGINEER | Backlog | Counter CTO |
+| ROS-E15-T051 | E15 regression run (POS, Captain, QR, KDS, payment) | Counter QA ENGINEER | Backlog | Counter CTO |
 
 ## CEO decisions (2026-11-07)
 
 1. **Wave 0 first:** ROS-E00-T001 is In Progress. It merges first, per the CTO's merge order, into the integration branch `pro-max/release`, before the Wave 2 streams. ROS-E02-T002 keeps its dependency on it.
-2. **D Wave 1 = F-16 + F-06:** ROS-E04-T001 and ROS-E04-T002 (the credential literals plus `scripts/verify-demo-reupload-import.mjs` / `scripts/seed-tronx-demo-kitchen.ts`). The seed-route handler lockdown is added as ROS-E04-T009 (In Progress). The edge half stays ROS-E01-T004. Memberships (ROS-E04-T004) are deferred to Backlog.
+2. **D Wave 1 = F-16 + F-06:** ROS-E04-T001 and ROS-E04-T002 (the credential literals plus `scripts/verify-demo-reupload-import.mjs` / `scripts/seed-counter-demo-kitchen.ts`). The seed-route handler lockdown is added as ROS-E04-T009 (In Progress). The edge half stays ROS-E01-T004. Memberships (ROS-E04-T004) are deferred to Backlog.
 3. **Legacy seed ownership:** D owns `lib/demo/seed-demo-kitchen.ts` and only removes the credential literals in Wave 1. M builds the new demo seed separately and doesn't touch that file until ROS-E04-T002 has merged. Every E13 task depends on ROS-E04-T002.
-4. **Wave 1 typecheck/lint:** fixes are made serially by one implementer (TRONX FRONTEND ENGINEER: ROS-E05-T001, then ROS-E12-T005). The owning C/E/F lead reviews the diff in the Wave 1 PR. From Wave 2 on, `docs/pro-max/PATH_OWNERS.md` governs.
+4. **Wave 1 typecheck/lint:** fixes are made serially by one implementer (Counter FRONTEND ENGINEER: ROS-E05-T001, then ROS-E12-T005). The owning C/E/F lead reviews the diff in the Wave 1 PR. From Wave 2 on, `docs/pro-max/PATH_OWNERS.md` governs.
 5. **F-20 payment adapter (ROS-E04-T007):** status note "Founder decision pending".
 6. **Client, deadline, budget:** stay TBD. The CEO is taking them to the Founder.
 
-## CTO review mapping (`pro-max/audit`: revised `TRONX_PRO_MAX_ARCHITECTURE.md`, `TRONX_PRO_MAX_FINDINGS.md`, new `PATH_OWNERS.md`)
+## CTO review mapping (`pro-max/audit`: revised `COUNTER_PRO_MAX_ARCHITECTURE.md`, `COUNTER_PRO_MAX_FINDINGS.md`, new `PATH_OWNERS.md`)
 
 - **Merge order:**
   1. Wave 0 (ROS-E00-T001)
@@ -219,15 +219,15 @@ ROS-E15-T003 (UX_SPEC.md v1.1), T007 (PAYMENT_WORKFLOWS.md §5), T009 (TEST_PLAN
 
 ## Open questions
 
-1. **ADR authors** are not named in the architecture doc. ROS-E00-T002 to T006 are provisionally TRONX BACKEND ENGINEER. Which ADR records the KOT alert target is also not named. — CTO
+1. **ADR authors** are not named in the architecture doc. ROS-E00-T002 to T006 are provisionally Counter BACKEND ENGINEER. Which ADR records the KOT alert target is also not named. — CTO
 2. **Paths not named:** structured logger, request-id edge hook, shared rate-limit store, backup drill (ROS-E12-T010 to T013), the C parity test file (ROS-E03-T003) and the API-test folder (ROS-E13-T006). `PRODUCTION_DEPLOYMENT_CHECKLIST.md` and the legacy unscoped `/admin/menu|media|profile|availability` pages have no owner in PATH_OWNERS.md. — CTO
 3. **Stream O (E15) has no PATH_OWNERS.md section**, so its build tasks list no files. — CTO
 4. **RPO 15 min / RTO 1 h** are stated in the audit as drill-design targets, not measurements. The board records them only as targets. — CTO
 5. **Rate-limit thresholds** (public order, Wi-Fi, loyalty, pairing, payment) are not specified. — CTO
 6. **Product decisions not specified by the audit:** password recovery removed vs audited reveal (F-06), non-Kolkata reservation timezones (F-18), replacement marketing copy (F-19). — Founder via CEO
 7. **Payment gateway/provider:** Research recommends Razorpay as primary and Cashfree as fallback. Both are conditional on verified capabilities and merchant onboarding. This is a recommendation only: CTO review (ROS-E15-T001) and the Founder's decision are pending (ROS-E04-T007, ROS-E15-T001). This also covers UX_SPEC §15 Q2 on which capabilities are guaranteed. — Founder, then CTO verifies
-8. **TRONX FINANCE MANAGER** is a new owner bot not in the original owner list. Confirm it exists. It is also the reviewer on CTO/Finance-pair tasks. — PD/CEO
-9. **Local vs repo copies:** `pro-max/audit` now has `docs/pro-max/TRONX_PRO_MAX_MASTER_PLAN.md` and `TRONX_PRO_MAX_TASK_BOARD.md` committed. This local v2 diverges from them. — CEO (single source)
+8. **Counter FINANCE MANAGER** is a new owner bot not in the original owner list. Confirm it exists. It is also the reviewer on CTO/Finance-pair tasks. — PD/CEO
+9. **Local vs repo copies:** `pro-max/audit` now has `docs/pro-max/COUNTER_PRO_MAX_MASTER_PLAN.md` and `COUNTER_PRO_MAX_TASK_BOARD.md` committed. This local v2 diverges from them. — CEO (single source)
 10. **Deadlines, budget, client:** TBD – needs Founder approval via CEO.
 
 UX_SPEC §15 questions not answered by the Founder brief:
@@ -269,7 +269,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E00-T001 — Wave 0 validation contracts: split lib/validations/index.ts into domain modules
 
 - **Source:** ARCHITECTURE Wave 0 (rev. CTO review); PATH_OWNERS.md 'Validation modules after Wave 0'
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Merge first (CTO merge order step 1) into integration branch pro-max/release, before every other stream. Contracts for orders, loyalty, pairing and billing inputs land here.
 - **Dependencies:** —
 - **Affected files:** `lib/validations/index.ts`, `lib/validations/auth.ts`, `lib/validations/orders.ts`, `lib/validations/billing.ts`, `lib/validations/captain.ts`, `lib/validations/tables.ts`, `lib/validations/reservations.ts`, `lib/validations/catalog.ts`, `lib/validations/loyalty.ts`, `lib/validations/inventory.ts`, `lib/validations/procurement.ts`, `lib/validations/crm.ts`, `lib/validations/organization.ts`, `lib/validations/devices.ts`
@@ -282,7 +282,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Merged into pro-max/release before any Wave 2 stream PR
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** CEO decision 2026-11-07: In Progress, goes first per CTO merge order.
 
@@ -292,7 +292,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E01-T001 — Explicit anonymous allow-list for the six loyalty handlers (no blanket customer class)
 
 - **Source:** F-01 (rev.); ARCHITECTURE 'Intended handler contracts'; Stream A
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Make the edge match the per-handler contracts: login/register/forgot/reset anonymous; logout and GET /me pass without a staff cookie and the handler decides.
 - **Dependencies:** ROS-E00-T001
 - **Affected files:** `proxy.ts`, `lib/api-authz.ts`, `tests/api-proxy-authz.test.ts`
@@ -303,13 +303,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Existing captain-vs-admin proxy tests still pass
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E01-T002 — Connector edge contracts: pair = pairing-code claim; heartbeat/jobs/ack = connector secret
 
 - **Source:** F-01 (rev.); ARCHITECTURE 'Intended handler contracts'; Stream A
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Let both connector contracts through the proxy without folding pairing into the secret rule.
 - **Dependencies:** —
 - **Affected files:** `proxy.ts`, `lib/api-authz.ts`, `tests/api-proxy-authz.test.ts`
@@ -319,13 +319,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Pairing rejects a connector secret presented as a code; heartbeat/poll/ack reject a staff cookie used alone
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E01-T003 — Route-enumeration authz test covering every app/api/**/route.ts method (173 handlers)
 
 - **Source:** Stream A; Test strategy (unit + security); target architecture #2
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Prevent any new route silently falling through to `staff`.
 - **Dependencies:** —
 - **Affected files:** `tests/api-proxy-authz.test.ts`, `lib/api-authz.ts`
@@ -336,13 +336,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Test also asserts the ten 'Intended handler contracts'
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E01-T004 — Edge: stop classifying POST /api/dev/seed-demo-kitchen as `public` (A half of seed lockdown)
 
 - **Source:** F-07
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Stop anonymous callers upserting the demo restaurant when NODE_ENV is not production or ALLOW_PRODUCTION_SEED=true without a token.
 - **Dependencies:** ROS-E04-T009
 - **Affected files:** `lib/api-authz.ts`, `tests/api-proxy-authz.test.ts`
@@ -352,7 +352,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Enumeration test (ROS-E01-T003) records the new class
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Seed route is a separate seed contract owned by D (ARCHITECTURE). A changes only lib/api-authz.ts; handler lockdown is ROS-E04-T009.
 
@@ -362,7 +362,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E02-T001 — Line cancel uses B's snapshot-safe bill function and writes every money field together
 
 - **Source:** F-02 (rev.); ARCHITECTURE 'Money integrity'; Stream B
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Remove the second bill formula from cancel so GST split, packaging, service charge and billSnapshot stay consistent with total.
 - **Dependencies:** ROS-E00-T001
 - **Affected files:** `lib/services/order.service.ts`, `lib/repositories/order.repository.ts`, `lib/order-pricing.ts`, `lib/billing/`, `tests/order-pricing.test.ts`
@@ -372,13 +372,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] New unit test: after a partial cancel, stored CGST, SGST, IGST, packaging and total equal `calculateRestaurantBill` for the remaining lines
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E02-T002 — QR (public) orders accept and price variants like POS
 
 - **Source:** F-04 (server side); Stream B
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Let the public order path carry variantId and price the selected variant instead of dish.price.
 - **Dependencies:** ROS-E00-T001
 - **Affected files:** `lib/validations/orders.ts`, `lib/services/order.service.ts`, `app/api/public/orders/route.ts`
@@ -389,14 +389,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Unit test with the Half/Full demo shape passes
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Customer UI half is ROS-E07-T001.
 
 #### ROS-E02-T003 — Public QR idempotency returns the existing order instead of bare 409
 
 - **Source:** F-12; Stream B
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Make a double-tap on QR look like success, matching POS behaviour.
 - **Dependencies:** —
 - **Affected files:** `lib/services/order.service.ts`, `app/api/public/orders/route.ts`
@@ -406,13 +406,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Unit test covers duplicate-key (11000) path
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E02-T004 — Rate limit on POST /api/public/orders
 
 - **Source:** F-12; Test strategy (security)
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Add the missing rate limit to anonymous order creation.
 - **Dependencies:** —
 - **Affected files:** `app/api/public/orders/route.ts`
@@ -421,14 +421,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Normal single-guest ordering unaffected
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Audit specifies 429 but no threshold – open question. Spec owner A; path owner B lands it (PATH_OWNERS queued patches).
 
 #### ROS-E02-T005 — Allocate order numbers atomically with the insert; remove 1001 fallback
 
 - **Source:** F-11
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Prevent the null-counter fallback colliding with an existing order number.
 - **Dependencies:** —
 - **Affected files:** `lib/repositories/order.repository.ts`
@@ -438,13 +438,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Behaviour on failed insert is documented (gap acceptable per audit, duplicate not)
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E02-T006 — Surface KOT print failures instead of swallowing them
 
 - **Source:** F-15
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Ensure an accepted order without a KOT is visible and no unhandled rejection occurs.
 - **Dependencies:** —
 - **Affected files:** `lib/services/order.service.ts`
@@ -455,7 +455,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] A failed/missing KOT after accept or append raises an outlet-visible alert; retries use existing print-job attempt counter and dedupe key; order API still succeeds
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** B enqueues, K delivers (ROS-E11-T002). Alert target is chosen 'in the ADR' (which ADR not named).
 
@@ -465,7 +465,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E03-T001 — POS terminal preview uses calculateRestaurantBill
 
 - **Source:** F-03; Stream C
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Make the amount the cashier sees equal what the server stores.
 - **Dependencies:** ROS-E02-T001, ROS-E02-T007, ROS-E02-T008, ROS-E02-T009
 - **Affected files:** `components/admin/PosTerminal.tsx`, `app/admin/[slug]/pos/page.tsx`
@@ -475,14 +475,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Includes app/admin/[slug]/pos/page.tsx
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Starts only after B's billing contract is merged (CTO merge order step 3). C does not edit lib/billing/**, lib/order-pricing.ts or order.service.ts.
 
 #### ROS-E03-T002 — Captain order pad preview uses calculateRestaurantBill
 
 - **Source:** F-03; Stream C
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Make the captain's bill preview match the server.
 - **Dependencies:** ROS-E02-T001, ROS-E02-T007, ROS-E02-T008, ROS-E02-T009
 - **Affected files:** `components/captain/CaptainOrderPad.tsx`
@@ -491,14 +491,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] On-screen total equals `calculateRestaurantBill` for packaging, service charge, inclusive mode and IGST
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Starts only after B's billing contract is merged (CTO merge order step 3). C does not edit lib/billing/**, lib/order-pricing.ts or order.service.ts.
 
 #### ROS-E03-T003 — Screen half of UI-vs-server bill parity matrix
 
 - **Source:** Stream C acceptance
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Lock in parity between UI helper and server helper.
 - **Dependencies:** ROS-E03-T001, ROS-E03-T002, ROS-E02-T010
 - **Affected files:** `components/admin/PosTerminal.tsx`, `components/captain/CaptainOrderPad.tsx`
@@ -507,7 +507,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Covers packaging, service charge, inclusive and IGST cases
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** tests/billing-calculator.test.ts is B's (server half ROS-E02-T010); C's test file location not named in audit.
 
@@ -517,7 +517,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E04-T001 — Fix stale captain credential test double (touchLastActiveAt)
 
 - **Source:** F-16; Stream D
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Make the only failing unit test pass and actually reach the reset-password login assertion.
 - **Dependencies:** —
 - **Affected files:** `tests/captain-credential-access.test.ts`, `lib/services/captain.service.ts`, `lib/repositories/captain.repository.ts`
@@ -527,17 +527,17 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] `npm test` reports 0 failures
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** CEO decision 2026-11-07: Wave 1 D = F-16 + F-06.
 
 #### ROS-E04-T002 — Remove legacy demo credential literals (seed + verify script); rotation assessment
 
 - **Source:** F-06 (demo literals); Stream D
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Stop demo login literals in git becoming real credentials on shared databases.
 - **Dependencies:** —
-- **Affected files:** `lib/demo/seed-demo-kitchen.ts`, `scripts/seed-tronx-demo-kitchen.ts`, `scripts/verify-demo-reupload-import.mjs`
+- **Affected files:** `lib/demo/seed-demo-kitchen.ts`, `scripts/seed-counter-demo-kitchen.ts`, `scripts/verify-demo-reupload-import.mjs`
 - **Acceptance criteria:**
   - [ ] `DEMO_KITCHEN.adminPassword` is not a string literal in git; value comes from an env var
   - [ ] `scripts/verify-demo-reupload-import.mjs` has no password literal
@@ -546,14 +546,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Wave 1 change to lib/demo/seed-demo-kitchen.ts is limited to removing the literal
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** CEO decision 2026-11-07: D owns lib/demo/seed-demo-kitchen.ts and only removes the credential literals in Wave 1; covers the 'credential script' item. M must not touch that file until this merges.
 
 #### ROS-E04-T003 — Remove recoverable staff passwords or gate behind an audited reveal with reason
 
 - **Source:** F-06 (reversible passwords); Stream D
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Stop a stolen CREDENTIALS_ENCRYPTION_KEY + DB dump yielding live staff passwords.
 - **Dependencies:** ROS-E08-T001
 - **Affected files:** `lib/services/captain.service.ts`, `lib/security/`, `app/api/admin/captains/`, `lib/db/models.ts`
@@ -562,14 +562,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Test proves a restaurant-admin session cannot silently recover a captain password
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Product choice (remove vs audited reveal) needs decision.
 
 #### ROS-E04-T004 — Staff memberships: many managers / cashiers / kitchen per outlet
 
 - **Source:** F-09; Stream D; target architecture #5
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Replace one-admin-per-outlet with memberships so a real floor team can be represented.
 - **Dependencies:** ROS-E08-T001, ROS-E08-T004
 - **Affected files:** `lib/auth-core.ts`, `lib/auth-server.ts`, `lib/services/restaurant-admin.service.ts`, `lib/repositories/restaurant-admin.repository.ts`, `app/api/auth/`, `tests/restaurant-admin-auth.test.ts`
@@ -579,14 +579,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Captains remain a floor role with table assignments
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** CEO decision 2026-11-07: memberships deferred (Backlog). D's membership consumers merge only after H's compatible schema/index change.
 
 #### ROS-E04-T005 — Cashier/manager role for cash shift and refunds
 
 - **Source:** F-09; F-20; target architecture #6
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Let a cash-office role open/close shifts and refund without a full admin cookie.
 - **Dependencies:** ROS-E04-T004, ROS-E01-T003
 - **Affected files:** `lib/services/pos-shift.service.ts`, `app/api/pos/shifts/route.ts`, `app/api/pos/orders/[orderId]/refund/route.ts`
@@ -595,14 +595,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Proxy class and handler guard agree (enumeration test updated)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Files app/api/pos/shifts/**, lib/services/pos-shift.service.ts are C's per PATH_OWNERS; refund route is B's (app/api/pos/orders/**). Changes are queued patches to those owners.
 
 #### ROS-E04-T006 — Login limiter: fail closed, trusted client IP, constant-time secret compare
 
 - **Source:** F-13; Test strategy (security)
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Harden admin/super-admin login rate limiting and secret comparison.
 - **Dependencies:** ROS-E12-T013
 - **Affected files:** `lib/security/login-rate-limiter.ts`, `app/api/auth/login/route.ts`
@@ -612,14 +612,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] `matchesSecret` does not return early on length mismatch; super-admin compare is constant-time
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Spec owner A; D lands (PATH_OWNERS). Shared limiter store is L (ROS-E12-T013).
 
 #### ROS-E04-T007 — PaymentAdapter interface with mock implementation (no live gateway)
 
 - **Source:** F-20; target architecture #6
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Introduce a payment seam; recorded tenders remain for cash.
 - **Dependencies:** ROS-E04-T005
 - **Affected files:** `lib/services/order.service.ts`
@@ -629,14 +629,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Refunds and cash close route through adapter + shift
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Status note: Founder decision pending. No workstream owns this in the audit; placed under D. Feeds E15 provider abstraction.
 
 #### ROS-E04-T008 — Identity UI: membership and credential screens
 
 - **Source:** Stream D (UI by Frontend)
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Frontend screens for memberships and credential changes.
 - **Dependencies:** ROS-E04-T004, ROS-E04-T003
 - **Affected files:** `components/super-admin/`, `components/auth/`, `components/admin/CaptainManagement.tsx`
@@ -645,7 +645,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] No password value is displayed without the audited reveal flow
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 
@@ -654,7 +654,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E05-T001 — TablesManager labels/styles for BILL_REQUESTED, PAYMENT_PENDING, CLEANING (tsc clean)
 
 - **Source:** F-05 (tsc errors); Stream E acceptance; typecheck item
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Fix the two TS2739 errors and missing runtime labels.
 - **Dependencies:** —
 - **Affected files:** `components/admin/TablesManager.tsx`
@@ -663,14 +663,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] All model table statuses (lib/db/models.ts:285-289) render a label and style
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO (diff also reviewed by owning C/E/F lead in the Wave 1 PR)
+- **Reviewer:** Counter CTO (diff also reviewed by owning C/E/F lead in the Wave 1 PR)
 - **Completion date:** —
-- **Notes:** CEO decision 2026-11-07: Wave 1 typecheck/lint fixes are made serially by one implementer (TRONX FRONTEND ENGINEER); owning lead reviews the diff in the Wave 1 PR. From Wave 2 on PATH_OWNERS.md governs.
+- **Notes:** CEO decision 2026-11-07: Wave 1 typecheck/lint fixes are made serially by one implementer (Counter FRONTEND ENGINEER); owning lead reviews the diff in the Wave 1 PR. From Wave 2 on PATH_OWNERS.md governs.
 
 #### ROS-E05-T002 — Table admin API/schema accepts full floor status enum
 
 - **Source:** F-17
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Bring create/update table schemas in line with the order-flow enum.
 - **Dependencies:** ROS-E00-T001, ROS-E05-T001
 - **Affected files:** `lib/validations/tables.ts`, `app/api/tables/`
@@ -679,13 +679,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Unit test for each status
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E05-T003 — Resolve dead captain branch of GET /api/kitchen/orders
 
 - **Source:** F-01 (kitchen)
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Either remove the unreachable captain branch or classify the route so it is reachable.
 - **Dependencies:** ROS-E01-T003
 - **Affected files:** `app/api/kitchen/orders/route.ts`
@@ -694,13 +694,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Captain kitchen UI continues using /api/captain/kitchen
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E05-T004 — Floor UI regression: captain approval and KDS still compile and work
 
 - **Source:** Stream E acceptance
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Keep captain approvals and KDS intact while floor UI changes land.
 - **Dependencies:** ROS-E05-T001
 - **Affected files:** `app/captain/`, `components/captain/`, `components/kitchen/`, `components/admin/KitchenDisplay.tsx`
@@ -710,7 +710,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] QA cases (written by QA per Stream E) pass
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 
@@ -719,7 +719,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E06-T001 — Replace or isolate xlsx@0.18.5 for untrusted workbook parsing
 
 - **Source:** F-08; Stream F; xlsx item
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Stop the vulnerable parser handling uploaded workbooks on the server.
 - **Dependencies:** ROS-E12-T009
 - **Affected files:** `lib/menu-import/`, `lib/menu-export/`, `tests/menu-import.test.ts`, `tests/menu-export.test.ts`
@@ -730,7 +730,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Malformed-workbook and import/export compatibility tests added (L's gate, F lands)
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** F files a dependency request; L lands the package change (ROS-E12-T009).
 
@@ -740,7 +740,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E07-T001 — Customer menu variant selection UI
 
 - **Source:** F-04 (UI); Stream G
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Let QR guests choose a variant (e.g. Half/Full).
 - **Dependencies:** ROS-E02-T002
 - **Affected files:** `components/customer/`
@@ -749,13 +749,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Guest choosing Half is charged the Half price (stored total check)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E07-T002 — Loyalty pages work end-to-end once proxy allows them
 
 - **Source:** F-01; Stream G
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Make guest register/login/reset/me work through existing handlers.
 - **Dependencies:** ROS-E01-T001
 - **Affected files:** `components/customer/CustomerLoyaltyPanel.tsx`, `app/menu/[slug]/loyalty/reset/page.tsx`, `app/api/public/loyalty/`, `lib/customer-auth.ts`
@@ -764,14 +764,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] No edits to proxy.ts in this stream
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Loyalty acceptance merges only after A (merge order step 4).
 
 #### ROS-E07-T003 — Correct marketing copy that claims instant/real-time kitchen
 
 - **Source:** F-19; Stream G
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Align home page copy with polling + captain approval.
 - **Dependencies:** —
 - **Affected files:** `app/page.tsx`
@@ -779,14 +779,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] app/page.tsx no longer says orders flow to the kitchen instantly or that guests see updates in real time
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Replacement wording needs Founder/CEO sign-off.
 
 #### ROS-E07-T004 — Wi-Fi reveal rate limit
 
 - **Source:** F-14; Test strategy (security)
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Limit slug-only Wi-Fi password retrieval and stop exposing billing/subscription fields on the public menu.
 - **Dependencies:** ROS-E12-T013
 - **Affected files:** `app/api/public/restaurants/[slug]/wifi/route.ts`
@@ -794,7 +794,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Loop test on GET /api/public/restaurants/[slug]/wifi receives 429
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Spec owner A; path owner G lands (PATH_OWNERS). Payload trimming moved to ROS-E04-T011 (D owns those paths).
 
@@ -804,7 +804,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E08-T001 — Membership collection schema and indexes
 
 - **Source:** F-09; Stream H
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Schema support for multiple staff memberships per outlet.
 - **Dependencies:** ROS-E00-T001, ROS-E08-T004
 - **Affected files:** `lib/db/models.ts`, `types/index.ts`, `lib/db/mongo-mappers.ts`
@@ -815,13 +815,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Merges before D's membership consumers (merge order step 2)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E08-T002 — Reservation timezone not hard-locked to Asia/Kolkata
 
 - **Source:** F-18
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Allow other reservation timezones.
 - **Dependencies:** ROS-E08-T004
 - **Affected files:** `lib/db/models.ts`
@@ -829,14 +829,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Reservation timezone enum (models.ts:643) accepts more than Asia/Kolkata, or decision to keep is documented
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Whether other timezones are in scope is a product question.
 
 #### ROS-E08-T003 — Require Mongo replica set; fail startup if transaction probe fails
 
 - **Source:** F-10; target architecture #8
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Stop withOptionalTransaction silently dropping transactional guarantees on standalone Mongo.
 - **Dependencies:** —
 - **Affected files:** `lib/db/mongo-tx.ts`, `lib/db/mongodb.ts`
@@ -845,7 +845,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Payments, stock and coupon redemption never use the non-transactional path in deployed environments
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** lib/db/mongo-tx.ts is in no stream's file list.
 
@@ -855,7 +855,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E09-T001 — Inventory/procurement/CRM/org-reports regression guard
 
 - **Source:** Stream I acceptance
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Keep each subfolder's tests and idempotency guarantees intact while other streams change.
 - **Dependencies:** —
 - **Affected files:** `lib/inventory/`, `app/api/procurement/`, `lib/crm/`, `lib/org-rbac.ts`, `tests/org-rbac.test.ts`, `tests/multi-outlet-boundaries.test.ts`, `tests/financial-reconciliation.test.ts`, `tests/analytics-sales.test.ts`, `tests/loyalty-coupons.test.ts`, `tests/recipe-cost.test.ts`
@@ -865,7 +865,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] No change to order create
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Stream I is now I1–I5 with separate Backend owners and queues (PATH_OWNERS). I1 owns tests/integration/mongo-concurrency.test.ts; coupon/loyalty cases are a queued patch from I3, purchase-receipt cases from I2.
 
@@ -875,7 +875,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E10-T001 — AI safety invariants preserved
 
 - **Source:** Stream J acceptance
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Keep AI module safe while other work lands.
 - **Dependencies:** —
 - **Affected files:** `lib/ai/`, `app/api/ai/`, `components/admin/ai/`
@@ -885,7 +885,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Outlet id comes from the session, not the model; tests/ai-*.ts pass
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 
@@ -894,7 +894,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E11-T001 — Connector handlers and client work with new connector class
 
 - **Source:** F-01 (connector); Stream K
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Restore cloud-to-Windows printing once the proxy lets connectors through.
 - **Dependencies:** ROS-E01-T002, ROS-E12-T013
 - **Affected files:** `app/api/connector/`, `lib/connector-auth.ts`, `device-connector/`, `tests/connector-pairing.test.ts`
@@ -906,7 +906,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Rate limit on pairing-code claims (A spec, K lands)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 
@@ -915,7 +915,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E12-T001 — GitHub Actions PR workflow: lint, typecheck, unit tests
 
 - **Source:** F-10; Stream L; target architecture #9
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** Create the first CI gate.
 - **Dependencies:** —
 - **Affected files:** `.github/workflows/`
@@ -924,13 +924,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Workflow fails the PR when any step fails
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E12-T002 — CI integration job on Mongo replica-set service container
 
 - **Source:** F-10; Stream L; Test strategy
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** Actually execute the skipped concurrency suite (coupon, loyalty, stock, print lease).
 - **Dependencies:** ROS-E12-T001
 - **Affected files:** `.github/workflows/`
@@ -940,14 +940,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] CI fails if integration tests are skipped
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** tests/integration/mongo-concurrency.test.ts is I1's and print-job-lease is K's; L changes only .github/**.
 
 #### ROS-E12-T003 — Remove typescript.ignoreBuildErrors once tsc is clean
 
 - **Source:** F-05; Stream L
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** Make typecheck a deploy gate again.
 - **Dependencies:** ROS-E05-T001, ROS-E02-T001, ROS-E02-T002, ROS-E00-T001, ROS-E01-T003, ROS-E02-T008, ROS-E03-T001, ROS-E12-T005
 - **Affected files:** `next.config.ts`, `tsconfig.json`
@@ -956,14 +956,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] `npm run build` no longer prints 'Skipping validation of types' and exits 0
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Merge-order step 6: required-gate + ignoreBuildErrors removal commit merges last on the release branch.
 
 #### ROS-E12-T004 — Production env template listing required names without values
 
 - **Source:** Stream L acceptance
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** Document required env names for deploy.
 - **Dependencies:** —
 - **Affected files:** `.env.example`
@@ -972,14 +972,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Contains no values
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** PRODUCTION_DEPLOYMENT_CHECKLIST.md is not in any PATH_OWNERS section.
 
 #### ROS-E12-T005 — Fix lint errors (15 errors) so lint gate can pass
 
 - **Source:** F-21; lint item
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Make `npm run lint` exit 0.
 - **Dependencies:** ROS-E05-T001
 - **Affected files:** `components/admin/MenuImportWizard.tsx`, `app/captain/[slug]/page.tsx`, `components/captain/CaptainApprovals.tsx`, `components/captain/CaptainOrderPad.tsx`
@@ -989,14 +989,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] No @next/next/no-html-link-for-pages error at MenuImportWizard.tsx:299
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO (diff also reviewed by owning C/E/F lead in the Wave 1 PR)
+- **Reviewer:** Counter CTO (diff also reviewed by owning C/E/F lead in the Wave 1 PR)
 - **Completion date:** —
 - **Notes:** CEO decision 2026-11-07: same single implementer as ROS-E05-T001, done serially after it; C/E/F lead reviews their files' diff in the Wave 1 PR. eslint.config.mjs is L's file – any config change is a queued patch to L.
 
 #### ROS-E12-T006 — CI npm audit and secret scan
 
 - **Source:** Test strategy (security); target architecture #9
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** Fail CI on credentialed mongodb+srv:// strings and private-key blocks.
 - **Dependencies:** ROS-E12-T001
 - **Affected files:** `.github/workflows/`
@@ -1006,13 +1006,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] No env values printed in logs
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E12-T007 — Remove hardcoded dev LAN origin
 
 - **Source:** F-22
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** Stop allowedDevOrigins being one developer's LAN IP.
 - **Dependencies:** —
 - **Affected files:** `next.config.ts`
@@ -1020,13 +1020,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] `next.config.ts` no longer hardcodes 192.168.46.190 (configurable or removed)
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E12-T008 — Assess next@16.3.6 critical and zod/source-map-js high advisories
 
 - **Source:** F-08 (other advisories)
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** Upgrade or document non-reachability of remaining advisories.
 - **Dependencies:** —
 - **Affected files:** `package.json`
@@ -1034,7 +1034,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Decision recorded per advisory; if upgraded, `npm test` and `npm run build` pass
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Audit says the next critical is not confirmed reachable; not assigned to any stream.
 
@@ -1044,8 +1044,8 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E13-T001 — scripts/seed-pro-max-demo.ts (Phase A, loopback only)
 
 - **Source:** Stream M; Demo plan
-- **Owner:** TRONX QA ENGINEER
-- **Objective:** Build the TRONX PRO MAX DEMO RESTAURANT seed with today's roles.
+- **Owner:** Counter QA ENGINEER
+- **Objective:** Build the Counter PRO MAX DEMO RESTAURANT seed with today's roles.
 - **Dependencies:** ROS-E12-T002, ROS-E04-T002
 - **Affected files:** `scripts/seed-pro-max-demo.ts`, `fixtures/pro-max/`
 - **Acceptance criteria:**
@@ -1059,14 +1059,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] One closed historical shift, no open shift
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** DevOps supplies the database (Stream M). CEO decision 2026-11-07: M builds the new demo seed separately and does not touch lib/demo/seed-demo-kitchen.ts until D's change (ROS-E04-T002) has merged. New npm deps go to L.
 
 #### ROS-E13-T002 — scripts/cleanup-pro-max-demo.ts
 
 - **Source:** Stream M; Demo plan
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** Exact cleanup of demo data.
 - **Dependencies:** ROS-E13-T001, ROS-E04-T002
 - **Affected files:** `scripts/cleanup-pro-max-demo.ts`
@@ -1078,14 +1078,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] After cleanup zero `pro-max-demo-` documents
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** CEO decision 2026-11-07: M builds the new demo seed separately and does not touch lib/demo/seed-demo-kitchen.ts until D's change (ROS-E04-T002) has merged. New npm deps go to L.
 
 #### ROS-E13-T003 — Demo seed Phase B: 2 managers, 2 cashiers, 3 kitchen users
 
 - **Source:** Demo plan Phase B; F-09
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** Create floor-team users once memberships exist.
 - **Dependencies:** ROS-E04-T004, ROS-E08-T001, ROS-E13-T001, ROS-E04-T002
 - **Affected files:** `scripts/seed-pro-max-demo.ts`
@@ -1093,14 +1093,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Creates users when membership collection exists; otherwise skips with printed reason
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** CEO decision 2026-11-07: M builds the new demo seed separately and does not touch lib/demo/seed-demo-kitchen.ts until D's change (ROS-E04-T002) has merged. New npm deps go to L.
 
 #### ROS-E13-T004 — QA demo acceptance run
 
 - **Source:** Demo plan QA acceptance
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** Verify core floor flows on the demo outlet.
 - **Dependencies:** ROS-E13-T001, ROS-E02-T001, ROS-E03-T002, ROS-E04-T002
 - **Affected files:** `scripts/seed-pro-max-demo.ts`
@@ -1111,30 +1111,30 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Cleanup leaves zero demo docs
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** CEO decision 2026-11-07: M builds the new demo seed separately and does not touch lib/demo/seed-demo-kitchen.ts until D's change (ROS-E04-T002) has merged. New npm deps go to L.
 
 #### ROS-E13-T005 — Playwright E2E against localhost
 
 - **Source:** Stream M; Test strategy (E2E)
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** Browser coverage of key flows (none exists today).
 - **Dependencies:** ROS-E13-T001, ROS-E04-T002
 - **Affected files:** `tests/e2e/`
 - **Acceptance criteria:**
   - [ ] Covers guest QR, captain multi-table order without phone, POS cash close, kitchen column move
-  - [ ] Points only at localhost (never tronxvideomenu.vercel.app)
+  - [ ] Points only at localhost (never resturantos-nine.vercel.app)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** CEO decision 2026-11-07: M builds the new demo seed separately and does not touch lib/demo/seed-demo-kitchen.ts until D's change (ROS-E04-T002) has merged. New npm deps go to L.
 
 #### ROS-E13-T006 — API tests incl. IDOR and connector-secret checks on local replica set
 
 - **Source:** Test strategy (API, security)
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** API-level verification of money and tenancy paths.
 - **Dependencies:** ROS-E13-T001, ROS-E01-T002, ROS-E04-T002, ROS-E01-T005
 - **Affected files:** `tests/e2e/`
@@ -1144,14 +1144,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] /api/connector/* without secret rejected
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Audit does not name a folder for API tests; tests/e2e/ assumed – open question. CEO decision 2026-11-07: M builds the new demo seed separately and does not touch lib/demo/seed-demo-kitchen.ts until D's change (ROS-E04-T002) has merged. New npm deps go to L.
 
 #### ROS-E13-T007 — 100-user load and concurrency run with mock payment adapter
 
 - **Source:** Test strategy (concurrency and load)
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** Measure, don't invent, concurrency correctness and p95 poll latency.
 - **Dependencies:** ROS-E13-T001, ROS-E04-T007, ROS-E12-T002, ROS-E04-T002, ROS-E02-T009
 - **Affected files:** `scripts/load-benchmark-menu.mjs`
@@ -1161,7 +1161,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Zero double cancels on retry
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Audit says to add a load script; file name not specified. CEO decision 2026-11-07: M builds the new demo seed separately and does not touch lib/demo/seed-demo-kitchen.ts until D's change (ROS-E04-T002) has merged. New npm deps go to L.
 
@@ -1171,7 +1171,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E14-T001 — UI shell invariants and sidebar-link process
 
 - **Source:** Stream N
-- **Owner:** TRONX UI UX DESIGNER
+- **Owner:** Counter UI UX DESIGNER
 - **Objective:** Own shell layout; other streams request links rather than editing the sidebar.
 - **Dependencies:** —
 - **Affected files:** `app/globals.css`, `components/shared/`, `components/admin/AdminShell.tsx`, `components/admin/AdminSidebar.tsx`, `components/admin/AdminHeader.tsx`, `lib/admin-layout.ts`, `components/admin/AdminModal.tsx`, `lib/theme.ts`
@@ -1181,9 +1181,9 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] No feature logic moves into the shell
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
-- **Notes:** Owner UI/UX; implemented by TRONX FRONTEND ENGINEER (Stream N).
+- **Notes:** Owner UI/UX; implemented by Counter FRONTEND ENGINEER (Stream N).
 
 
 ### ROS-E00 — Wave 0: Validation contracts + ADRs
@@ -1191,7 +1191,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E00-T002 — ADR 0001: Tenancy (proposed → CTO accepts)
 
 - **Source:** ARCHITECTURE 'ADR plan'
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Write the proposed ADR for tenancy; not accepted until the CTO marks it accepted.
 - **Dependencies:** —
 - **Affected files:** `docs/adr/0001-tenancy.md`
@@ -1200,14 +1200,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] CTO marks it Accepted (recorded in the file)
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Audit does not name the ADR author; Backend assigned provisionally (open question).
 
 #### ROS-E00-T003 — ADR 0002: Identity (proposed → CTO accepts)
 
 - **Source:** ARCHITECTURE 'ADR plan'
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Write the proposed ADR for identity; not accepted until the CTO marks it accepted.
 - **Dependencies:** —
 - **Affected files:** `docs/adr/0002-identity.md`
@@ -1216,14 +1216,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] CTO marks it Accepted (recorded in the file)
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Audit does not name the ADR author; Backend assigned provisionally (open question).
 
 #### ROS-E00-T004 — ADR 0003: Billing snapshots (proposed → CTO accepts)
 
 - **Source:** ARCHITECTURE 'ADR plan'
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Write the proposed ADR for billing snapshots; not accepted until the CTO marks it accepted.
 - **Dependencies:** —
 - **Affected files:** `docs/adr/0003-billing-snapshots.md`
@@ -1232,14 +1232,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] CTO marks it Accepted (recorded in the file)
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Audit does not name the ADR author; Backend assigned provisionally (open question).
 
 #### ROS-E00-T005 — ADR 0004: Transaction requirements (proposed → CTO accepts)
 
 - **Source:** ARCHITECTURE 'ADR plan'
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Write the proposed ADR for transaction requirements; not accepted until the CTO marks it accepted.
 - **Dependencies:** —
 - **Affected files:** `docs/adr/0004-transaction-requirements.md`
@@ -1248,14 +1248,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] CTO marks it Accepted (recorded in the file)
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Audit does not name the ADR author; Backend assigned provisionally (open question).
 
 #### ROS-E00-T006 — ADR 0005: Polling (proposed → CTO accepts)
 
 - **Source:** ARCHITECTURE 'ADR plan'
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Write the proposed ADR for polling; not accepted until the CTO marks it accepted.
 - **Dependencies:** —
 - **Affected files:** `docs/adr/0005-polling.md`
@@ -1264,7 +1264,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] CTO marks it Accepted (recorded in the file)
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Audit does not name the ADR author; Backend assigned provisionally (open question).
 
@@ -1274,7 +1274,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E01-T005 — IDOR / tenant-boundary matrix test
 
 - **Source:** ARCHITECTURE 'Security and operations deliverables'; PATH_OWNERS queued patches
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** A writes the matrix; each API owner adds the case for its routes; M runs them on the demo seed.
 - **Dependencies:** ROS-E01-T003
 - **Affected files:** `tests/api-proxy-authz.test.ts`
@@ -1284,13 +1284,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Per-route cases are queued patches landed by the route's path owner
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E01-T006 — Origin/CSRF check spec for cookie-authenticated mutations
 
 - **Source:** ARCHITECTURE 'Security and operations deliverables'; PATH_OWNERS queued patches
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Specify the cross-site Origin rejection; route owners land the patch.
 - **Dependencies:** —
 - **Affected files:** `proxy.ts`, `lib/api-authz.ts`
@@ -1300,7 +1300,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Pairing and connector calls keep code/secret contracts (not cookie CSRF)
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Implementation per route is a queued patch by that route's owner.
 
@@ -1310,7 +1310,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E02-T007 — Append keeps frozen line prices/GST rates; settings frozen in billSnapshot
 
 - **Source:** F-02 (rev.); ARCHITECTURE 'Money integrity' (historical snapshot)
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Stop appendItemsToOrder re-rating history from the live menu (order.service.ts:750-770).
 - **Dependencies:** ROS-E00-T001
 - **Affected files:** `lib/services/order.service.ts`, `lib/billing/`
@@ -1321,13 +1321,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Snapshot test: change live dish GST after order exists, append a line, old line's rate and total unchanged
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E02-T008 — replaceItemsAndTotals compare-and-swap on version/updatedAt (lost updates)
 
 - **Source:** F-02 (rev.); ARCHITECTURE 'Money integrity' (lost updates)
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Prevent two concurrent writers both succeeding.
 - **Dependencies:** —
 - **Affected files:** `lib/repositories/order.repository.ts`, `lib/services/order.service.ts`
@@ -1336,14 +1336,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Lost-update test: two concurrent appends/replace on one order – exactly one wins, loser applies on top of winner
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** CI gate for payment crash-retry/concurrency tests is L's; B lands the tests (PATH_OWNERS).
 
 #### ROS-E02-T009 — Cancel idempotency marker commits in the same transaction as the money write
 
 - **Source:** F-02 (rev.); ARCHITECTURE 'Money integrity' (crash retry)
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** A retry after a crash returns the already-cancelled order and cancels nothing twice.
 - **Dependencies:** ROS-E08-T003
 - **Affected files:** `lib/services/order.service.ts`
@@ -1352,14 +1352,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Crash-retry test: fail after total write, before marker; retry is a no-op on quantities and tax components
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Depends on transactions actually being available (replica set, ROS-E08-T003).
 
 #### ROS-E02-T010 — Server half of UI-vs-server bill parity matrix
 
 - **Source:** PATH_OWNERS 'Queued security and CI patches'
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** B lands the server half of the parity matrix in its billing test file.
 - **Dependencies:** ROS-E02-T001, ROS-E02-T007
 - **Affected files:** `tests/billing-calculator.test.ts`
@@ -1368,13 +1368,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Fixtures are exportable for C's screen half (ROS-E03-T003)
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E02-T011 — Correlation id on order events and payment ledger entries
 
 - **Source:** ARCHITECTURE 'Security and operations deliverables'
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Store the edge request id on order and payment writes, reusing `correlationId` in lib/db/mongo-tx.ts:40.
 - **Dependencies:** ROS-E12-T011
 - **Affected files:** `lib/services/order.service.ts`
@@ -1383,7 +1383,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] No new id format introduced
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 
@@ -1392,7 +1392,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E03-T004 — Integrate E→C handoff of captain billing callers (take-order, bills)
 
 - **Source:** ARCHITECTURE Stream C/E; PATH_OWNERS C
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** C lands the queued patch from E, one file at a time, after B's contract.
 - **Dependencies:** ROS-E02-T001, ROS-E02-T007, ROS-E02-T008, ROS-E02-T009
 - **Affected files:** `app/captain/[slug]/take-order/page.tsx`, `app/captain/[slug]/bills/page.tsx`
@@ -1402,7 +1402,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Each file integrated in its own commit
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 
@@ -1411,7 +1411,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E04-T009 — Lock down seed route handler POST /api/dev/seed-demo-kitchen
 
 - **Source:** F-07; ARCHITECTURE (seed contract owned by D); PATH_OWNERS D
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Close the anonymous-upsert path in the handler (NODE_ENV / ALLOW_PRODUCTION_SEED / missing DEMO_SEED_TOKEN).
 - **Dependencies:** —
 - **Affected files:** `app/api/dev/seed-demo-kitchen/route.ts`, `lib/demo/seed-demo-kitchen.ts`, `tests/safeguards-and-rate-limiter.test.ts`
@@ -1421,14 +1421,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Seed-guard test in tests/safeguards-and-rate-limiter.test.ts passes (coordinate with A on limiter assertion)
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** CEO decision 2026-11-07: Wave 1 D task. Edge half is ROS-E01-T004.
 
 #### ROS-E04-T010 — Credential rotation and reset policy
 
 - **Source:** ARCHITECTURE 'Security and operations deliverables'
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Session invalidation on reset and key rotation with rollback.
 - **Dependencies:** ROS-E04-T003
 - **Affected files:** `lib/security/`, `lib/auth-server.ts`, `app/api/auth/`
@@ -1439,14 +1439,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Super-admin bootstrap passwords stay in env and rotate without code change
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Customer reset touches G's files (queued patch).
 
 #### ROS-E04-T011 — Trim public restaurant payload (billing, organizationId, subscription, feature overrides)
 
 - **Source:** F-14; PATH_OWNERS D (app/api/restaurants/**, lib/restaurant-normalize.ts)
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Stop leaking internal settings on the public full-menu response.
 - **Dependencies:** —
 - **Affected files:** `app/api/restaurants/[restaurantId]/route.ts`, `lib/restaurant-normalize.ts`
@@ -1455,7 +1455,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Customer menu still renders
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 
@@ -1464,7 +1464,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E07-T005 — Rate limit on loyalty login, register and reset
 
 - **Source:** ARCHITECTURE security deliverables; PATH_OWNERS queued patches
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** G lands A's rate-limit spec on loyalty routes.
 - **Dependencies:** ROS-E01-T001, ROS-E12-T013
 - **Affected files:** `app/api/public/loyalty/`
@@ -1473,7 +1473,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Anonymous access contracts unchanged
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 
@@ -1482,7 +1482,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E08-T004 — Schema-change protocol: schemaVersion, idempotent backfill, staged indexes, rollback, restore note
 
 - **Source:** ARCHITECTURE 'Schema changes'; PATH_OWNERS H
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Make every model change safe to roll back.
 - **Dependencies:** ROS-E00-T001
 - **Affected files:** `lib/db/models.ts`, `lib/db/mongo-mappers.ts`, `types/`
@@ -1494,7 +1494,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Migration-safety note present whenever lib/db/** changes (L's gate)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 
@@ -1503,7 +1503,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E11-T002 — Deliver KOT failure alerts and retries; correlation id on print jobs
 
 - **Source:** ARCHITECTURE 'Security and operations deliverables' (KOT alerts, correlation ids)
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** K delivers the outlet alert B enqueues and stores the request id on print jobs.
 - **Dependencies:** ROS-E02-T006, ROS-E12-T011
 - **Affected files:** `lib/services/device.service.ts`, `lib/devices/`
@@ -1513,7 +1513,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Print job stores the request id
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 
@@ -1522,7 +1522,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E12-T009 — Land xlsx replacement in root package.json/package-lock.json (F's dependency request)
 
 - **Source:** F-08; PATH_OWNERS (L sole owner of root manifests)
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** L lands the dependency change F requests.
 - **Dependencies:** —
 - **Affected files:** `package.json`, `package-lock.json`
@@ -1531,13 +1531,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] npm ci and npm test pass
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E12-T010 — Structured redacted JSON logger
 
 - **Source:** ARCHITECTURE 'Security and operations deliverables'
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** Provide one logger every stream uses.
 - **Dependencies:** —
 - **Affected files:** — (not named in source docs)
@@ -1547,14 +1547,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Reuses lib/ai/redact.ts pattern, no second redactor
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Audit does not name the logger's file path.
 
 #### ROS-E12-T011 — Request/correlation id at the edge
 
 - **Source:** ARCHITECTURE 'Security and operations deliverables'
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** Accept or generate a request id at the request boundary.
 - **Dependencies:** —
 - **Affected files:** — (not named in source docs)
@@ -1563,14 +1563,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Reuses correlationId helper in lib/db/mongo-tx.ts:40
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** proxy.ts is A's file – edge change is a queued patch to A; file path not specified.
 
 #### ROS-E12-T012 — Backup/restore drill on a synthetic database copy
 
 - **Source:** ARCHITECTURE 'Security and operations deliverables'
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** Execute and record one restore drill.
 - **Dependencies:** ROS-E08-T004
 - **Affected files:** — (not named in source docs)
@@ -1579,13 +1579,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Drill record declares RPO/RTO targets for order and payment collections as targets, not measurements
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E12-T013 — Shared rate-limit store
 
 - **Source:** ARCHITECTURE security deliverables (rate limits: L for the shared store)
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** Provide the store A's rate-limit specs use.
 - **Dependencies:** —
 - **Affected files:** — (not named in source docs)
@@ -1594,7 +1594,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Limiter fails closed if store is down
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Implementation path not named in audit.
 
@@ -1604,7 +1604,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E15-T001 — Provider capability verification and architecture/provider approval
 
 - **Source:** FOUNDER_ORDER Order 1; UX_SPEC §15 Q2
-- **Owner:** TRONX CTO
+- **Owner:** Counter CTO
 - **Objective:** Verify candidate providers' real capabilities (dynamic QR per request, exact-amount lock, links, partial, UPI intent on iOS, expiry, refund API) and approve.
 - **Dependencies:** EXT: Founder's provider choice
 - **Affected files:** — (not named in source docs)
@@ -1615,14 +1615,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Founder approval (via CEO) – extra approval gate: payment provider choice
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CEO
+- **Reviewer:** Counter CEO
 - **Completion date:** —
 - **Notes:** No provider is named in the brief.
 
 #### ROS-E15-T002 — India payment requirements and WhatsApp policy/template review (pre-production)
 
 - **Source:** FOUNDER_ORDER Order 1; UX_SPEC §15 Q3
-- **Owner:** TRONX CTO
+- **Owner:** Counter CTO
 - **Objective:** CTO reviews India payment requirements, WhatsApp policy and template constraints before production.
 - **Dependencies:** —
 - **Affected files:** — (not named in source docs)
@@ -1631,13 +1631,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Go-live blocked until signed off
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CEO
+- **Reviewer:** Counter CEO
 - **Completion date:** —
 
 #### ROS-E15-T003 — Payment & tip UX spec v1.1 (UX_SPEC.md)
 
 - **Source:** UX_SPEC; FOUNDER_ORDER Order 1; FOUNDER_ORDER Order 2
-- **Owner:** TRONX UI UX DESIGNER
+- **Owner:** Counter UI UX DESIGNER
 - **Objective:** Designer owns the spec covering screens 1, 1b, 2, 3, 4, 4b, 5 state catalogue, receipt, tokens, accessibility.
 - **Dependencies:** —
 - **Affected files:** — (not named in source docs)
@@ -1647,14 +1647,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Spec covers all 9 provider statuses and fallbacks; tips never preselected; captain/POS share one payment flow
 - **Status:** In Review
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
-- **Notes:** Spec already drafted, so In Progress. Spec file lives in TRONX HQ workspace, not the repo.
+- **Notes:** Spec already drafted, so In Progress. Spec file lives in Counter HQ workspace, not the repo.
 
 #### ROS-E15-T004 — Design tokens + shared status chip (icon+label) and TEST band design
 
 - **Source:** UX_SPEC §10, §12, §16
-- **Owner:** TRONX UI UX DESIGNER
+- **Owner:** Counter UI UX DESIGNER
 - **Objective:** Single status-chip and token set shared by customer, captain and POS.
 - **Dependencies:** ROS-E14-T001
 - **Affected files:** — (not named in source docs)
@@ -1664,13 +1664,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] TEST band spec for all payment surfaces
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E15-T005 — Accessibility & localisation audit (contrast, screen reader, 200% zoom, Hindi with Noto UI)
 
 - **Source:** UX_SPEC §14, §16
-- **Owner:** TRONX UI UX DESIGNER
+- **Owner:** Counter UI UX DESIGNER
 - **Objective:** Audit preview build before QA hand-off.
 - **Dependencies:** ROS-E15-T036, ROS-E15-T040, ROS-E15-T041
 - **Affected files:** — (not named in source docs)
@@ -1679,14 +1679,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Hindi strings render with Noto UI
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T006 — Design QA on preview build before QA hand-off
 
 - **Source:** UX_SPEC §16
-- **Owner:** TRONX UI UX DESIGNER
+- **Owner:** Counter UI UX DESIGNER
 - **Objective:** Designer signs off implementation against spec.
 - **Dependencies:** ROS-E15-T036, ROS-E15-T040, ROS-E15-T041, ROS-E15-T042, ROS-E15-T043, ROS-E15-T037, ROS-E15-T044
 - **Affected files:** — (not named in source docs)
@@ -1694,14 +1694,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Each screen checked against spec; deviations logged as tasks
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T007 — Reconciliation workflow: late/superseded requests, wrong amount, partial, double pay, manual review
 
 - **Source:** FOUNDER_ORDER Order 1; FOUNDER_ORDER Order 2
-- **Owner:** TRONX FINANCE MANAGER
+- **Owner:** Counter FINANCE MANAGER
 - **Objective:** Define finance reconciliation against the ledger.
 - **Dependencies:** —
 - **Affected files:** — (not named in source docs)
@@ -1711,14 +1711,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Ledger stays source of truth
 - **Status:** In Review
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 - **Notes:** Deliverable: PAYMENT_WORKFLOWS.md §5. Draft in ros-pro-max/whatsapp-payments/ with 42 validation cases covering D8 and D9; still needs committing to docs/whatsapp-payments/ via the CEO's commit path.
 
 #### ROS-E15-T008 — Tip tax treatment, receipt presentation and customer tip wording
 
 - **Source:** FOUNDER_ORDER Order 2; UX_SPEC §15 Q7–8
-- **Owner:** TRONX FINANCE MANAGER
+- **Owner:** Counter FINANCE MANAGER
 - **Objective:** No assumed tax treatment; Finance verifies with professional guidance.
 - **Dependencies:** —
 - **Affected files:** — (not named in source docs)
@@ -1728,14 +1728,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] No promise that tips go directly to an employee
 - **Status:** In Progress
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 - **Notes:** D9 (Finance proposal, pending Founder confirmation): tip base = item subtotal after discount, before tax; excludes packaging and service charge (matches CEO default D6). Waiting on written CA guidance and Founder approval of the receipt label ('Tip (voluntary)' proposed by Finance vs 'Tip' in UX_SPEC).
 
 #### ROS-E15-T009 — QA test plan TEST_PLAN.md (78 cases E15-TC-001…078)
 
 - **Source:** FOUNDER_ORDER Order 1; FOUNDER_ORDER Order 2; UX_SPEC
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** Write scenario catalogue before build.
 - **Dependencies:** —
 - **Affected files:** — (not named in source docs)
@@ -1745,14 +1745,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Every UX_SPEC AC (AC-1.x…AC-5.x) has a test case
 - **Status:** In Review
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Draft at ros-pro-max/whatsapp-payments/TEST_PLAN.md; needs committing to docs/whatsapp-payments/ via the CEO's commit path.
 
 #### ROS-E15-T010 — Doc: WHATSAPP_BILLING_ARCHITECTURE.md
 
 - **Source:** FOUNDER_ORDER Order 1 (Docs)
-- **Owner:** TRONX CTO
+- **Owner:** Counter CTO
 - **Objective:** Required spec document.
 - **Dependencies:** —
 - **Affected files:** `docs/whatsapp-payments/WHATSAPP_BILLING_ARCHITECTURE.md`
@@ -1761,13 +1761,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Accepted by reviewer
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CEO
+- **Reviewer:** Counter CEO
 - **Completion date:** —
 
 #### ROS-E15-T011 — Doc: DYNAMIC_UPI_QR_IMPLEMENTATION.md
 
 - **Source:** FOUNDER_ORDER Order 1 (Docs)
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Required spec document.
 - **Dependencies:** —
 - **Affected files:** `docs/whatsapp-payments/DYNAMIC_UPI_QR_IMPLEMENTATION.md`
@@ -1776,13 +1776,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Accepted by reviewer
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E15-T012 — Doc: PAYMENT_WEBHOOK_SECURITY.md
 
 - **Source:** FOUNDER_ORDER Order 1 (Docs)
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Required spec document.
 - **Dependencies:** —
 - **Affected files:** `docs/whatsapp-payments/PAYMENT_WEBHOOK_SECURITY.md`
@@ -1791,13 +1791,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Accepted by reviewer
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E15-T013 — Doc: WHATSAPP_TEMPLATE_GUIDE.md
 
 - **Source:** FOUNDER_ORDER Order 1 (Docs)
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Required spec document.
 - **Dependencies:** —
 - **Affected files:** `docs/whatsapp-payments/WHATSAPP_TEMPLATE_GUIDE.md`
@@ -1806,13 +1806,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Accepted by reviewer
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 
 #### ROS-E15-T014 — Doc: PAYMENT_RECONCILIATION_REPORT.md
 
 - **Source:** FOUNDER_ORDER Order 1 (Docs)
-- **Owner:** TRONX FINANCE MANAGER
+- **Owner:** Counter FINANCE MANAGER
 - **Objective:** Report of actual results only (never fabricated).
 - **Dependencies:** EXT: merchant sandbox keys
 - **Affected files:** `docs/whatsapp-payments/PAYMENT_RECONCILIATION_REPORT.md`
@@ -1821,14 +1821,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Contains only results from runs actually executed (sandbox, no real money, no real customers)
 - **Status:** Blocked
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 - **Notes:** Blocked: merchant sandbox keys.
 
 #### ROS-E15-T015 — Doc: WHATSAPP_PAYMENT_E2E_REPORT.md
 
 - **Source:** FOUNDER_ORDER Order 1 (Docs)
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** Report of actual results only (never fabricated).
 - **Dependencies:** EXT: merchant sandbox keys, EXT: WhatsApp test number
 - **Affected files:** `docs/whatsapp-payments/WHATSAPP_PAYMENT_E2E_REPORT.md`
@@ -1838,14 +1838,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Reports a result for every FOUNDER_ORDER_2026-11-07.md Order 1 §11 demo test and every §9 failure case
 - **Status:** Blocked
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Blocked: merchant sandbox keys, WhatsApp test number.
 
 #### ROS-E15-T016 — Doc: RESTAURANT_BILLING_POLICIES.md
 
 - **Source:** FOUNDER_ORDER Order 2 (Docs)
-- **Owner:** TRONX FINANCE MANAGER
+- **Owner:** Counter FINANCE MANAGER
 - **Objective:** Required spec document.
 - **Dependencies:** —
 - **Affected files:** `docs/whatsapp-payments/RESTAURANT_BILLING_POLICIES.md`
@@ -1854,14 +1854,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Accepted by reviewer
 - **Status:** In Review
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 - **Notes:** Draft in ros-pro-max/whatsapp-payments/ with 42 validation cases covering D8 and D9; still needs committing to docs/whatsapp-payments/ via the CEO's commit path.
 
 #### ROS-E15-T017 — Doc: BILL_GENERATION_WORKFLOW.md
 
 - **Source:** FOUNDER_ORDER Order 2 (Docs)
-- **Owner:** TRONX FINANCE MANAGER
+- **Owner:** Counter FINANCE MANAGER
 - **Objective:** Required spec document.
 - **Dependencies:** —
 - **Affected files:** `docs/whatsapp-payments/BILL_GENERATION_WORKFLOW.md`
@@ -1870,14 +1870,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Accepted by reviewer
 - **Status:** In Review
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 - **Notes:** Draft in ros-pro-max/whatsapp-payments/ with 42 validation cases covering D8 and D9; still needs committing to docs/whatsapp-payments/ via the CEO's commit path.
 
 #### ROS-E15-T018 — Doc: CUSTOMER_TIP_CONFIGURATION.md
 
 - **Source:** FOUNDER_ORDER Order 2 (Docs)
-- **Owner:** TRONX UI UX DESIGNER
+- **Owner:** Counter UI UX DESIGNER
 - **Objective:** Required spec document.
 - **Dependencies:** —
 - **Affected files:** `docs/whatsapp-payments/CUSTOMER_TIP_CONFIGURATION.md`
@@ -1886,14 +1886,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Accepted by reviewer
 - **Status:** In Review
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 - **Notes:** Draft at ros-pro-max/whatsapp-payments/CUSTOMER_TIP_CONFIGURATION.md; must also be committed to docs/whatsapp-payments/ via the CEO's commit path.
 
 #### ROS-E15-T019 — Doc: TIP_ACCOUNTING_AND_RECONCILIATION.md
 
 - **Source:** FOUNDER_ORDER Order 2 (Docs)
-- **Owner:** TRONX FINANCE MANAGER
+- **Owner:** Counter FINANCE MANAGER
 - **Objective:** Required spec document.
 - **Dependencies:** —
 - **Affected files:** `docs/whatsapp-payments/TIP_ACCOUNTING_AND_RECONCILIATION.md`
@@ -1902,14 +1902,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Accepted by reviewer
 - **Status:** In Review
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 - **Notes:** Draft in ros-pro-max/whatsapp-payments/ with 42 validation cases covering D8 and D9; still needs committing to docs/whatsapp-payments/ via the CEO's commit path.
 
 #### ROS-E15-T020 — Doc: DYNAMIC_PAYMENT_AMOUNT_RULES.md
 
 - **Source:** FOUNDER_ORDER Order 2 (Docs)
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Required spec document.
 - **Dependencies:** —
 - **Affected files:** `docs/whatsapp-payments/DYNAMIC_PAYMENT_AMOUNT_RULES.md`
@@ -1918,13 +1918,13 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Accepted by reviewer
 - **Status:** Ready
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 
 #### ROS-E15-T021 — Doc: BILLING_POLICY_E2E_REPORT.md
 
 - **Source:** FOUNDER_ORDER Order 2 (Docs)
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** Report of actual results only (never fabricated).
 - **Dependencies:** ROS-E15-T046
 - **Affected files:** `docs/whatsapp-payments/BILLING_POLICY_E2E_REPORT.md`
@@ -1934,14 +1934,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Reports a result for FOUNDER_ORDER_2026-11-07.md Part H tests 1–20 on restaurants A/B/C and the regression run
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Every policy must be demonstrated in the actual app first. Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T022 — Payment provider abstraction (extends PaymentAdapter)
 
 - **Source:** FOUNDER_ORDER Order 1
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Provider-agnostic interface; mock in tests.
 - **Dependencies:** ROS-E02-T001, ROS-E02-T007, ROS-E02-T008, ROS-E02-T009, ROS-E15-T001, ROS-E04-T007, EXT: Founder's provider choice
 - **Affected files:** — (not named in source docs)
@@ -1950,15 +1950,15 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Mock used in tests; only verified capabilities exposed
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T023 — Per-outlet merchant mapping + encrypted write-only secrets
 
 - **Source:** FOUNDER_ORDER Order 1; UX_SPEC AC-4.2/4.3
-- **Owner:** TRONX BACKEND ENGINEER
-- **Objective:** Isolated per-outlet merchant config; settlement direct to restaurant merchant account, no TRONX wallet.
+- **Owner:** Counter BACKEND ENGINEER
+- **Objective:** Isolated per-outlet merchant config; settlement direct to restaurant merchant account, no Counter wallet.
 - **Dependencies:** ROS-E02-T001, ROS-E02-T007, ROS-E02-T008, ROS-E02-T009, ROS-E15-T001, ROS-E08-T004
 - **Affected files:** — (not named in source docs)
 - **Acceptance criteria:**
@@ -1967,14 +1967,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] No bank passwords or UPI PINs stored
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T024 — Payment request model bound to org/outlet/order/bill version; supersede on change
 
 - **Source:** FOUNDER_ORDER Order 1; FOUNDER_ORDER Order 2
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Amount only from server bill; not reusable across orders.
 - **Dependencies:** ROS-E02-T001, ROS-E02-T007, ROS-E02-T008, ROS-E02-T009, ROS-E15-T001, ROS-E08-T004
 - **Affected files:** — (not named in source docs)
@@ -1985,14 +1985,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] §9 payment expires / §11 expired QR: server sets expiry on every request. EXPIRED means time ran out on an unchanged bill and the QR is not re-shown as payable. A late payment auto-matches only if the bill version is unchanged and the amount matches exactly; otherwise MANUAL_REVIEW. A bill-version change is SUPERSEDED, not EXPIRED
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T025 — Dynamic exact-amount QR / payment link per request
 
 - **Source:** FOUNDER_ORDER Order 1
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Generate provider QR/link for final confirmed amount.
 - **Dependencies:** ROS-E15-T024, EXT: merchant sandbox keys
 - **Affected files:** — (not named in source docs)
@@ -2001,14 +2001,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Sandbox only
 - **Status:** Blocked
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Blocked: merchant sandbox keys.
 
 #### ROS-E15-T026 — Signature-verified webhook + authenticated status check (idempotent)
 
 - **Source:** FOUNDER_ORDER Order 1
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Only verified events mark payments.
 - **Dependencies:** ROS-E15-T024, ROS-E15-T027, EXT: merchant sandbox keys
 - **Affected files:** — (not named in source docs)
@@ -2021,14 +2021,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Replay protection: webhooks outside the configured replay window or with a reused event id are rejected and logged (window length: CTO open question)
 - **Status:** Blocked
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Blocked: merchant sandbox keys.
 
 #### ROS-E15-T027 — Ledger integration and ADR 0007 payment-request statuses
 
 - **Source:** FOUNDER_ORDER Order 1; UX_SPEC §3, AC-5.1
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Existing ledger remains source of truth.
 - **Dependencies:** ROS-E02-T001, ROS-E02-T007, ROS-E02-T008, ROS-E02-T009, ROS-E15-T001, ROS-E15-T024
 - **Affected files:** `lib/services/order.service.ts`
@@ -2041,14 +2041,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Concurrent payments on one bill: two verified payments processed at the same time result in a single settlement under version/transaction control; the other goes to MANUAL_REVIEW or partial handling, never a double settle
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release. order.service.ts changes are queued to B. PD-1 is confirmed in ADR 0008: the bill cannot close while a PaymentRequest is MANUAL_REVIEW, or ACTIVE and unexpired. A payment after close does not reopen the bill.
 
 #### ROS-E15-T028 — Partial payments with remainder request; overpay guard
 
 - **Source:** FOUNDER_ORDER Order 1; UX_SPEC AC-2.4, AC-3.2
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** 500 = 200 + 300 flow.
 - **Dependencies:** ROS-E15-T027
 - **Affected files:** — (not named in source docs)
@@ -2060,14 +2060,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Concurrent partial payments: simultaneous verified partial payments never push total paid above the bill; the excess is flagged per the §9 overpayment criterion
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T029 — Provider refunds, role-gated
 
 - **Source:** FOUNDER_ORDER Order 1
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Captains have no refund rights by default.
 - **Dependencies:** ROS-E15-T027, ROS-E04-T005, EXT: merchant sandbox keys
 - **Affected files:** — (not named in source docs)
@@ -2076,14 +2076,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Captain refund rejected by default
 - **Status:** Blocked
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Blocked: merchant sandbox keys.
 
 #### ROS-E15-T030 — Billing policy engine + bill timing (PAY_BEFORE_PREPARATION, PAY_AFTER_MEAL, FLEXIBLE)
 
 - **Source:** FOUNDER_ORDER Order 2; UX_SPEC AC-4b.2/4b.4
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Clear precedence; kitchen release separate; running bill for table sessions.
 - **Dependencies:** ROS-E02-T001, ROS-E02-T007, ROS-E02-T008, ROS-E02-T009, ROS-E15-T016
 - **Affected files:** — (not named in source docs)
@@ -2094,14 +2094,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Order/bill/request/collection/verification/receipt kept separate
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release. PD-1 is confirmed in ADR 0008: the bill cannot close while a PaymentRequest is MANUAL_REVIEW, or ACTIVE and unexpired. A payment after close does not reopen the bill.
 
 #### ROS-E15-T031 — Bill versioning: finalized-only send, new version on item add, no duplicate per version
 
 - **Source:** FOUNDER_ORDER Order 1; UX_SPEC AC-1.1–1.3
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Preserve running-bill snapshots and audit history.
 - **Dependencies:** ROS-E02-T001, ROS-E02-T007, ROS-E02-T008, ROS-E02-T009
 - **Affected files:** — (not named in source docs)
@@ -2111,14 +2111,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Re-finalize creates new version; old link Superseded
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T032 — Tip records separate from food revenue; ENABLE_CUSTOMER_TIPS default OFF
 
 - **Source:** FOUNDER_ORDER Order 2; UX_SPEC AC-4b.1
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Store amount, currency, source, confirmation, order, bill, payment ref, outlet, timestamp.
 - **Dependencies:** ROS-E02-T001, ROS-E02-T007, ROS-E02-T008, ROS-E02-T009, ROS-E15-T008, ROS-E08-T004
 - **Affected files:** — (not named in source docs)
@@ -2129,14 +2129,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Part H #19: reports expose tip totals as a separate line/column from food revenue, per outlet and date range (report change is a queued patch to I5 reports paths)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T033 — WhatsApp Cloud API integration: templates, send, status, delivery logs, consent
 
 - **Source:** FOUNDER_ORDER Order 1; UX_SPEC Screen 1, AC-1.4
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Send itemized bill and post-verification receipts per policy (interim owner Backend).
 - **Dependencies:** ROS-E15-T031, ROS-E15-T002, EXT: WhatsApp test number
 - **Affected files:** — (not named in source docs)
@@ -2149,14 +2149,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] WhatsApp opt-out: a customer opt-out is recorded and honoured; no further bill/receipt messages are sent to that number and staff see 'Opted out'; bill stays available in POS (TEST_PLAN gap; mechanism per CTO)
 - **Status:** Blocked
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Blocked: WhatsApp test number.
 
 #### ROS-E15-T034 — Payment security: rate limits, consent records, phone protection, no secrets in browser/logs
 
 - **Source:** FOUNDER_ORDER Order 1
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Apply constraints across payment/WhatsApp endpoints.
 - **Dependencies:** ROS-E12-T010, ROS-E12-T013, ROS-E04-T005
 - **Affected files:** — (not named in source docs)
@@ -2167,14 +2167,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Server rejects captain settle, cash-close and resolve-review calls with 403 (covered by Part H #20 criterion; depends on cashier/manager roles in ROS-E04-T005)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T035 — Failure handling and fallbacks (WA down, QR fail, provider down, merchant disconnected, offline)
 
 - **Source:** FOUNDER_ORDER Order 1; UX_SPEC AC-5.3/5.4
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Bill stays in POS/captain; other authorized methods; Pending/Manual review when in doubt.
 - **Dependencies:** ROS-E15-T027
 - **Affected files:** — (not named in source docs)
@@ -2183,14 +2183,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] §9 invalid customer number / §9 template rejected fallback: bill stays available in POS and captain with a 'Not delivered' reason, staff can share the payment link or QR by another authorized method, and no payment state changes
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T036 — Customer payment web page (Screen 1b) incl. tip step, receipt, expired/checking states
 
 - **Source:** UX_SPEC §5, §11; FOUNDER_ORDER Order 1
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Mobile-first payment page; UPI intent primary on mobile, QR primary on desktop.
 - **Dependencies:** ROS-E15-T003, ROS-E15-T004, ROS-E15-T024, ROS-E15-T025, ROS-E15-T027
 - **Affected files:** — (not named in source docs)
@@ -2202,14 +2202,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Part H #17 / §11 receipt generation: receipt shows restaurant, outlet, order number, table, date/time, items, quantities, line totals, discounts, coupon, packaging, tax breakdown, tip line (only if a tip was paid), amount paid, payment reference and bill reference, all equal to the server bill and ledger
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T037 — Tips UI component (conditionally imported)
 
 - **Source:** FOUNDER_ORDER Order 2; UX_SPEC §5 tip step, AC-1b.2–1b.4, AC-4b.3
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** No tip / fixed / % / custom with explicit confirmation.
 - **Dependencies:** ROS-E15-T003, ROS-E15-T004, ROS-E15-T032, ROS-E15-T024
 - **Affected files:** — (not named in source docs)
@@ -2223,14 +2223,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Part H #10: custom tip accepted only when custom is enabled; invalid/negative values rejected
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release. PD-2: tip prompt hidden when the tip base is ₹0 (V36); Founder may override.
 
 #### ROS-E15-T038 — Staff WhatsApp send/resend controls + delivery status (Screen 1)
 
 - **Source:** UX_SPEC §4, AC-1.x, AC-2.5
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Send/Resend with finalize guard, consent block, delivery state.
 - **Dependencies:** ROS-E15-T003, ROS-E15-T004, ROS-E15-T031, ROS-E15-T033
 - **Affected files:** — (not named in source docs)
@@ -2239,14 +2239,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] 'Not delivered' note with QR still usable and 'Bill available in POS'
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T039 — Shared PaymentPanel logic for captain + POS (role props, no duplication)
 
 - **Source:** FOUNDER_ORDER Order 1; UX_SPEC §16
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** One payment logic, role-gated.
 - **Dependencies:** ROS-E15-T003, ROS-E15-T004, ROS-E15-T027, ROS-E03-T001, ROS-E03-T002, ROS-E04-T005
 - **Affected files:** — (not named in source docs)
@@ -2255,14 +2255,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Role props hide refund/settle/cash-close/resolve for default captain
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T040 — Captain bill / QR / status / remaining (Screen 2)
 
 - **Source:** UX_SPEC §6
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Captain mobile payment screen.
 - **Dependencies:** ROS-E15-T039, ROS-E15-T028
 - **Affected files:** — (not named in source docs)
@@ -2272,14 +2272,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Status follows verified webhook via polling (AC-2.3); partial flow (AC-2.4)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T041 — POS payment panel (Screen 3) incl. manual-review resolution
 
 - **Source:** UX_SPEC §7
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Cashier/manager payment panel.
 - **Dependencies:** ROS-E15-T039, ROS-E15-T028, ROS-E04-T005
 - **Affected files:** — (not named in source docs)
@@ -2289,14 +2289,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Close bill disabled while PENDING (AC-3.4); write failure shows error+retry (AC-3.5)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T042 — Admin › Settings › Payments & WhatsApp (Screen 4)
 
 - **Source:** FOUNDER_ORDER Order 1; UX_SPEC §8
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Provider, WhatsApp Business, billing rules per outlet; test/live mode.
 - **Dependencies:** ROS-E15-T003, ROS-E15-T004, ROS-E15-T023, ROS-E15-T001, ROS-E14-T001
 - **Affected files:** — (not named in source docs)
@@ -2306,14 +2306,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] TEST band on all surfaces in test mode (AC-4.4); unconfirmed capability shows '?' (AC-4.5)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release. Sidebar link via N.
 
 #### ROS-E15-T043 — Settings › Billing & Payments › Billing Preferences (Screen 4b)
 
 - **Source:** FOUNDER_ORDER Order 2; UX_SPEC §9
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Policy, timing and tip settings with effective-policy preview.
 - **Dependencies:** ROS-E15-T003, ROS-E15-T004, ROS-E15-T030, ROS-E15-T032
 - **Affected files:** — (not named in source docs)
@@ -2323,14 +2323,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Policy change note for open orders (AC-4b.4)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T044 — Payment state catalogue on all surfaces (Screen 5)
 
 - **Source:** UX_SPEC §10
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Consistent state rendering via shared chip.
 - **Dependencies:** ROS-E15-T003, ROS-E15-T004, ROS-E15-T027
 - **Affected files:** — (not named in source docs)
@@ -2340,32 +2340,32 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Offline → no transition to Paid, UPI actions disabled (AC-5.3)
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Build gated on Wave 1 merging into pro-max/release.
 
-#### ROS-E15-T045 — TRONX WHATSAPP PAYMENT DEMO + test restaurants A/B/C (sandbox only)
+#### ROS-E15-T045 — Counter WHATSAPP PAYMENT DEMO + test restaurants A/B/C (sandbox only)
 
 - **Source:** FOUNDER_ORDER Order 1; FOUNDER_ORDER Order 2
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** A pay-before/tips off; B pay-after/tips 5/10/15% + custom; C flexible by order type.
 - **Dependencies:** ROS-E13-T001, EXT: merchant sandbox keys, EXT: WhatsApp test number
 - **Affected files:** — (not named in source docs)
 - **Acceptance criteria:**
   - [ ] Loopback DB only; no real money; no real customer messages
   - [ ] Restaurants A/B/C configured exactly as FOUNDER_ORDER_2026-11-07.md 'Appendix: Part H'
-  - [ ] Demo 'TRONX WHATSAPP PAYMENT DEMO' supports the §11 sandbox amounts Rs 1, 20, 149, 520, 1,250
+  - [ ] Demo 'Counter WHATSAPP PAYMENT DEMO' supports the §11 sandbox amounts Rs 1, 20, 149, 520, 1,250
   - [ ] All UX_SPEC §10 states reachable in sandbox
 - **Status:** Blocked
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Blocked: merchant sandbox keys, WhatsApp test number.
 
 #### ROS-E15-T046 — Execute all scenarios (TEST_PLAN E15-TC-001…078: Part H, §11, §9, UX ACs, regression)
 
 - **Source:** FOUNDER_ORDER Order 1; FOUNDER_ORDER Order 2
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** Run the plan on the demo.
 - **Dependencies:** ROS-E15-T009, ROS-E15-T045, ROS-E15-T006, EXT: merchant sandbox keys, EXT: WhatsApp test number
 - **Affected files:** — (not named in source docs)
@@ -2375,14 +2375,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Every policy demonstrated in the actual app; nothing fabricated
 - **Status:** Blocked
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Blocked: merchant sandbox keys, WhatsApp test number.
 
 #### ROS-E15-T047 — Production readiness gate: no live payments before onboarding + production credentials + Founder approval
 
 - **Source:** FOUNDER_ORDER Order 1 + standing constraints
-- **Owner:** TRONX CTO
+- **Owner:** Counter CTO
 - **Objective:** Gate go-live.
 - **Dependencies:** ROS-E15-T002, ROS-E15-T046
 - **Affected files:** — (not named in source docs)
@@ -2391,14 +2391,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Founder approval (via CEO) – extra approval gate: going live
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CEO
+- **Reviewer:** Counter CEO
 - **Completion date:** —
 - **Notes:** First real-money test and main merge/deploy gates moved to ROS-E15-T048 and ROS-E12-T014 (v2.2).
 
 #### ROS-E15-T048 — First real-money test (gate)
 
 - **Source:** FOUNDER_ORDER standing constraints
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** Run the first payment with real money only after sandbox scenarios pass and approvals are in place.
 - **Dependencies:** ROS-E15-T001, ROS-E15-T045, ROS-E15-T046
 - **Affected files:** — (not named in source docs)
@@ -2408,7 +2408,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Founder approval (via CEO) – extra approval gate: first real-money test
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CEO
+- **Reviewer:** Counter CEO
 - **Completion date:** —
 
 
@@ -2417,7 +2417,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E12-T014 — Release merge/deploy of pro-max/release to main (gate)
 
 - **Source:** FOUNDER_ORDER standing constraints; ARCHITECTURE production-deploy acceptance
-- **Owner:** TRONX DEVOPS ENGINEER
+- **Owner:** Counter DEVOPS ENGINEER
 - **Objective:** Merge and deploy the integration branch to main.
 - **Dependencies:** ROS-E00-T001, ROS-E01-T003, ROS-E02-T009, ROS-E12-T003
 - **Affected files:** — (not named in source docs)
@@ -2427,7 +2427,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Founder approval (via CEO) – extra approval gate: any merge or deploy to main
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CEO
+- **Reviewer:** Counter CEO
 - **Completion date:** —
 
 
@@ -2436,7 +2436,7 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
 #### ROS-E15-T049 — Tip report/export in Reports (I5)
 
 - **Source:** Part H #19; TEST_PLAN TC-019 gap; PATH_OWNERS I5
-- **Owner:** TRONX BACKEND ENGINEER
+- **Owner:** Counter BACKEND ENGINEER
 - **Objective:** Build the tip report and export in the I5 reports paths.
 - **Dependencies:** ROS-E15-T032, ROS-E09-T001
 - **Affected files:** `lib/services/reporting.service.ts`, `components/admin/ReportsDashboard.tsx`, `app/admin/[slug]/reports/`, `app/api/reports/`
@@ -2446,14 +2446,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Totals reconcile with tip records and ledger
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO + TRONX FINANCE MANAGER
+- **Reviewer:** Counter CTO + Counter FINANCE MANAGER
 - **Completion date:** —
 - **Notes:** Owner per PATH_OWNERS I5 (Backend role, own queue). Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T050 — Customer 'request bill' screen (Part H #4)
 
 - **Source:** Part H #4; TEST_PLAN TC-004
-- **Owner:** TRONX FRONTEND ENGINEER
+- **Owner:** Counter FRONTEND ENGINEER
 - **Objective:** Let a customer request the final bill from the customer menu.
 - **Dependencies:** ROS-E15-T030, ROS-E15-T003
 - **Affected files:** — (not named in source docs)
@@ -2463,14 +2463,14 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Hidden when the policy doesn't allow customer requests
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —
 - **Notes:** Backend covered by ROS-E15-T030 (bill timing: on customer request). Build gated on Wave 1 merging into pro-max/release.
 
 #### ROS-E15-T051 — E15 regression run (POS, Captain, QR, KDS, payment)
 
 - **Source:** FOUNDER_ORDER Part H regression; TEST_PLAN
-- **Owner:** TRONX QA ENGINEER
+- **Owner:** Counter QA ENGINEER
 - **Objective:** Own the E15 regression suite and run it on every E15 release candidate.
 - **Dependencies:** ROS-E13-T005, ROS-E15-T009
 - **Affected files:** `tests/e2e/`
@@ -2479,5 +2479,5 @@ UX_SPEC §15 Q1 (task IDs / which epic) is resolved: new Epic ROS-E15 (Stream O)
   - [ ] Failures filed per TEST_PLAN §7 format
 - **Status:** Backlog
 - **Test evidence:** —
-- **Reviewer:** TRONX CTO
+- **Reviewer:** Counter CTO
 - **Completion date:** —

@@ -2,7 +2,7 @@
 
 - Status: Proposed
 - Date: 2026-11-07
-- Author: TRONX BACKEND ENGINEER (pending CTO confirmation)
+- Author: Counter BACKEND ENGINEER (pending CTO confirmation)
 
 ## Context
 
@@ -10,7 +10,7 @@ Operational documents use `restaurantId` as the outlet key. `organizationId` is 
 
 ## Decision
 
-The customer of TRONX is the organization. The outlet is the `restaurants` document. Every read and write of outlet data takes an outlet id that the caller has already been allowed to use. The client does not expand that set by sending a different `restaurantId` or `organizationId`.
+The customer of Counter is the organization. The outlet is the `restaurants` document. Every read and write of outlet data takes an outlet id that the caller has already been allowed to use. The client does not expand that set by sending a different `restaurantId` or `organizationId`.
 
 Cross-outlet reads return 404 or 403. Tests cover order, dish, customer, loyalty profile, and print job. Stream A owns the matrix. Each API owner adds the case for their routes. Stream M runs them on the synthetic demo seed.
 

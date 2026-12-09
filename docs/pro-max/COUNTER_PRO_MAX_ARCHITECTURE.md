@@ -1,4 +1,4 @@
-# TRONX PRO MAX architecture
+# Counter PRO MAX architecture
 
 Audit date: 2026-11-07. This run is verification only. Application code was not modified. `main` was not committed to. No production database was opened and the public site was not called.
 
@@ -6,11 +6,11 @@ Honesty labels used below: **PASS**, **FAIL**, **BLOCKED**, **NOT TESTED**, **EN
 
 ## Repository verification
 
-This repository is the Restaurant OS, not a video-menu-only app. The npm package name is still `tronx-video-menu` (`package.json`) and the README title is "TRONX Restaurant" with a narrower first paragraph (public menu plus admin menu management). The tree itself includes admin, super admin, captain, POS, kitchen, inventory, procurement, CRM, reservations, billing, multi-outlet, AI, and a Windows device connector. Treat the README opening as stale. Treat the code as the product.
+This repository is the Restaurant OS, not a video-menu-only app. The npm package name is still `counter` (`package.json`) and the README title is "Counter Restaurant" with a narrower first paragraph (public menu plus admin menu management). The tree itself includes admin, super admin, captain, POS, kitchen, inventory, procurement, CRM, reservations, billing, multi-outlet, AI, and a Windows device connector. Treat the README opening as stale. Treat the code as the product.
 
 | Fact | Value |
 | --- | --- |
-| GitHub | `Videsh999/tronxvideomenu` |
+| GitHub | `Videsh999/resturantos` |
 | Default branch | `main` (`origin/HEAD` -> `origin/main`) |
 | `main` HEAD | `fcc89586190e2dd40673c7cb04f6baa358dd7969` |
 | HEAD date | `2026-11-07 12:19:52 +0530` |
@@ -32,7 +32,7 @@ This repository is the Restaurant OS, not a video-menu-only app. The npm package
 | `next.config.ts` | Yes. Image hosts are `images.unsplash.com` and `res.cloudinary.com`. `typescript.ignoreBuildErrors` is `true`. A LAN address is set as `allowedDevOrigins`. |
 | Deploy notes in repo | `PRODUCTION_DEPLOYMENT_CHECKLIST.md` names Vercel. `next.config.ts` comments say a hanging typecheck was blocking Vercel production deploys. |
 
-How the live site at `https://tronxvideomenu.vercel.app` is configured (project id, env, domain) is **NOT TESTED**. This audit did not HTTP-call that host.
+How the live site at `https://resturantos-nine.vercel.app` is configured (project id, env, domain) is **NOT TESTED**. This audit did not HTTP-call that host.
 
 ### CI
 
@@ -55,17 +55,17 @@ Values are not recorded. Names come from `.env.example` and from `process.env` r
 | `GOOGLE_TRANSLATE_API_KEY` | Optional. Without it, translation uses MyMemory (`lib/services/translation.service.ts`). |
 | `TRANSLATION_CONTACT_EMAIL` | Optional quota hint for MyMemory. |
 | `AI_PROVIDER`, `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL` | Optional. No `AI_API_KEY` selects the heuristic provider (`lib/ai/provider.ts`). Defaults in `.env.example`: provider `openai`, model `gpt-4o-mini`. |
-| `DEMO_SEED_TOKEN` | Optional. If set, `POST /api/dev/seed-demo-kitchen` requires header `x-tronx-demo-seed`. |
+| `DEMO_SEED_TOKEN` | Optional. If set, `POST /api/dev/seed-demo-kitchen` requires header `x-counter-demo-seed`. |
 | `ALLOW_PRODUCTION_SEED` | Optional and dangerous. Value `true` lifts the production seed refusal. |
 | `RUN_INTEGRATION` | Test harness only. |
 | `NODE_ENV` | Runtime. Seed routes treat `production` as the locked mode. |
-| `TRONX_CLOUD_BASE_URL`, `TRONX_CONNECTOR_DATA_DIR`, `PROGRAMDATA` | Device connector process only (`device-connector/src/config/index.ts`). Not read by the Next app. |
+| `COUNTER_CLOUD_BASE_URL`, `COUNTER_CONNECTOR_DATA_DIR`, `PROGRAMDATA` | Device connector process only (`device-connector/src/config/index.ts`). Not read by the Next app. |
 
 No `NEXT_PUBLIC_` secret was found. `.gitignore` ignores `.env*` except `.env.example`.
 
 ### Secrets in git
 
-No `.env` file is tracked. No cloud key or database URI with a password was found in application source. Two committed demo login literals are a finding (see `TRONX_PRO_MAX_FINDINGS.md` F-06):
+No `.env` file is tracked. No cloud key or database URI with a password was found in application source. Two committed demo login literals are a finding (see `COUNTER_PRO_MAX_FINDINGS.md` F-06):
 
 - `lib/demo/seed-demo-kitchen.ts` constant `DEMO_KITCHEN.adminPassword`
 - `scripts/verify-demo-reupload-import.mjs` object field `password`
@@ -108,7 +108,7 @@ Under `docs/`: `LOYALTY_AND_TABLE_ANALYTICS.md`, `MONGO_REPLICA_SET_TESTING.md`,
 | Test runner | `node:test` through `tsx` `4.23.15` |
 | Other runtime libs | `cloudinary` `2.11.0`, `hls.js` `1.7.3`, `qrcode` `1.5.4`, `react-hook-form` `^7.89.0`, `lucide-react` `^1.48.0` |
 
-`device-connector` is a second package (`@tronx/device-connector` `0.1.0`) with its own `package.json`. It is excluded from the root `tsconfig.json`.
+`device-connector` is a second package (`@counter/device-connector` `0.1.0`) with its own `package.json`. It is excluded from the root `tsconfig.json`.
 
 ## Folder structure
 
@@ -175,7 +175,7 @@ The full table is the appendix at the end of this file. Purpose in that table is
 
 ## Auth, session, RBAC
 
-Three cookies: `tronx_super_admin_session`, `tronx_restaurant_admin_session`, `tronx_captain_session`. HMAC-SHA256 over a base64url JSON payload (`lib/auth-core.ts`). `Secure` follows `x-forwarded-proto` or the request URL (`lib/auth-core.ts:13-16`). SameSite is set at the login handlers (loyalty login uses `lax`).
+Three cookies: `counter_super_admin_session`, `counter_restaurant_admin_session`, `counter_captain_session`. HMAC-SHA256 over a base64url JSON payload (`lib/auth-core.ts`). `Secure` follows `x-forwarded-proto` or the request URL (`lib/auth-core.ts:13-16`). SameSite is set at the login handlers (loyalty login uses `lax`).
 
 Restaurant-admin sessions that carry an account id are invalidated when `updatedAt` changes (`lib/auth-server.ts:44-50`). Captain sessions are invalidated when the captain row's `updatedAt` changes (`lib/auth-server.ts:70`). `authenticate` deliberately does not bump `updatedAt` for that reason (`lib/services/captain.service.ts:20-21`); it updates `lastActiveAt` instead.
 
@@ -197,7 +197,7 @@ An outlet is a `restaurants` document. An organization is a group of outlets. A 
 
 Captains are always one outlet (`lib/org-rbac.ts:88`). Isolation is application-level filters, not separate databases and not Mongo row-level security. A bug that queries by id alone crosses tenants. The repositories that were read for orders use `restaurantId` and id together (`orderRepository.findByRestaurantAndId`). That pattern was not re-audited line by line for every repository.
 
-Subscription state is a field on the outlet, not a billing-system tenant. There is no TRONX subscription invoice in this repo. `subscriptionPlan` only gates features.
+Subscription state is a field on the outlet, not a billing-system tenant. There is no Counter subscription invoice in this repo. `subscriptionPlan` only gates features.
 
 ## Real-time
 
@@ -340,7 +340,7 @@ Path ownership is `docs/pro-max/PATH_OWNERS.md`. That manifest is the list. This
 
 **Stream D — Identities and the legacy demo seed.** Owner: Backend.
 
-- Also owns `app/api/dev/seed-demo-kitchen/route.ts`, `lib/demo/**`, `scripts/seed-tronx-demo-kitchen.ts`, and `scripts/verify-demo-reupload-import.mjs`.
+- Also owns `app/api/dev/seed-demo-kitchen/route.ts`, `lib/demo/**`, `scripts/seed-counter-demo-kitchen.ts`, and `scripts/verify-demo-reupload-import.mjs`.
 - Membership schema changes are queued to H. D's membership consumers merge only after H's compatible schema and index change for that collection.
 - Acceptance: the failing credential test passes. Two managers can exist once H's collection is in. Credential rotation and reset follow the policy under Security and operations. The legacy seed reads passwords from the environment and does not keep a password literal. The verify script does not embed a password.
 
@@ -443,9 +443,9 @@ Proposed decisions live in `docs/adr/`. They are not accepted until the CTO mark
 
 CTO acceptance for a production deploy: Wave 0, H's schema for any collection that deploy writes, A, and B are merged. A deploy without A leaves loyalty and both connector contracts blocked. A deploy without B leaves cancel, append, and lost-update behavior as in F-02. L's required gates are the last merge on the release branch, not the first.
 
-### TRONX PRO MAX DEMO RESTAURANT
+### Counter PRO MAX DEMO RESTAURANT
 
-The current seed is not this demo. `lib/demo/seed-demo-kitchen.ts` upserts one restaurant, 8 tables, and dishes from `fixtures/tronx-demo-kitchen-menu.xlsx`. That workbook has 80 menu rows, 12 categories, and 16 items with Half or Full. It does not create captains, ingredients, recipes, suppliers, purchase orders, coupons, or shifts. It also embeds an admin password in source. Stream D owns that route, `lib/demo/**`, and `scripts/verify-demo-reupload-import.mjs`, and removes the literal. Do not point the seed at a shared database.
+The current seed is not this demo. `lib/demo/seed-demo-kitchen.ts` upserts one restaurant, 8 tables, and dishes from `fixtures/counter-demo-kitchen-menu.xlsx`. That workbook has 80 menu rows, 12 categories, and 16 items with Half or Full. It does not create captains, ingredients, recipes, suppliers, purchase orders, coupons, or shifts. It also embeds an admin password in source. Stream D owns that route, `lib/demo/**`, and `scripts/verify-demo-reupload-import.mjs`, and removes the literal. Do not point the seed at a shared database.
 
 Build a new pair of scripts. Do not run them in production.
 
@@ -454,7 +454,7 @@ Build a new pair of scripts. Do not run them in production.
 - Refuse unless `MONGODB_URI` contains `localhost` or `127.0.0.1`, and refuse when `NODE_ENV` is `production`. Do not honor `ALLOW_PRODUCTION_SEED`.
 - Read staff passwords from the environment (`PRO_MAX_DEMO_ADMIN_PASSWORD` and similar). Fail if they are missing. Never print them.
 - Fixed id prefix `pro-max-demo-` on every document so cleanup is exact.
-- One organization and one outlet named `TRONX PRO MAX DEMO RESTAURANT`, plan ENTERPRISE, currency INR, GST enabled, intra-state supply, packaging and service charge set to non-zero values so the bill UI can be checked, loyalty enabled.
+- One organization and one outlet named `Counter PRO MAX DEMO RESTAURANT`, plan ENTERPRISE, currency INR, GST enabled, intra-state supply, packaging and service charge set to non-zero values so the bill UI can be checked, loyalty enabled.
 - 50 tables, capacities mixed, all `OPEN`.
 - 100 or more dishes across categories, with variants on a subset, add-on groups, SKUs, kitchen stations, and a few dish-level tax overrides (5% and 12% beside the outlet 5% or 18%, whichever the seed config sets).
 - Ingredients, recipes for a subset of dishes, two suppliers, two purchase orders (one received, one open), three coupons (percent, fixed, expired).
@@ -477,7 +477,7 @@ QA acceptance: after seed, a captain with no phone on the guest can place an ord
 
 **API.** Against the local replica set only. Hit public order, captain approve, POS pay, refund, coupon redeem, and a cross-outlet read that must 403. Use synthetic ids from the demo prefix.
 
-**E2E.** Playwright against `next start` on localhost with the demo seed. Cover guest QR, captain multi-table order without a phone, POS cash close, and kitchen column move. Do not point Playwright at `tronxvideomenu.vercel.app`.
+**E2E.** Playwright against `next start` on localhost with the demo seed. Cover guest QR, captain multi-table order without a phone, POS cash close, and kitchen column move. Do not point Playwright at `resturantos-nine.vercel.app`.
 
 **Concurrency and load.** Re-enable `tests/integration/*.test.ts` on a replica set (coupon limit, loyalty overdraw, stock, print lease). Add the lost-update and crash-retry tests from the money-integrity section. Add a load script that starts 100 synthetic users against localhost: a mix of QR creates with distinct idempotency keys, captain polls, and kitchen polls. Payment calls use a mock adapter that records tenders in memory and never contacts a bank. Pass condition to write down when it is actually run: zero duplicate orders for one idempotency key, zero negative stock, zero coupon redemptions above `maxRedemptions`, zero double cancels on retry, and p95 of the poll endpoints recorded from that run. Do not invent those latencies now.
 

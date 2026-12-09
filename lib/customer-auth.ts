@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { hashCaptainPassword, verifyCaptainPassword } from "@/lib/security/captain-password";
 
-export const CUSTOMER_SESSION_COOKIE = "tronx_customer_session";
+export const CUSTOMER_SESSION_COOKIE = "counter_customer_session";
 export const CUSTOMER_SESSION_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
 
 export type CustomerSessionPayload = {

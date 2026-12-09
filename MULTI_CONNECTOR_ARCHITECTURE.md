@@ -2,7 +2,7 @@
 
 ## Overview
 
-TRONX supports multiple local Windows connectors per organization and outlet. Each connector is an authenticated edge agent that polls for print jobs assigned to its devices and delivers ESC/POS bytes to network printers.
+Counter supports multiple local Windows connectors per organization and outlet. Each connector is an authenticated edge agent that polls for print jobs assigned to its devices and delivers ESC/POS bytes to network printers.
 
 ## Identity & tenancy
 

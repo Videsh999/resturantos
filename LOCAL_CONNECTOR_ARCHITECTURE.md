@@ -2,9 +2,9 @@
 
 ## Role
 
-The **TRONX Device Connector** is a Windows-local Node service that:
+The **Counter Device Connector** is a Windows-local Node service that:
 
-1. Pairs securely with TRONX Cloud (short-lived single-use code).
+1. Pairs securely with Counter Cloud (short-lived single-use code).
 2. Polls authenticated job APIs over TLS.
 3. Executes predefined ESC/POS / drawer operations on LAN printers.
 4. Acknowledges jobs with `COMPLETED`, `FAILED`, `UNKNOWN`, or `MANUAL_REVIEW`.

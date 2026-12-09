@@ -1,4 +1,4 @@
-# TRONX Menu Import Engine
+# Counter Menu Import Engine
 
 **Status:** Phase 2 implemented (working end-to-end)  
 **Admin entry:** `/admin/{slug}/menu/import` (PRO / ENTERPRISE via `MENU_IMPORT`)

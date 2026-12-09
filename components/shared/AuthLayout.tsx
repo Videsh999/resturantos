@@ -36,12 +36,12 @@ export default function AuthLayout({ eyebrow, title, description, highlights, ch
             ))}
           </ul>
         </div>
-        <p className="relative text-xs text-neutral-400">© {new Date().getFullYear()} TRONX</p>
+        <p className="relative text-xs text-neutral-400">© {new Date().getFullYear()} Counter</p>
       </aside>
 
       <section className="flex min-h-dvh flex-col px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] sm:px-10 lg:justify-center">
         <div className="mx-auto flex w-full max-w-md items-center justify-between">
-          <Link href="/" aria-label="TRONX home">
+          <Link href="/" aria-label="Counter home">
             <BrandMark />
           </Link>
           <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-500">

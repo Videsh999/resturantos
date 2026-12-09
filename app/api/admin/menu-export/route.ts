@@ -34,8 +34,8 @@ export async function GET(request: Request) {
   const stamp = new Date().toISOString().slice(0, 10);
   const filename =
     format === "csv"
-      ? `tronx-${slug}-menu-${stamp}.csv`
-      : `tronx-${slug}-menu-${stamp}.xlsx`;
+      ? `counter-${slug}-menu-${stamp}.csv`
+      : `counter-${slug}-menu-${stamp}.xlsx`;
 
   return new NextResponse(new Uint8Array(buffer), {
     headers: {

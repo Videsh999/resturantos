@@ -1,4 +1,4 @@
-import type { FeatureKey, SubscriptionPlan } from "@/types";
+import type { FeatureKey, Restaurant, SubscriptionPlan } from "@/types";
 
 export const PLAN_ENTITLEMENTS: Record<SubscriptionPlan, FeatureKey[]> = {
   STARTER: [
@@ -15,6 +15,7 @@ export const PLAN_ENTITLEMENTS: Record<SubscriptionPlan, FeatureKey[]> = {
     "ORDER_MANAGEMENT",
     "MEDIA_LIBRARY",
     "RESERVATIONS",
+    "EVENTS",
     "CAPTAIN_ACCESS",
     "MENU_IMPORT",
     "POS",
@@ -29,6 +30,7 @@ export const PLAN_ENTITLEMENTS: Record<SubscriptionPlan, FeatureKey[]> = {
     "ORDER_MANAGEMENT",
     "MEDIA_LIBRARY",
     "RESERVATIONS",
+    "EVENTS",
     "CAPTAIN_ACCESS",
     "WIFI",
     "CUSTOM_THEME",
@@ -79,4 +81,21 @@ export function hasRestaurantFeature(
   }
 
   return planFeatures.includes(featureKey);
+}
+
+/** Plan entitlement for Events admin tools. */
+export function canManageEvents(restaurant: {
+  subscriptionPlan?: SubscriptionPlan;
+  subscriptionEnabled?: boolean;
+  featureOverrides?: Record<string, boolean>;
+}): boolean {
+  return hasRestaurantFeature(restaurant, "EVENTS");
+}
+
+/**
+ * Guest-facing Events visibility: entitled AND restaurant toggle ON.
+ * Default is OFF so ordinary restaurants stay menu-only until they enable it.
+ */
+export function isEventsGuestEnabled(restaurant: Pick<Restaurant, "subscriptionPlan" | "subscriptionEnabled" | "featureOverrides" | "eventsSettings">): boolean {
+  return canManageEvents(restaurant) && restaurant.eventsSettings?.enabled === true;
 }

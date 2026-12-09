@@ -99,7 +99,7 @@ Integration lease tests are ready: set `RUN_INTEGRATION=1` and `MONGODB_URI` to 
 
 ## Hardware still required for physical validation
 
-- Windows POS PC with TRONX `device-connector`.
+- Windows POS PC with Counter `device-connector`.
 - ≥1 network ESC/POS printer (58mm or 80mm) on LAN port 9100.
 - Optional second printer for station / fallback pilot.
 - Optional second connector host for multi-connector failover drill.

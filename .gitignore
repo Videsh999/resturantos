@@ -62,3 +62,4 @@ pnpm-debug.log*
 next-env.d.ts
 
 /videos/
+.vercel-env-import.env

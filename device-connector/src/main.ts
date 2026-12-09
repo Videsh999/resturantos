@@ -22,7 +22,7 @@ async function pairCommand() {
   const config = loadConfig();
   const rl = createInterface({ input, output });
   try {
-    const code = (await rl.question("Enter TRONX pairing code: ")).trim();
+    const code = (await rl.question("Enter Counter pairing code: ")).trim();
     if (!code) throw new Error("Pairing code required");
     const claimed = await claimPairing({
       cloudBaseUrl: config.cloudBaseUrl,
@@ -52,12 +52,12 @@ async function runLoop() {
   const config = loadConfig();
   const creds = loadCredentials(config.dataDir);
   if (!creds) {
-    console.error("Not paired. Run: npm run pair  (or tronx-device-connector pair)");
+    console.error("Not paired. Run: npm run pair  (or counter-device-connector pair)");
     process.exitCode = 1;
     return;
   }
 
-  log("info", "TRONX Device Connector starting", {
+  log("info", "Counter Device Connector starting", {
     version: CONNECTOR_VERSION,
     connectorId: creds.connectorId,
     cloudBaseUrl: config.cloudBaseUrl,

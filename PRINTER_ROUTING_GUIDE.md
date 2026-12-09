@@ -12,7 +12,7 @@ Selection order (`routeReceiptPrinter`):
 
 Warnings are returned when the primary printer is offline, missing host IP, or unassigned from a connector.
 
-**Fallback** (`configuration.isFallback` or role `SECONDARY_RECEIPT`) is advertised for authorized retry — TRONX does **not** auto-print the same receipt to two printers. Use `POST /api/devices/jobs/:id/fallback`.
+**Fallback** (`configuration.isFallback` or role `SECONDARY_RECEIPT`) is advertised for authorized retry — Counter does **not** auto-print the same receipt to two printers. Use `POST /api/devices/jobs/:id/fallback`.
 
 ## Kitchen (KOT) printers
 

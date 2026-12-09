@@ -146,7 +146,7 @@ export class RestaurantService {
 
   async update(
     id: string,
-    input: UpdateRestaurantInput & Partial<Pick<Restaurant, "billing" | "orderSettings">>,
+    input: UpdateRestaurantInput & Partial<Pick<Restaurant, "billing" | "orderSettings" | "eventsSettings" | "loyaltySettings">>,
   ): Promise<Restaurant | null> {
     if (input.slug) {
       const existing = await restaurantRepository.findBySlug(input.slug);

@@ -31,6 +31,7 @@ export function getAllRestaurantFeatures(restaurant: Restaurant): Record<Feature
     ORDER_MANAGEMENT: false,
     MEDIA_LIBRARY: false,
     RESERVATIONS: false,
+    EVENTS: false,
     CAPTAIN_ACCESS: false,
     WIFI: false,
     CUSTOM_THEME: false,

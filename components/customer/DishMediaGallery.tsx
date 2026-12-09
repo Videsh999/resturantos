@@ -34,7 +34,7 @@ export default function DishMediaGallery({ media, title }: DishMediaGalleryProps
       <div className="relative flex aspect-[16/9] w-full items-center justify-center bg-linear-to-br from-neutral-800 to-black">
         <div className="flex flex-col items-center gap-2 text-white/40">
           <Sparkles className="h-8 w-8 text-white/30" />
-          <span className="text-xs uppercase tracking-wider text-white/50">TRONX Video Menu</span>
+          <span className="text-xs uppercase tracking-wider text-white/50">Counter Video Menu</span>
         </div>
       </div>
     );

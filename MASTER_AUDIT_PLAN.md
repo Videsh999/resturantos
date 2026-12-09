@@ -1,4 +1,4 @@
-# TRONX Restaurant OS — Master Audit Plan
+# Counter Restaurant OS — Master Audit Plan
 
 **Date:** 2026-11-05  
 **Scope:** Production readiness audit of existing platform (Phases 0–6.3 preserved)  
@@ -56,7 +56,7 @@
 2. **Critical defects** — POS overflow, menu export, import regression  
 3. **UI / responsive** — shell, POS, key admin pages  
 4. **Workflows** — import → menu → POS → order → reports  
-5. **Demo restaurant** — TRONX Demo Kitchen + dummy workbook  
+5. **Demo restaurant** — Counter Demo Kitchen + dummy workbook  
 6. **Performance** — local concurrent benchmark (labeled as local)  
 7. **Final regression** — typecheck, unit, integration, build + evidence reports  
 

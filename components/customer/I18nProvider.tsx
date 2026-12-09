@@ -7,8 +7,8 @@ import { warmUpVoices } from "@/lib/speech";
 
 export type TextSize = "base" | "large" | "xlarge";
 const TEXT_SIZE_SCALE: Record<TextSize, string> = { base: "100%", large: "112.5%", xlarge: "125%" };
-const LANG_STORAGE_KEY = "tronx:lang";
-const TEXT_SIZE_STORAGE_KEY = "tronx:text-size";
+const LANG_STORAGE_KEY = "counter:lang";
+const TEXT_SIZE_STORAGE_KEY = "counter:text-size";
 
 type TranslationPayload = { ui: Partial<Messages>; content: Record<string, string>; complete: boolean };
 type Status = "idle" | "loading" | "ready" | "error";
@@ -74,7 +74,7 @@ export function I18nProvider({ slug, children }: { slug: string; children: React
   useEffect(() => {
     if (lang === "en") return;
     let active = true;
-    const storageKey = `tronx:translations:${slug}:${lang}`;
+    const storageKey = `counter:translations:${slug}:${lang}`;
     const kickoff = window.setTimeout(() => {
       if (!active) return;
       try {

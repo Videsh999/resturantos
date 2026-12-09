@@ -315,7 +315,7 @@ export default function BillingSettingsForm({
               }} className="mt-3 block w-full text-sm" />
               {draft.upiStaticQrUrl ? <img src={draft.upiStaticQrUrl} alt="Uploaded static merchant QR" className="mt-3 h-44 w-44 rounded-xl border object-contain" /> : null}
             </div>
-            <p className="rounded-2xl bg-sky-50 px-4 py-3 text-sm text-sky-950">The QR includes the exact order total, order number, INR currency, and your payee details. TRONX does not automatically confirm bank settlement; staff must verify the payment before recording it.</p>
+            <p className="rounded-2xl bg-sky-50 px-4 py-3 text-sm text-sky-950">The QR includes the exact order total, order number, INR currency, and your payee details. Counter does not automatically confirm bank settlement; staff must verify the payment before recording it.</p>
           </div>
         ) : null}
 

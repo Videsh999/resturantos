@@ -1,6 +1,6 @@
 /**
- * Generates a realistic demo Excel workbook for TRONX Demo Kitchen.
- * Idempotent file write — overwrites fixtures/tronx-demo-kitchen-menu.xlsx only.
+ * Generates a realistic demo Excel workbook for Counter Demo Kitchen.
+ * Idempotent file write — overwrites fixtures/counter-demo-kitchen-menu.xlsx only.
  *
  * Usage: npx tsx scripts/generate-demo-menu-workbook.ts
  */
@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import * as XLSX from "xlsx";
 
-const OUT = join(process.cwd(), "fixtures", "tronx-demo-kitchen-menu.xlsx");
+const OUT = join(process.cwd(), "fixtures", "counter-demo-kitchen-menu.xlsx");
 
 type Row = Record<string, string | number>;
 

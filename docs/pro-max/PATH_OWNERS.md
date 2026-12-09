@@ -1,6 +1,6 @@
 # Path owners
 
-This manifest is the file-ownership list for the Pro Max workstreams. The narrative and the merge order are in `TRONX_PRO_MAX_ARCHITECTURE.md`. If a path appears in two streams below, that is a mistake: do not start the work until the duplicate is removed.
+This manifest is the file-ownership list for the Pro Max workstreams. The narrative and the merge order are in `COUNTER_PRO_MAX_ARCHITECTURE.md`. If a path appears in two streams below, that is a mistake: do not start the work until the duplicate is removed.
 
 ## Rules
 
@@ -108,7 +108,7 @@ Role: Backend.
 - `components/admin/CaptainManagement.tsx`
 - `app/api/dev/seed-demo-kitchen/**`
 - `lib/demo/**`
-- `scripts/seed-tronx-demo-kitchen.ts`
+- `scripts/seed-counter-demo-kitchen.ts`
 - `scripts/verify-demo-reupload-import.mjs`
 - `tests/credential-crypto.test.ts`
 - `tests/captain-credential-access.test.ts`
@@ -382,7 +382,7 @@ Role: QA.
 - `fixtures/pro-max/**` (new)
 - `tests/e2e/**` (new)
 
-Not owned here: `lib/demo/**`, `app/api/dev/seed-demo-kitchen/**`, `scripts/verify-demo-reupload-import.mjs`, `scripts/seed-tronx-demo-kitchen.ts` (all D).
+Not owned here: `lib/demo/**`, `app/api/dev/seed-demo-kitchen/**`, `scripts/verify-demo-reupload-import.mjs`, `scripts/seed-counter-demo-kitchen.ts` (all D).
 
 Full-role seed waits for D and H. New npm dependencies wait for L.
 
@@ -468,7 +468,7 @@ The patch's effort range is an estimate, not a commitment: 35–55 engineering p
 | `docs/ops/BACKUP_RESTORE_DRILL.md` | L |
 | `PRODUCTION_DEPLOYMENT_CHECKLIST.md` | L |
 
-ADR 0005 (`docs/adr/0005-polling.md`) covers KOT failure alerts and retries. The v2 board did not create a KOT ADR numbered 0006, so nothing was renumbered to 0012. ADRs 0006–0011 are now in `docs/adr/` as Proposed. Proposed author of ADR 0001 through ADR 0005: TRONX BACKEND ENGINEER. Pending CTO confirmation.
+ADR 0005 (`docs/adr/0005-polling.md`) covers KOT failure alerts and retries. The v2 board did not create a KOT ADR numbered 0006, so nothing was renumbered to 0012. ADRs 0006–0011 are now in `docs/adr/` as Proposed. Proposed author of ADR 0001 through ADR 0005: Counter BACKEND ENGINEER. Pending CTO confirmation.
 
 ## Validation modules after Wave 0
 

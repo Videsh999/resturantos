@@ -24,7 +24,7 @@ export function buildUpiPaymentUri(details: UpiPaymentDetails) {
     am: details.amount.toFixed(2),
     cu: "INR",
     tn: `Order #${details.orderNumber}`,
-    tr: `TRONX-${details.orderNumber}`.slice(0, 35),
+    tr: `COUNTER-${details.orderNumber}`.slice(0, 35),
   });
   return `upi://pay?${params.toString()}`;
 }
