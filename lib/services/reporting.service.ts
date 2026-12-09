@@ -3,10 +3,12 @@ import { inventoryRepository } from "@/lib/repositories/inventory.repository";
 import { procurementRepository } from "@/lib/repositories/procurement.repository";
 import { crmRepository } from "@/lib/repositories/crm.repository";
 import { organizationRepository } from "@/lib/repositories/organization.repository";
+import { tableSessionRepository } from "@/lib/repositories/table-session.repository";
 import { inventoryService } from "@/lib/services/inventory.service";
 import { roundMoney } from "@/lib/order-pricing";
 import { computeTablePerformance } from "@/lib/analytics/tables";
 import { computeDishSales } from "@/lib/analytics/sales";
+import { computeTableTimingSummary } from "@/lib/analytics/table-timing";
 import type { RestaurantOrder } from "@/types";
 
 function inRange(iso: string, from?: string, to?: string) {
@@ -187,13 +189,16 @@ export class ReportingService {
         items: order.items.slice(0, 3).map((item) => `${item.quantity}× ${item.dishNameSnapshot}`).join(", "),
       }));
     // Reuse the same order load — no second full-table scan for tables/guests.
-    const [inventory, purchases, customers, tables] = await Promise.all([
+    // One extra indexed session query for average dwell (closed visits only).
+    const [inventory, purchases, customers, tables, closedSessions] = await Promise.all([
       this.inventorySummary(restaurantId),
       this.purchaseSummary(restaurantId),
       this.customerRetention(restaurantId, from, to, scoped),
       this.tablePerformance(restaurantId, from, to, scoped),
+      tableSessionRepository.listClosedInRange(restaurantId, from, to),
     ]);
-    return { sales, inventory, purchases, customers, tables, queue, topDishes, openOrders };
+    const timing = computeTableTimingSummary(closedSessions, scoped);
+    return { sales, inventory, purchases, customers, tables, queue, topDishes, openOrders, timing };
   }
 }
 

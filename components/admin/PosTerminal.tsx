@@ -39,7 +39,7 @@ type PosTerminalProps = {
   tables: RestaurantTable[];
   initialTableId?: string;
   initialShift: PosShift | null;
-  upiSettings?: { enabled: boolean; upiId: string; payeeName: string; staticQrUrl?: string };
+  upiSettings?: import("@/lib/upi-payment").RestaurantUpiDisplaySettings;
 };
 
 function money(value: number, currency: string) {
@@ -895,9 +895,9 @@ export default function PosTerminal({
                 </button>
               </div>
               {payMethod === "UPI" && lastOrderId && lastOrderNumber != null && upiSettings?.enabled && (upiSettings.upiId || upiSettings.staticQrUrl) ? (
-                <UpiPaymentQr upiId={upiSettings.upiId} payeeName={upiSettings.payeeName} staticQrUrl={upiSettings.staticQrUrl} amount={Number(payAmount) || 0} orderNumber={lastOrderNumber} compact />
+                <UpiPaymentQr upiId={upiSettings.upiId} payeeName={upiSettings.payeeName} staticQrUrl={upiSettings.staticQrUrl} bankName={upiSettings.bankName} accountName={upiSettings.accountName} detailsNote={upiSettings.detailsNote} amount={Number(payAmount) || 0} orderNumber={lastOrderNumber} compact />
               ) : payMethod === "UPI" && lastOrderId ? (
-                <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">UPI QR is not configured. Add a UPI ID or upload a static QR under Billing settings.</p>
+                <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">UPI QR is not configured. Add a UPI ID or upload a QR under Settings → Payments & QR.</p>
               ) : null}
             </div>
           </div>

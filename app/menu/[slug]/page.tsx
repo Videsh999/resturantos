@@ -6,7 +6,7 @@ import { restaurantService } from "@/lib/services/restaurant.service";
 import { tableService } from "@/lib/services/table.service";
 import { hasRestaurantFeature } from "@/lib/feature-access";
 import { isEventsGuestEnabled, isShowcaseGuestEnabled } from "@/lib/features";
-import { resolveStaticMerchantQrUrl } from "@/lib/upi-payment";
+import { resolveRestaurantUpiSettings } from "@/lib/upi-payment";
 
 export const dynamic = "force-dynamic";
 
@@ -65,12 +65,7 @@ export default async function RestaurantMenuPage({
         videoMenuEnabled={videoMenuEnabled}
         tableOrderingEnabled={tableOrderingEnabled}
         loyaltyEnabled={loyaltyEnabled}
-        upiSettings={{
-          enabled: menu.restaurant.billing?.upiEnabled === true || menu.restaurant.name.toLowerCase().includes("triparna"),
-          upiId: menu.restaurant.billing?.upiId ?? "",
-          payeeName: menu.restaurant.billing?.upiPayeeName || menu.restaurant.name,
-          staticQrUrl: resolveStaticMerchantQrUrl(menu.restaurant.name, menu.restaurant.billing?.upiStaticQrUrl),
-        }}
+        upiSettings={resolveRestaurantUpiSettings(menu.restaurant)}
       />
       </I18nProvider>
     </ThemeProvider>

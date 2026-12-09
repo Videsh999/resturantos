@@ -23,6 +23,21 @@ export class TableSessionRepository {
     return rows.map((row) => toDomain<TableSession>(row));
   }
 
+  /** Closed visits for dwell-time reporting (restaurant-scoped, date on closedAt). */
+  async listClosedInRange(restaurantId: string, from?: string, to?: string, limit = 800) {
+    await connectToDatabase();
+    const closedAt: Record<string, string> = {};
+    if (from) closedAt.$gte = from;
+    if (to) closedAt.$lte = to;
+    const filter: Record<string, unknown> = {
+      restaurantId,
+      status: "CLOSED",
+      closedAt: Object.keys(closedAt).length ? closedAt : { $exists: true, $ne: null },
+    };
+    const rows = await TableSessionModel.find(filter).sort({ closedAt: -1 }).limit(limit).lean();
+    return rows.map((row) => toDomain<TableSession>(row));
+  }
+
   async ensureActive(input: Omit<TableSession, "id" | "sessionNumber" | "version" | "status" | "billingStatus" | "openedAt" | "createdAt" | "updatedAt">) {
     await connectToDatabase();
     const existing = await this.findActive(input.restaurantId, input.serviceLocationId);

@@ -37,6 +37,7 @@ const sectionTitles: Record<string, string> = {
   devices: "Devices",
   settings: "Settings",
   billing: "Billing & tax",
+  payments: "Payments & QR",
   staff: "Staff",
   ai: "AI Intelligence",
   import: "Import Excel",

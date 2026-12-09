@@ -225,6 +225,12 @@ export type RestaurantBillingSettings = {
   upiId?: string;
   upiPayeeName?: string;
   upiStaticQrUrl?: string;
+  /** Optional bank label shown beside the payment QR. */
+  upiBankName?: string;
+  /** Optional account / merchant name shown beside the payment QR. */
+  upiAccountName?: string;
+  /** Short freeform note (IFSC hint, branch, etc.) — never store secrets. */
+  upiDetailsNote?: string;
 };
 
 export type BillBreakdown = {

@@ -57,7 +57,7 @@ export default function OrdersManager({
 }: {
   initialOrders: OrderSummary[];
   restaurantName?: string;
-  upiSettings?: { enabled: boolean; upiId: string; payeeName: string; staticQrUrl?: string };
+  upiSettings?: import("@/lib/upi-payment").RestaurantUpiDisplaySettings;
 }) {
   const [orders, setOrders] = useState(initialOrders);
   const [activeStage, setActiveStage] = useState<OrderBoardStage>(() => {
@@ -481,10 +481,10 @@ export default function OrdersManager({
                 </button>
               ))}
             </div>
-            {selectedMethod === "UPI" && upiSettings?.enabled && upiSettings.upiId ? (
-              <UpiPaymentQr upiId={upiSettings.upiId} payeeName={upiSettings.payeeName} staticQrUrl={upiSettings.staticQrUrl} amount={paymentModalOrder.total} orderNumber={paymentModalOrder.orderNumber} compact />
+            {selectedMethod === "UPI" && upiSettings?.enabled && (upiSettings.upiId || upiSettings.staticQrUrl) ? (
+              <UpiPaymentQr upiId={upiSettings.upiId} payeeName={upiSettings.payeeName} staticQrUrl={upiSettings.staticQrUrl} bankName={upiSettings.bankName} accountName={upiSettings.accountName} detailsNote={upiSettings.detailsNote} amount={paymentModalOrder.total} orderNumber={paymentModalOrder.orderNumber} compact />
             ) : selectedMethod === "UPI" ? (
-              <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">Configure a dynamic UPI ID or upload a static merchant QR under Settings → Billing & tax → UPI payments.</p>
+              <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">Configure UPI ID or upload a QR under Settings → Payments & QR.</p>
             ) : null}
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" disabled={paymentBusy} onClick={() => setPaymentModalOrder(null)} className="rounded-xl border border-neutral-300 px-4 py-2 text-sm">

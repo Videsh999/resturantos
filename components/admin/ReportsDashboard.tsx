@@ -52,6 +52,13 @@ type Dashboard = {
     marketingOptInCount?: number;
   };
   tables?: { tables: TableRow[]; busiestTableNumber: number | null };
+  timing?: {
+    closedSessionCount: number;
+    averageDwellMinutes: number | null;
+    medianDwellMinutes: number | null;
+    orderServiceSampleCount: number;
+    averageOrderToServedMinutes: number | null;
+  };
 };
 
 const RANGES = [
@@ -79,6 +86,14 @@ function rangeBounds(id: (typeof RANGES)[number]["id"]) {
 
 function rupee(value: number) {
   return `₹${value.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
+}
+
+function minutesLabel(value: number | null | undefined) {
+  if (value == null) return "—";
+  if (value < 60) return `${value} min`;
+  const hours = Math.floor(value / 60);
+  const mins = Math.round(value % 60);
+  return mins ? `${hours}h ${mins}m` : `${hours}h`;
 }
 
 export default function ReportsDashboard({ restaurantName }: { restaurantName: string }) {
@@ -141,18 +156,46 @@ export default function ReportsDashboard({ restaurantName }: { restaurantName: s
 
       {error ? <p className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{error}</p> : null}
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
         {[
           { label: "Sales", value: data ? rupee(data.sales.grossSales) : "…" },
           { label: "Orders", value: data ? String(data.sales.activeOrderCount) : "…" },
           { label: "Paid", value: data ? String(data.sales.paidOrders) : "…" },
           { label: "Average bill", value: data ? rupee(data.sales.averageTicket) : "…" },
+          { label: "Avg time at table", value: data ? minutesLabel(data.timing?.averageDwellMinutes) : "…" },
+          { label: "Avg order → served", value: data ? minutesLabel(data.timing?.averageOrderToServedMinutes) : "…" },
         ].map((card) => (
           <article key={card.label} className="rounded-2xl border border-neutral-200 bg-white p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">{card.label}</p>
             <p className="mt-2 text-2xl font-black tabular-nums sm:text-3xl">{card.value}</p>
           </article>
         ))}
+      </section>
+
+      <section className="rounded-3xl border border-neutral-200 bg-white p-4 sm:p-6">
+        <h2 className="text-lg font-black">Table time</h2>
+        <p className="text-sm text-neutral-500">How long guests stay, and how fast orders reach the table.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <article className="rounded-2xl bg-neutral-50 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Avg time at table</p>
+            <p className="mt-2 text-3xl font-black tabular-nums">{data ? minutesLabel(data.timing?.averageDwellMinutes) : "…"}</p>
+            <p className="mt-1 text-xs text-neutral-500">
+              {data?.timing?.closedSessionCount ?? 0} closed visits
+            </p>
+          </article>
+          <article className="rounded-2xl bg-neutral-50 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Median stay</p>
+            <p className="mt-2 text-3xl font-black tabular-nums">{data ? minutesLabel(data.timing?.medianDwellMinutes) : "…"}</p>
+            <p className="mt-1 text-xs text-neutral-500">Less skewed by long tables</p>
+          </article>
+          <article className="rounded-2xl bg-neutral-50 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Order → served</p>
+            <p className="mt-2 text-3xl font-black tabular-nums">{data ? minutesLabel(data.timing?.averageOrderToServedMinutes) : "…"}</p>
+            <p className="mt-1 text-xs text-neutral-500">
+              {data?.timing?.orderServiceSampleCount ?? 0} timed orders
+            </p>
+          </article>
+        </div>
       </section>
 
       <section className="rounded-3xl border border-neutral-200 bg-white p-4 sm:p-6">

@@ -98,6 +98,9 @@ export const restaurantBillingSettingsSchema = z
     ).optional(),
     upiPayeeName: z.string().trim().max(120).optional(),
     upiStaticQrUrl: z.string().trim().url().max(2000).or(z.literal("")).optional(),
+    upiBankName: z.string().trim().max(120).optional(),
+    upiAccountName: z.string().trim().max(120).optional(),
+    upiDetailsNote: z.string().trim().max(280).optional(),
   })
   .strict();
 export type RestaurantBillingSettingsInput = z.infer<typeof restaurantBillingSettingsSchema>;

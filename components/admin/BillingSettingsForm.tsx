@@ -284,8 +284,13 @@ export default function BillingSettingsForm({
 
         {tab === "UPI payments" ? (
           <div className="space-y-4">
+            <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-4 text-sm text-neutral-700">
+              <p className="font-bold text-neutral-900">Payments & QR moved</p>
+              <p className="mt-1">Manage UPI ID, uploaded QR image, and bank details in the dedicated Payments & QR settings page.</p>
+              <a href="../payments" className="mt-3 inline-flex min-h-10 items-center rounded-xl bg-neutral-900 px-3 text-xs font-bold text-white">Open Payments & QR</a>
+            </div>
             <label className="flex items-center justify-between gap-4 rounded-2xl border border-neutral-200 p-4 text-sm">
-              <span><strong className="block text-neutral-900">Enable dynamic UPI QR</strong><span className="text-neutral-500">Generate an amount-specific QR for every order.</span></span>
+              <span><strong className="block text-neutral-900">UPI payments enabled</strong><span className="text-neutral-500">Quick toggle — full setup lives under Payments & QR.</span></span>
               <input type="checkbox" checked={draft.upiEnabled ?? false} onChange={(event) => patch("upiEnabled", event.target.checked)} className="h-5 w-5" />
             </label>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -299,8 +304,8 @@ export default function BillingSettingsForm({
               </label>
             </div>
             <div className="rounded-2xl border border-dashed border-neutral-300 p-4">
-              <p className="text-sm font-bold text-neutral-900">Optional uploaded bank QR</p>
-              <p className="mt-1 text-xs text-neutral-500">Use this only as a static merchant QR fallback. It cannot lock the bill amount or confirm payment.</p>
+              <p className="text-sm font-bold text-neutral-900">Uploaded bank QR</p>
+              <p className="mt-1 text-xs text-neutral-500">Static merchant QR fallback. Prefer Payments & QR for upload + bank details.</p>
               <input type="file" accept="image/png,image/jpeg,image/webp" disabled={qrUploadBusy} onChange={async (event) => {
                 const file = event.target.files?.[0];
                 if (!file) return;
@@ -315,7 +320,6 @@ export default function BillingSettingsForm({
               }} className="mt-3 block w-full text-sm" />
               {draft.upiStaticQrUrl ? <img src={draft.upiStaticQrUrl} alt="Uploaded static merchant QR" className="mt-3 h-44 w-44 rounded-xl border object-contain" /> : null}
             </div>
-            <p className="rounded-2xl bg-sky-50 px-4 py-3 text-sm text-sky-950">The QR includes the exact order total, order number, INR currency, and your payee details. Counter does not automatically confirm bank settlement; staff must verify the payment before recording it.</p>
           </div>
         ) : null}
 

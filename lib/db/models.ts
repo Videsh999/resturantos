@@ -125,6 +125,9 @@ const restaurantSchema = new Schema<Restaurant>(
       upiId: { type: String, maxlength: 120 },
       upiPayeeName: { type: String, maxlength: 120 },
       upiStaticQrUrl: { type: String, maxlength: 2000 },
+      upiBankName: { type: String, maxlength: 120 },
+      upiAccountName: { type: String, maxlength: 120 },
+      upiDetailsNote: { type: String, maxlength: 280 },
     },
     organizationId: { type: String, index: true },
     inventorySettings: {
