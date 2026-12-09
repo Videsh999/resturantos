@@ -18,7 +18,21 @@ async function authorize() {
   if (!feature.allowed) {
     return { error: NextResponse.json({ success: false, error: feature.reason }, { status: 403 }) };
   }
-  return { admin };
+  return { admin, restaurant };
+}
+
+async function ensureGuestMenuEnabled(restaurantId: string, restaurant: Awaited<ReturnType<typeof restaurantService.getById>>) {
+  if (!restaurant || restaurant.eventsSettings?.enabled === true) {
+    return { guestMenuEnabled: true, guestMenuAutoEnabled: false };
+  }
+  const updated = await restaurantService.update(restaurantId, {
+    eventsSettings: {
+      ...(restaurant.eventsSettings ?? {}),
+      enabled: true,
+    },
+  });
+  const guestMenuEnabled = updated?.eventsSettings?.enabled === true;
+  return { guestMenuEnabled, guestMenuAutoEnabled: guestMenuEnabled };
 }
 
 export async function GET(_request: Request, context: RouteContext) {
@@ -41,13 +55,19 @@ export async function PATCH(request: Request, context: RouteContext) {
       const { status } = updateRestaurantEventStatusSchema.parse(body);
       const updated = await eventService.updateStatus(auth.admin!.restaurantId, eventId, status);
       if (!updated) return NextResponse.json({ success: false, error: "Event not found" }, { status: 404 });
-      return NextResponse.json({ success: true, data: updated }, { headers: { "Cache-Control": "no-store" } });
+      const guestMeta = status === "PUBLISHED"
+        ? await ensureGuestMenuEnabled(auth.admin!.restaurantId, auth.restaurant)
+        : { guestMenuEnabled: auth.restaurant?.eventsSettings?.enabled === true, guestMenuAutoEnabled: false };
+      return NextResponse.json({ success: true, data: updated, meta: guestMeta }, { headers: { "Cache-Control": "no-store" } });
     }
 
     const input = updateRestaurantEventSchema.parse(body);
     const updated = await eventService.update(auth.admin!.restaurantId, eventId, input);
     if (!updated) return NextResponse.json({ success: false, error: "Event not found" }, { status: 404 });
-    return NextResponse.json({ success: true, data: updated }, { headers: { "Cache-Control": "no-store" } });
+    const guestMeta = input.publish === true || updated.status === "PUBLISHED"
+      ? await ensureGuestMenuEnabled(auth.admin!.restaurantId, auth.restaurant)
+      : { guestMenuEnabled: auth.restaurant?.eventsSettings?.enabled === true, guestMenuAutoEnabled: false };
+    return NextResponse.json({ success: true, data: updated, meta: guestMeta }, { headers: { "Cache-Control": "no-store" } });
   } catch (err) {
     const validation = err && typeof err === "object" && "issues" in err;
     return NextResponse.json(

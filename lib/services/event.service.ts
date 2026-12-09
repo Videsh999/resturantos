@@ -18,8 +18,13 @@ const eventStatusTransitions: Record<RestaurantEventStatus, RestaurantEventStatu
   PUBLISHED: ["UNPUBLISHED", "CANCELLED", "COMPLETED"],
   UNPUBLISHED: ["PUBLISHED", "CANCELLED"],
   CANCELLED: [],
-  COMPLETED: [],
+  // Allow revive after date edits — restaurants aren't stuck with a completed past event.
+  COMPLETED: ["PUBLISHED", "UNPUBLISHED"],
 };
+
+export function canTransitionEventStatus(from: RestaurantEventStatus, to: RestaurantEventStatus) {
+  return eventStatusTransitions[from].includes(to);
+}
 
 const bookingStatusTransitions: Record<EventBookingStatus, EventBookingStatus[]> = {
   PENDING: ["CONFIRMED", "CANCELLED"],
@@ -239,6 +244,20 @@ export class EventService {
       throw new EventServiceError("Event end time must be after the start time.");
     }
 
+    const now = new Date().toISOString();
+    const eventEnd = endsAt ?? startsAt;
+    let status = current.status;
+    let publishedAt = current.publishedAt;
+    if (input.publish === true) {
+      if (eventEnd < now) {
+        throw new EventServiceError("Set a future start/end time before publishing this event.", 409);
+      }
+      status = "PUBLISHED";
+      publishedAt = current.publishedAt ?? now;
+    } else if (input.publish === false && (current.status === "PUBLISHED" || current.status === "COMPLETED")) {
+      status = "UNPUBLISHED";
+    }
+
     return eventRepository.update(restaurantId, id, {
       title: input.title?.trim() ?? current.title,
       shortDescription: input.shortDescription === undefined ? current.shortDescription : input.shortDescription?.trim() || undefined,
@@ -255,6 +274,8 @@ export class EventService {
       termsAndConditions: input.termsAndConditions === undefined ? current.termsAndConditions : input.termsAndConditions?.trim() || undefined,
       contactPhone: input.contactPhone === undefined ? current.contactPhone : input.contactPhone?.trim() || undefined,
       contactEmail: input.contactEmail === undefined ? current.contactEmail : input.contactEmail?.trim().toLowerCase() || undefined,
+      status,
+      publishedAt,
       entryType: deriveEntryType(ticketTiers, tablePackages),
       ticketTiers,
       tablePackages,
@@ -278,6 +299,12 @@ export class EventService {
     if (!current) return null;
     if (!eventStatusTransitions[current.status].includes(status)) {
       throw new EventServiceError(`Event cannot move from ${current.status} to ${status}.`, 409);
+    }
+    if (status === "PUBLISHED") {
+      const end = current.endsAt ?? current.startsAt;
+      if (end < new Date().toISOString()) {
+        throw new EventServiceError("Update the event dates to the future before publishing again.", 409);
+      }
     }
     return eventRepository.update(restaurantId, id, {
       status,

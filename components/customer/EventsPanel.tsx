@@ -297,6 +297,34 @@ export default function EventsPanel({
                     {selected.highlights.map((item) => <li key={item}>• {item}</li>)}
                   </ul>
                 )}
+                {selected.ticketTiers.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">Tickets</p>
+                    {selected.ticketTiers.map((tier) => (
+                      <div key={tier.id} className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5">
+                        <div>
+                          <p className="text-sm font-semibold">{tier.name}</p>
+                          <p className="text-xs text-white/50">{tier.remaining} left</p>
+                        </div>
+                        <p className="text-sm font-bold">{tier.price === 0 ? "Free" : `₹${tier.price}`}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {selected.tablePackages.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">Tables / VIP</p>
+                    {selected.tablePackages.map((pkg) => (
+                      <div key={pkg.id} className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5">
+                        <div>
+                          <p className="text-sm font-semibold">{pkg.name}</p>
+                          <p className="text-xs text-white/50">{pkg.remaining} left{pkg.guestCount ? ` · ${pkg.guestCount} guests` : ""}</p>
+                        </div>
+                        <p className="text-sm font-bold">{pkg.price === 0 ? "Free" : `₹${pkg.price}`}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 {selected.termsAndConditions && (
                   <p className="mt-4 rounded-2xl border border-white/10 bg-white/5 p-3 text-xs text-white/55">
                     {selected.termsAndConditions}

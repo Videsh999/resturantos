@@ -40,7 +40,28 @@ export async function POST(request: Request) {
   try {
     const input = createRestaurantEventSchema.parse(await request.json());
     const event = await eventService.create(admin.restaurantId, input);
-    return NextResponse.json({ success: true, data: event }, { status: 201, headers: { "Cache-Control": "no-store" } });
+
+    let guestMenuEnabled = restaurant.eventsSettings?.enabled === true;
+    let guestMenuAutoEnabled = false;
+    if (input.publish && !guestMenuEnabled) {
+      const updatedRestaurant = await restaurantService.update(admin.restaurantId, {
+        eventsSettings: {
+          ...(restaurant.eventsSettings ?? {}),
+          enabled: true,
+        },
+      });
+      guestMenuEnabled = updatedRestaurant?.eventsSettings?.enabled === true;
+      guestMenuAutoEnabled = guestMenuEnabled;
+    }
+
+    return NextResponse.json(
+      {
+        success: true,
+        data: event,
+        meta: { guestMenuEnabled, guestMenuAutoEnabled },
+      },
+      { status: 201, headers: { "Cache-Control": "no-store" } },
+    );
   } catch (err) {
     const validation = err && typeof err === "object" && "issues" in err;
     return NextResponse.json(
