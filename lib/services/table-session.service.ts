@@ -3,9 +3,30 @@ import { consolidateSessionOrders, createBillAllocations } from "@/lib/consolida
 import { tableSessionRepository } from "@/lib/repositories/table-session.repository";
 import { tableRepository } from "@/lib/repositories/table.repository";
 import { orderRepository } from "@/lib/repositories/order.repository";
-import type { FloorTableRow, FloorTableStatus } from "@/lib/floor-status";
+import type { FloorOpenOrder, FloorTableRow, FloorTableStatus } from "@/lib/floor-status";
 
-export type { FloorTableRow, FloorTableStatus } from "@/lib/floor-status";
+export type { FloorOpenOrder, FloorTableRow, FloorTableStatus } from "@/lib/floor-status";
+
+function toFloorOpenOrder(order: RestaurantOrder): FloorOpenOrder {
+  return {
+    id: order.id,
+    orderNumber: order.orderNumber,
+    status: order.status,
+    total: Number(order.total ?? 0),
+    createdAt: order.createdAt,
+    paymentStatus: order.payment?.status ?? "NOT_RECORDED",
+    items: (order.items ?? []).map((item) => ({
+      dishNameSnapshot: item.dishNameSnapshot,
+      quantity: item.quantity,
+      itemTotal: Number(item.itemTotal ?? 0),
+      note: item.note,
+      addons: (item.addons ?? []).map((addon) => ({
+        nameSnapshot: addon.nameSnapshot,
+        quantity: addon.quantity,
+      })),
+    })),
+  };
+}
 
 export class TableSessionServiceError extends Error {
   constructor(message: string, readonly statusCode = 409) { super(message); }
@@ -174,7 +195,11 @@ export class TableSessionService {
         const session = sessionByTable.get(table.id) ?? null;
         const bill = session ? billBySession.get(session.id) ?? null : null;
         const tableOrders = ordersByTable.get(table.id) ?? [];
-        const openOrderTotal = tableOrders.reduce((sum, order) => sum + Number(order.total ?? 0), 0);
+        const openOrders = tableOrders
+          .slice()
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+          .map(toFloorOpenOrder);
+        const openOrderTotal = openOrders.reduce((sum, order) => sum + order.total, 0);
         const outstandingAmount = bill ? Number(bill.outstandingAmount ?? 0) : 0;
         const paidReady = Boolean(bill && bill.status === "PAID" && outstandingAmount <= 0);
         const unpaidBill = Boolean(bill && outstandingAmount > 0);
@@ -207,8 +232,9 @@ export class TableSessionService {
           statusLabel,
           session,
           bill,
-          openOrderCount: tableOrders.length,
+          openOrderCount: openOrders.length,
           openOrderTotal,
+          openOrders,
           outstandingAmount,
           canFree,
           requiresUnpaidConfirm,

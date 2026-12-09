@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import type { OrderSummary, PaymentMethod } from "@/types";
 import { Bell, BellOff, Download, History, Printer, RefreshCw } from "lucide-react";
@@ -86,6 +86,7 @@ export default function OrdersManager({
   const [lineCancelBusy, setLineCancelBusy] = useState(false);
   const [historyLoaded, setHistoryLoaded] = useState(false);
   const [historyBusy, setHistoryBusy] = useState(false);
+  const focusedOrderHashRef = useRef<string | null>(null);
 
   const refresh = useCallback(async () => {
     try {
@@ -133,6 +134,30 @@ export default function OrdersManager({
     const timer = window.setInterval(() => void refresh(), 10000);
     return () => window.clearInterval(timer);
   }, [refresh]);
+
+  useEffect(() => {
+    const focusFromHash = () => {
+      const hash = window.location.hash;
+      const match = hash.match(/^#order-(.+)$/);
+      if (!match?.[1]) return;
+      if (focusedOrderHashRef.current === hash) return;
+      const orderId = decodeURIComponent(match[1]);
+      const target = orders.find((order) => order.id === orderId);
+      if (!target) return;
+      focusedOrderHashRef.current = hash;
+      setActiveStage(stageForStatus(target.status));
+      window.requestAnimationFrame(() => {
+        document.getElementById(`order-${target.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    };
+    focusFromHash();
+    const onHashChange = () => {
+      focusedOrderHashRef.current = null;
+      focusFromHash();
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [orders]);
 
   const setStatus = async (order: OrderSummary, status: OrderSummary["status"], options?: { printKot?: boolean }) => {
     setBusyId(order.id);
