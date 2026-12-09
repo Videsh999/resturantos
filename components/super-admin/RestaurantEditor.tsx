@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type Dispatch, type FormEvent, type SetStateAction } from "react";
 import { useRouter } from "next/navigation";
 import type {
   Restaurant,
@@ -8,13 +8,17 @@ import type {
   FeatureKey,
   SubscriptionPlan,
 } from "@/types";
-import { DEFAULT_PLAN, PLAN_ENTITLEMENTS, hasRestaurantFeature } from "@/lib/features";
+import { ADDON_FEATURE_KEYS, DEFAULT_PLAN, PLAN_ENTITLEMENTS, hasRestaurantFeature } from "@/lib/features";
 
-const featureKeys: FeatureKey[] = ["VIDEO_MENU", "TABLE_MANAGEMENT", "TABLE_ORDERING", "ORDER_MANAGEMENT", "MEDIA_LIBRARY", "RESERVATIONS", "EVENTS", "SHOWCASE", "CAPTAIN_ACCESS", "WIFI", "CUSTOM_THEME", "ANALYTICS", "MENU_IMPORT", "POS", "KITCHEN_DISPLAY", "INVENTORY", "PROCUREMENT", "CRM_LOYALTY", "MULTI_OUTLET", "AI_BUSINESS_ASSISTANT", "AI_SALES_FORECAST", "AI_INVENTORY_INTELLIGENCE", "AI_MENU_INTELLIGENCE", "AI_OPERATIONAL_ALERTS", "HARDWARE_SIMULATOR", "HARDWARE_PRINTING", "HARDWARE_CASH_DRAWER", "HARDWARE_BARCODE", "HARDWARE_PAYMENT_TERMINAL", "HARDWARE_CUSTOMER_DISPLAY", "HARDWARE_LOCAL_CONNECTOR", "INTERNAL_TRACKING"];
+const planFeatureKeys: FeatureKey[] = ["VIDEO_MENU", "TABLE_MANAGEMENT", "TABLE_ORDERING", "ORDER_MANAGEMENT", "MEDIA_LIBRARY", "RESERVATIONS", "CAPTAIN_ACCESS", "WIFI", "CUSTOM_THEME", "ANALYTICS", "MENU_IMPORT", "POS", "KITCHEN_DISPLAY", "INVENTORY", "PROCUREMENT", "CRM_LOYALTY", "MULTI_OUTLET", "AI_BUSINESS_ASSISTANT", "AI_SALES_FORECAST", "AI_INVENTORY_INTELLIGENCE", "AI_MENU_INTELLIGENCE", "AI_OPERATIONAL_ALERTS", "HARDWARE_SIMULATOR", "HARDWARE_PRINTING", "HARDWARE_CASH_DRAWER", "HARDWARE_BARCODE", "HARDWARE_PAYMENT_TERMINAL", "HARDWARE_CUSTOMER_DISPLAY", "HARDWARE_LOCAL_CONNECTOR", "INTERNAL_TRACKING"];
+
+const addonFeatureKeys: FeatureKey[] = [...ADDON_FEATURE_KEYS];
+
+const featureKeys: FeatureKey[] = [...planFeatureKeys, ...addonFeatureKeys];
 
 const featureLabels: Partial<Record<FeatureKey, string>> = {
-  EVENTS: "events (client admin + QR)",
-  SHOWCASE: "showcase — gallery & our story",
+  EVENTS: "Events — add-on (client admin + QR)",
+  SHOWCASE: "Showcase — add-on (gallery & our story)",
   RESERVATIONS: "reservations",
 };
 
@@ -47,6 +51,55 @@ type RestaurantFields = {
   featureOverrides: Partial<Record<FeatureKey, boolean>>;
   theme: RestaurantTheme;
 };
+
+function FeatureToggleCard({
+  feature,
+  fields,
+  setFields,
+}: {
+  feature: FeatureKey;
+  fields: RestaurantFields;
+  setFields: Dispatch<SetStateAction<RestaurantFields>>;
+}) {
+  const effective = hasRestaurantFeature(fields, feature);
+  const override = fields.featureOverrides[feature];
+  const planAccess = PLAN_ENTITLEMENTS[fields.subscriptionPlan ?? DEFAULT_PLAN].includes(feature);
+  const configuredAccess = override ?? planAccess;
+  return (
+    <div className="rounded-lg border border-neutral-200 p-3 text-sm text-neutral-700">
+      <div className="flex items-center justify-between gap-3">
+        <p className="font-medium">{formatFeatureLabel(feature)}</p>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={configuredAccess}
+          aria-label={`${feature.replace(/_/g, " ")} feature setting`}
+          onClick={() => setFields((current) => ({
+            ...current,
+            featureOverrides: { ...current.featureOverrides, [feature]: !configuredAccess },
+          }))}
+          className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition ${configuredAccess ? "bg-neutral-900" : "bg-neutral-300"}`}
+        >
+          <span className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${configuredAccess ? "translate-x-6" : "translate-x-1"}`} />
+          <span className="sr-only">{configuredAccess ? "ON" : "OFF"}</span>
+        </button>
+      </div>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-500">
+        <span>Effective access: <strong className={effective ? "text-emerald-700" : "text-neutral-600"}>{effective ? "ON" : "OFF"}</strong></span>
+        <span>{override === true ? "Explicit override: ON" : override === false ? "Explicit override: OFF" : `Use plan default (${planAccess ? "ON" : "OFF"})`}</span>
+      </div>
+      {override !== undefined && <button
+        type="button"
+        onClick={() => setFields((current) => {
+          const featureOverrides = { ...current.featureOverrides };
+          delete featureOverrides[feature];
+          return { ...current, featureOverrides };
+        })}
+        className="mt-2 text-[11px] font-medium text-sky-700 underline underline-offset-2 hover:text-sky-700"
+      >Use plan default</button>}
+    </div>
+  );
+}
 
 const emptyFields: RestaurantFields = {
   name: "",
@@ -421,51 +474,25 @@ export default function RestaurantEditor({
           <input type="checkbox" checked={fields.subscriptionEnabled} onChange={(event) => setField("subscriptionEnabled", event.target.checked)} />
           Subscription {fields.subscriptionEnabled ? "ON" : "OFF"}
         </label>
-        <div className="space-y-2">
-          <p className="text-sm font-medium text-neutral-600">Features</p>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {featureKeys.map((feature) => (
-              <div key={feature} className="rounded-lg border border-neutral-200 p-3 text-sm text-neutral-700">
-                {(() => {
-                  const effective = hasRestaurantFeature(fields, feature);
-                  const override = fields.featureOverrides[feature];
-                  const planAccess = PLAN_ENTITLEMENTS[fields.subscriptionPlan ?? DEFAULT_PLAN].includes(feature);
-                  const configuredAccess = override ?? planAccess;
-                  return <>
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="font-medium">{formatFeatureLabel(feature)}</p>
-                      <button
-                        type="button"
-                        role="switch"
-                        aria-checked={configuredAccess}
-                        aria-label={`${feature.replace(/_/g, " ")} feature setting`}
-                        onClick={() => setFields((current) => ({
-                          ...current,
-                          featureOverrides: { ...current.featureOverrides, [feature]: !configuredAccess },
-                        }))}
-                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition ${configuredAccess ? "bg-neutral-900" : "bg-neutral-300"}`}
-                      >
-                        <span className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${configuredAccess ? "translate-x-6" : "translate-x-1"}`} />
-                        <span className="sr-only">{configuredAccess ? "ON" : "OFF"}</span>
-                      </button>
-                    </div>
-                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-500">
-                      <span>Effective access: <strong className={effective ? "text-emerald-700" : "text-neutral-600"}>{effective ? "ON" : "OFF"}</strong></span>
-                      <span>{override === true ? "Explicit override: ON" : override === false ? "Explicit override: OFF" : `Use plan default (${planAccess ? "ON" : "OFF"})`}</span>
-                    </div>
-                    {override !== undefined && <button
-                      type="button"
-                      onClick={() => setFields((current) => {
-                        const featureOverrides = { ...current.featureOverrides };
-                        delete featureOverrides[feature];
-                        return { ...current, featureOverrides };
-                      })}
-                      className="mt-2 text-[11px] font-medium text-sky-700 underline underline-offset-2 hover:text-sky-700"
-                    >Use plan default</button>}
-                  </>;
-                })()}
-              </div>
-            ))}
+        <div className="space-y-4">
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-neutral-600">Plan features</p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {planFeatureKeys.map((feature) => (
+                <FeatureToggleCard key={feature} feature={feature} fields={fields} setFields={setFields} />
+              ))}
+            </div>
+          </div>
+          <div className="space-y-2 rounded-xl border border-dashed border-neutral-300 bg-neutral-50/80 p-3">
+            <div>
+              <p className="text-sm font-medium text-neutral-800">Add-ons</p>
+              <p className="text-xs text-neutral-500">Off on every plan by default. Super Admin must explicitly grant these modules for this restaurant.</p>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {addonFeatureKeys.map((feature) => (
+                <FeatureToggleCard key={feature} feature={feature} fields={fields} setFields={setFields} />
+              ))}
+            </div>
           </div>
         </div>
       </div>

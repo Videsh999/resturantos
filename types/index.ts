@@ -284,9 +284,9 @@ export type Restaurant = {
   organizationId?: string;
   inventorySettings?: RestaurantInventorySettings;
   loyaltySettings?: RestaurantLoyaltySettings;
-  /** Optional Events module guest visibility (plan FeatureKey EVENTS must also be entitled). */
+  /** Optional Events module guest visibility (Super Admin EVENTS add-on must also be granted). */
   eventsSettings?: RestaurantEventsSettings;
-  /** Optional Gallery / About showcase guest visibility (plan FeatureKey SHOWCASE must also be entitled). */
+  /** Optional Gallery / About showcase guest visibility (Super Admin SHOWCASE add-on must also be granted). */
   showcaseSettings?: RestaurantShowcaseSettings;
   orderSettings?: RestaurantOrderSettings;
 };
@@ -321,12 +321,12 @@ export type RestaurantLoyaltySettings = {
 };
 
 export type RestaurantEventsSettings = {
-  /** When true (and EVENTS is entitled), show Events on the guest QR experience. Default off. */
+  /** When true (and EVENTS add-on is granted), show Events on the guest QR experience. Default off. */
   enabled?: boolean;
 };
 
 export type RestaurantShowcaseSettings = {
-  /** When true (and SHOWCASE is entitled), show About / Gallery on the guest QR experience. Default off. */
+  /** When true (and SHOWCASE add-on is granted), show About / Gallery on the guest QR experience. Default off. */
   enabled?: boolean;
 };
 

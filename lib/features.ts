@@ -15,8 +15,6 @@ export const PLAN_ENTITLEMENTS: Record<SubscriptionPlan, FeatureKey[]> = {
     "ORDER_MANAGEMENT",
     "MEDIA_LIBRARY",
     "RESERVATIONS",
-    "EVENTS",
-    "SHOWCASE",
     "CAPTAIN_ACCESS",
     "MENU_IMPORT",
     "POS",
@@ -31,8 +29,6 @@ export const PLAN_ENTITLEMENTS: Record<SubscriptionPlan, FeatureKey[]> = {
     "ORDER_MANAGEMENT",
     "MEDIA_LIBRARY",
     "RESERVATIONS",
-    "EVENTS",
-    "SHOWCASE",
     "CAPTAIN_ACCESS",
     "WIFI",
     "CUSTOM_THEME",
@@ -58,6 +54,9 @@ export const PLAN_ENTITLEMENTS: Record<SubscriptionPlan, FeatureKey[]> = {
     "HARDWARE_LOCAL_CONNECTOR",
   ],
 };
+
+/** Add-on modules: off on every plan until Super Admin sets an explicit featureOverrides ON. */
+export const ADDON_FEATURE_KEYS = ["EVENTS", "SHOWCASE"] as const satisfies readonly FeatureKey[];
 
 export const DEFAULT_PLAN: SubscriptionPlan = "PRO";
 
@@ -85,7 +84,7 @@ export function hasRestaurantFeature(
   return planFeatures.includes(featureKey);
 }
 
-/** Plan entitlement for Events admin tools. */
+/** Events admin tools: Super Admin add-on grant (never plan-default ON). */
 export function canManageEvents(restaurant: {
   subscriptionPlan?: SubscriptionPlan;
   subscriptionEnabled?: boolean;
@@ -95,14 +94,14 @@ export function canManageEvents(restaurant: {
 }
 
 /**
- * Guest-facing Events visibility: entitled AND restaurant toggle ON.
- * Default is OFF so ordinary restaurants stay menu-only until they enable it.
+ * Guest-facing Events visibility: Super Admin add-on ON AND restaurant toggle ON.
+ * Default is OFF so ordinary restaurants stay menu-only until both are enabled.
  */
 export function isEventsGuestEnabled(restaurant: Pick<Restaurant, "subscriptionPlan" | "subscriptionEnabled" | "featureOverrides" | "eventsSettings">): boolean {
   return canManageEvents(restaurant) && restaurant.eventsSettings?.enabled === true;
 }
 
-/** Plan entitlement for Showcase (Gallery / About) admin tools. */
+/** Showcase (Gallery / About) admin tools: Super Admin add-on grant (never plan-default ON). */
 export function canManageShowcase(restaurant: {
   subscriptionPlan?: SubscriptionPlan;
   subscriptionEnabled?: boolean;
@@ -112,8 +111,8 @@ export function canManageShowcase(restaurant: {
 }
 
 /**
- * Guest-facing Showcase visibility: entitled AND restaurant toggle ON.
- * Default is OFF so ordinary restaurants stay menu-only until they enable it.
+ * Guest-facing Showcase visibility: Super Admin add-on ON AND restaurant toggle ON.
+ * Default is OFF so ordinary restaurants stay menu-only until both are enabled.
  */
 export function isShowcaseGuestEnabled(restaurant: Pick<Restaurant, "subscriptionPlan" | "subscriptionEnabled" | "featureOverrides" | "showcaseSettings">): boolean {
   return canManageShowcase(restaurant) && restaurant.showcaseSettings?.enabled === true;
